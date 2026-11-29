@@ -21,6 +21,7 @@ W.update(json.load(open("timing_words_u.json"))); SIL.update(json.load(open("tim
 FIX = {  # pembetulan ejaan yang disahkan pengguna (2026-11-29)
     ("9526", "KLG"): "LG", ("9544", "kuahkan"): "keluarkan", ("9545", "The"): "dengan",
     ("9545", "KLG"): "LG", ("9545", "Subscribed"): "Subscribe", ("9547", "Najas"): "Najaa",
+    ("intro", "Ejap"): "Eh jap", ("v9", "survei"): "survey",   # ejaan sari kata pilihan pengguna
 }
 GOLD = "#E9C987"
 PRE, POST = 0.04, 0.06   # nafas yang dikekalkan sebelum/selepas ucapan

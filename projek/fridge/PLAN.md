@@ -6,7 +6,7 @@ Formula: SEEIUWTOA (~40–48 s), 9:16.
 | # | Klip | Dialog | Visual |
 |---|---|---|---|
 | 1 | 9516 | "Ejap, korang tengah cari peti ais baru? Janganlah scroll dulu" | Hook, muka penuh + teks besar |
-| 2 | 9526 | "Di [LG?] ni macam-macam model yang korang boleh pilih" | Penyampai + deretan peti ais |
+| 2 | 9526 | "Di LG ni macam-macam model yang korang boleh pilih" | Penyampai + deretan peti ais |
 | 3 | 9528 → 9551/9552 | "Nak peti sejuk [?] pintu?" | Label + B-roll peti 2 pintu |
 | 4 | 9531 → 9550/9557 | "French Door" | Label + B-roll French Door |
 | 5 | 9536 → 9555/9556/9554 | "ataupun design lebih premium. Semua kita ada." | B-roll InstaView + dispenser |

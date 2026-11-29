@@ -1,0 +1,11 @@
+# Fail video/audio besar tidak disimpan dalam git
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.m4a
+*.aac

@@ -12,3 +12,9 @@
 
 # Salinan Master Knowledge (bahan kursus, jangan commit — repo public)
 knowledge/
+work/
+*.MOV
+*.MP4
+*.M4V
+*.WAV
+*.MP3

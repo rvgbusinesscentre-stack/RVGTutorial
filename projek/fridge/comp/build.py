@@ -31,7 +31,7 @@ XF = 0.28         # durasi transition
 # vis: senarai (anchor, sumber). anchor: 0 / saat dalam scene / "w:perkataan" / "end".
 # sumber: "sync" (video klip dialog itu sendiri) atau (fail, media_start).
 SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
-    dict(id="s01", name="Hook (intro)", dlg=("u_intro", "intro", 0.0, 3.39), vis=[(0, "sync")],
+    dict(id="s01", name="Hook (intro)", dlg=("u_intro_crop", "intro", 0.0, 3.39), vis=[(0, "sync")],
          title=("w:peti", ["PETI AIS", "BARU?"]), tail=0.08),
     dict(id="s02", name="Banyak model (video_1)", dlg=("u_video_1", "video_1", 0.0, 3.0), vis=[(0, "sync")],
          title=("w:macam-macam", ["MACAM-MACAM", "MODEL"]), tail=0.1),
@@ -45,19 +45,19 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
          chip=("w:design", "DESIGN PREMIUM"), tail=0.3, keep_pauses=True),
     dict(id="s07", name="Ruang simpanan (v5_s, ganti v6)", dlg=("u_v5_s", "v5_s", 0.0, 3.28), vis=[(0, "sync")], tail=0.0),
     dict(id="s07b", name="Ruang simpanan (v5ss, ganti v6)", dlg=("u_v5ss", "v5ss", 0.142, 3.45),
-         vis=[(0, "sync"), ("w:simpan", ("c9554_x14", 0.0)), ("w:pun", ("c9547_x14", 1.0))],  # kurangkan shot dalam side by side
+         vis=[(0, "sync"), ("w:simpan", ("c9554_x14", 0.0)), ("w:pun", ("c9550_x14", 0.5))],  # kurangkan shot dalam side by side
          chip=("w:keluarga", "IKUT KEPERLUAN KELUARGA"), tail=0.08),
     dict(id="s08", name="Tak perlu bayar sekaligus (v7)", dlg=("u_v7", "v7", 0.0, 4.2),
-         vis=[(0, "sync")],   # cutaway 9549 (pegang kepala) dibuang atas permintaan pengguna
+         vis=[(0, ("c9556_x14", 0.0)), ("w:keluarkan", ("c9547_x14", 2.6)), ("w:ribuan", ("c9557_x14", 1.2))],  # shutter di belakang penyampai: visual diganti B-roll   # cutaway 9549 (pegang kepala) dibuang atas permintaan pengguna
          title=("w:tak", ["TAK PERLU BAYAR", "SEKALIGUS"]), tail=0.1),
     dict(id="s09", name="Ansuran LG Subscribe (v8)", dlg=("u_v8", "v8", 0.0, 5.36), vis=[(0, "sync")],
          sublogo="w:dengan", title=("w:ansuran", ["ANSURAN", "BULANAN"]), tail=0.12),
     dict(id="s10", name="CTA (v9)", dlg=("u_v9", "v9", 0.0, 4.92), vis=[(0, "sync")],
          title=("w:pm", ["PM NAJAA", "SEKARANG"]), tail=0.06),
     dict(id="s11", name="CTA (v10)", dlg=("u_v10", "v10", 0.0, 4.39),
-         vis=[(0, "sync"), ("w:lama", ("c9526_x14", 3.3)), ("w:nak", ("c9547_x14", 5.8))],  # tutup kamera ke siling
+         vis=[(0, "sync"), ("w:lama", ("c9555_x14", 0.3)), ("w:nak", ("c9526_x14", 3.3))],  # tutup kamera ke siling
          chip=("w:jangan", "JANGAN TUNGGU ROSAK"), tail=0.15),
-    dict(id="s12", name="End card", dlg=None, dur=2.4, vis=[(0, ("c9547_x14", 0.2))], endcard=True)  # footage akhir ditukar (permintaan pengguna),
+    dict(id="s12", name="End card", dlg=None, dur=2.4, vis=[(0, ("c9547_x14", 4.6))], endcard=True)  # footage akhir ditukar (permintaan pengguna),
 ]
 XTYPES = ["spin", "whip", "zoomthru", "flash", "whipv", "iris", "zoom", "whip", "flash", "spin",
           "zoomthru", "whipv", "iris", "flash", "zoom", "whip", "spin", "zoomthru", "flash", "whipv"]

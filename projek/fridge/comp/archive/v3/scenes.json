@@ -1,0 +1,68 @@
+[
+ {
+  "id": "s01",
+  "name": "Hook",
+  "start": 0.0,
+  "dur": 2.81
+ },
+ {
+  "id": "s02",
+  "name": "Banyak model",
+  "start": 2.81,
+  "dur": 3.022
+ },
+ {
+  "id": "s03",
+  "name": "2 pintu",
+  "start": 5.832,
+  "dur": 1.738
+ },
+ {
+  "id": "s04",
+  "name": "French Door",
+  "start": 7.57,
+  "dur": 1.164
+ },
+ {
+  "id": "s04b",
+  "name": "Side by side",
+  "start": 8.734,
+  "dur": 1.75
+ },
+ {
+  "id": "s05",
+  "name": "Design premium",
+  "start": 10.484,
+  "dur": 3.22
+ },
+ {
+  "id": "s06",
+  "name": "Ruang simpanan (VO 9537)",
+  "start": 13.704,
+  "dur": 6.136
+ },
+ {
+  "id": "s07",
+  "name": "Tak perlu bayar sekaligus",
+  "start": 19.84,
+  "dur": 3.941
+ },
+ {
+  "id": "s08",
+  "name": "Ansuran LG Subscribe",
+  "start": 23.781,
+  "dur": 5.382
+ },
+ {
+  "id": "s09",
+  "name": "CTA montaj",
+  "start": 29.163,
+  "dur": 9.716
+ },
+ {
+  "id": "s10",
+  "name": "End card",
+  "start": 38.879,
+  "dur": 2.4
+ }
+]

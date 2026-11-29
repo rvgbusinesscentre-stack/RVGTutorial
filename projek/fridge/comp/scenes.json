@@ -1,68 +1,74 @@
 [
  {
   "id": "s01",
-  "name": "Hook",
+  "name": "Hook (intro)",
   "start": 0.0,
-  "dur": 2.81
+  "dur": 3.25
  },
  {
   "id": "s02",
-  "name": "Banyak model",
-  "start": 2.81,
-  "dur": 3.022
+  "name": "Banyak model (video_1)",
+  "start": 3.25,
+  "dur": 3.1
  },
  {
   "id": "s03",
-  "name": "2 pintu",
-  "start": 5.832,
-  "dur": 1.738
+  "name": "2 pintu (v2)",
+  "start": 6.35,
+  "dur": 2.174
  },
  {
   "id": "s04",
-  "name": "French Door",
-  "start": 7.57,
-  "dur": 1.164
- },
- {
-  "id": "s04b",
-  "name": "Side by side",
-  "start": 8.734,
-  "dur": 1.75
+  "name": "Side by side (v3)",
+  "start": 8.524,
+  "dur": 2.4
  },
  {
   "id": "s05",
-  "name": "Design premium",
-  "start": 10.484,
-  "dur": 3.22
+  "name": "French Door (v4)",
+  "start": 10.924,
+  "dur": 1.846
  },
  {
   "id": "s06",
-  "name": "Ruang simpanan (VO 9537)",
-  "start": 13.704,
-  "dur": 6.136
+  "name": "Design premium (IMG_9536, ganti v5)",
+  "start": 12.77,
+  "dur": 3.22
  },
  {
   "id": "s07",
-  "name": "Tak perlu bayar sekaligus",
-  "start": 19.84,
-  "dur": 3.941
+  "name": "Ruang simpanan (v6)",
+  "start": 15.99,
+  "dur": 4.851
  },
  {
   "id": "s08",
-  "name": "Ansuran LG Subscribe",
-  "start": 23.781,
-  "dur": 5.382
+  "name": "Tak perlu bayar sekaligus (v7)",
+  "start": 20.841,
+  "dur": 3.941
  },
  {
   "id": "s09",
-  "name": "CTA montaj",
-  "start": 29.163,
-  "dur": 9.716
+  "name": "Ansuran LG Subscribe (v8)",
+  "start": 24.782,
+  "dur": 5.48
  },
  {
   "id": "s10",
+  "name": "CTA (v9)",
+  "start": 30.262,
+  "dur": 4.596
+ },
+ {
+  "id": "s11",
+  "name": "CTA (v10)",
+  "start": 34.858,
+  "dur": 4.241
+ },
+ {
+  "id": "s12",
   "name": "End card",
-  "start": 38.879,
+  "start": 39.099,
   "dur": 2.4
  }
 ]

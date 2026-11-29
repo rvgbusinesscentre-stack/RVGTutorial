@@ -1,4 +1,4 @@
-"""Jana index.html untuk video ALL FRIDGE PRODUCT — v3 (pace laju, gempak, eksklusif).
+"""Jana index.html untuk video ALL FRIDGE PRODUCT — v4 (klip susunan pengguna) / v3 (pace laju, gempak, eksklusif).
 
 Perubahan daripada v2 (archive/v2/):
 - Jeda senyap antara ayat dibuang (atas permintaan pengguna: pace lebih laju);
@@ -16,6 +16,7 @@ import json, html
 
 W = json.load(open("timing_words.json"))
 SIL = json.load(open("timing_silence.json"))  # senyap sebenar dalam audio
+W.update(json.load(open("timing_words_u.json"))); SIL.update(json.load(open("timing_silence_u.json")))
 
 FIX = {  # pembetulan ejaan yang disahkan pengguna (2026-11-29)
     ("9526", "KLG"): "LG", ("9544", "kuahkan"): "keluarkan", ("9545", "The"): "dengan",
@@ -28,38 +29,31 @@ XF = 0.28         # durasi transition
 
 # vis: senarai (anchor, sumber). anchor: 0 / saat dalam scene / "w:perkataan" / "end".
 # sumber: "sync" (video klip dialog itu sendiri) atau (fail, media_start).
-SCENES = [
-    dict(id="s01", name="Hook", dlg=("c9516", "9516", 0.0, 2.95), vis=[(0, "sync")],
+SCENES = [  # v4: ikut susunan klip pengguna (raw/upload_1), v5 diganti IMG_9536 dari Drive
+    dict(id="s01", name="Hook (intro)", dlg=("u_intro", "intro", 0.0, 3.39), vis=[(0, "sync")],
          title=("w:peti", ["PETI AIS", "BARU?"]), tail=0.08),
-    dict(id="s02", name="Banyak model", dlg=("c9526", "9526", 0.0, 2.95),
-         vis=[(0, "sync"), ("w:model", ("c9526_x14", 2.9))],
-         title=("w:macam-macam", ["MACAM-MACAM", "MODEL"]), tail=0.12),
-    dict(id="s03", name="2 pintu", dlg=("c9528", "9528", 0.0, 1.85),
-         vis=[(0, "sync"), ("w:dua", ("c9552_x14", 0.25))],
-         chip=("w:dua", "2 PINTU"), tail=0.45),
-    dict(id="s04", name="French Door", dlg=("c9531", "9531", 0.0, 1.5),
-         vis=[(0, "sync"), ("end", ("c9550_x14", 0.0))],
-         chip=(0.05, "FRENCH DOOR"), tail=0.6),
-    dict(id="s04b", name="Side by side", dlg=None, dur=1.75,
-         vis=[(0, ("c9530", 0.25)), (0.85, ("c9553_x14", 0.3))],
-         chip=(0.08, "SIDE BY SIDE")),
-    dict(id="s05", name="Design premium", dlg=("c9536", "9536", 0.0, 3.25), vis=[(0, "sync")],
+    dict(id="s02", name="Banyak model (video_1)", dlg=("u_video_1", "video_1", 0.0, 3.0), vis=[(0, "sync")],
+         title=("w:macam-macam", ["MACAM-MACAM", "MODEL"]), tail=0.1),
+    dict(id="s03", name="2 pintu (v2)", dlg=("u_v2", "v2", 0.0, 2.9), vis=[(0, "sync")],
+         chip=("w:dua", "2 PINTU"), tail=0.8),
+    dict(id="s04", name="Side by side (v3)", dlg=None, dur=2.4, vis=[(0, ("u_v3", 0.3))],
+         chip=(0.05, "SIDE BY SIDE")),
+    dict(id="s05", name="French Door (v4)", dlg=("u_v4", "v4", 0.0, 3.1), vis=[(0, "sync")],
+         chip=("w:french", "FRENCH DOOR"), tail=1.1),
+    dict(id="s06", name="Design premium (IMG_9536, ganti v5)", dlg=("c9536", "9536", 0.0, 3.25), vis=[(0, "sync")],
          chip=("w:design", "DESIGN PREMIUM"), tail=0.08),
-    dict(id="s06", name="Ruang simpanan (VO 9537)", dlg=("vo9537", "9537", 1.25, 8.05),
-         vis="even:" + json.dumps([["c9556_x14", 0.0], ["c9555_x14", 0.1], ["c9554_x14", 0.0], ["c9557_x14", 0.4]]),
+    dict(id="s07", name="Ruang simpanan (v6)", dlg=("u_v6", "v6", 0.0, 5.22), vis=[(0, "sync")],
          chip=("w:keperluan", "IKUT KEPERLUAN KELUARGA"), tail=0.08),
-    dict(id="s07", name="Tak perlu bayar sekaligus", dlg=("c9544", "9544", 0.0, 4.05),
+    dict(id="s08", name="Tak perlu bayar sekaligus (v7)", dlg=("u_v7", "v7", 0.0, 4.2),
          vis=[(0, "sync"), ("w:ribuan", ("c9549", 0.1))],
          title=("w:tak", ["TAK PERLU BAYAR", "SEKALIGUS"]), tail=0.1),
-    dict(id="s08", name="Ansuran LG Subscribe", dlg=("c9545", "9545", 0.0, 5.85), vis=[(0, "sync")],
+    dict(id="s09", name="Ansuran LG Subscribe (v8)", dlg=("u_v8", "v8", 0.0, 5.36), vis=[(0, "sync")],
          sublogo="w:dengan", title=("w:ansuran", ["ANSURAN", "BULANAN"]), tail=0.12),
-    dict(id="s09", name="CTA montaj", dlg=("c9547", "9547", 0.0, 10.35),
-         vis="even:" + json.dumps([["c9547_x14", 0.0], ["c9550_x14", 0.6], ["c9557_x14", 1.4], ["c9553_x14", 1.2],
-                                   ["c9556_x14", 0.9], ["c9526_x14", 3.0], ["c9547_x14", 3.4], ["c9552_x14", 0.9],
-                                   ["c9555_x14", 0.8], ["c9547_x14", 5.8]]),
-         title=("w:pm", ["PM NAJAA", "SEKARANG"]), title_until="w:jangan",
+    dict(id="s10", name="CTA (v9)", dlg=("u_v9", "v9", 0.0, 4.92), vis=[(0, "sync")],
+         title=("w:pm", ["PM NAJAA", "SEKARANG"]), tail=0.06),
+    dict(id="s11", name="CTA (v10)", dlg=("u_v10", "v10", 0.0, 4.39), vis=[(0, "sync")],
          chip=("w:jangan", "JANGAN TUNGGU ROSAK"), tail=0.15),
-    dict(id="s10", name="End card", dlg=None, dur=2.4, vis=[(0, ("c9549", 1.6))], endcard=True),
+    dict(id="s12", name="End card", dlg=None, dur=2.4, vis=[(0, ("c9549", 1.6))], endcard=True),
 ]
 XTYPES = ["spin", "whip", "zoomthru", "flash", "whipv", "iris", "zoom", "whip", "flash", "spin",
           "zoomthru", "whipv", "iris", "flash", "zoom", "whip", "spin", "zoomthru", "flash", "whipv"]
@@ -94,7 +88,7 @@ for sc in SCENES:
                 continue
             if sa2 > cur + 0.05: segs.append([cur, min(sa2, me)])
             cur = max(cur, sb2)
-        if me > cur + 0.05: segs.append([cur, me])
+        if me > cur + 0.25: segs.append([cur, me])   # elak segmen kecil di hujung
         ot = s0
         for sg in segs:
             sg.append(ot); ot += sg[1] - sg[0]
@@ -148,6 +142,14 @@ for sc in SCENES:
     marks.append((sc["id"], sc["name"], s0, sc["dur"]))
     t = round(s0 + dur, 3)
 TOTAL = t
+# Gabung shot bersambung (fail sama, media berterusan) supaya tiada lompatan
+_m = []
+for sh in shots:
+    if _m and _m[-1]["f"] == sh["f"] and abs(sh["ms"] - (_m[-1]["ms"] + _m[-1]["d"])) < 0.05 and abs(sh["st"] - (_m[-1]["st"] + _m[-1]["d"])) < 0.01:
+        _m[-1]["d"] += sh["d"]
+    else:
+        _m.append(sh)
+shots = _m
 
 els, tl, cuts, impacts = [], [], [], []
 def sfx(id_, f, at, vol, d=0.9):
@@ -169,6 +171,8 @@ for i, sh in enumerate(shots):
         continue
     c = sh["st"]; prev = shots[i - 1]; pv = f'v{i-1:02d}'
     # Potongan lompat dalam klip sama: punch-in tanpa animasi
+    if prev["f"] == sh["f"] and abs(sh["ms"] - (prev["ms"] + prev["d"])) < 0.05:
+        cuts.append((c, "seamless")); continue          # media bersambung: tiada potongan kelihatan
     if sh["sync"] and prev["sync"] and prev["sc"] == sh["sc"] and prev["f"] == sh["f"]:
         tl.append(f'tl.set("#{vid}",{{scale:{1.24 if i % 2 else 1.08}}},{c:.3f});')
         cuts.append((c, "punch")); continue
@@ -288,7 +292,7 @@ els.append(f'<div class="clip logo" id="logo" data-start="0" data-duration="{TOT
            f'<div class="lw"><img src="assets/lg_subscribe_white.png" alt="LG Subscribe"><div class="sheen"></div></div></div>')
 tl.append('tl.fromTo("#logo .lw",{clipPath:"inset(0% 100% 0% 0%)",opacity:0},{clipPath:"inset(0% 0% 0% 0%)",opacity:1,duration:.7,ease:"expo.out"},0.05);')
 sfx("logosx", "shine.wav", 0.2, 0.18)
-s08 = next(s for s in SCENES if s["id"] == "s08"); s09 = next(s for s in SCENES if s["id"] == "s09"); s10 = SCENES[-1]
+s08 = next(s for s in SCENES if s["id"] == "s09"); s09 = next(s for s in SCENES if s["id"] == "s10"); s10 = SCENES[-1]
 for at in [0.4, s08["anchor"]("w:dengan") + 0.2, s09["anchor"]("w:pm") + 0.2, s10["s0"] + 0.5]:
     tl.append(f'tl.fromTo("#logo .sheen",{{xPercent:-120}},{{xPercent:120,duration:.8,ease:"power2.inOut"}},{at:.3f});')
 tl.append(f'tl.to("#logo",{{y:210,scale:1.6,duration:.6,ease:"expo.inOut"}},{s10["s0"]:.3f});')

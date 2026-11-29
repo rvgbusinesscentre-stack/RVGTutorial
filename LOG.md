@@ -13,3 +13,4 @@
 | 2026-11-29 | v5_s, v5ss (4K) | Ganti v6 (saat 16) dengan v5_s + v5ss, disambung pada senyap 4.88 s dalam VO asal IMG_9537. 43.0 s | FRIDGE_preview_v8.mp4 |
 | 2026-11-29 | v7 | Buang cutaway IMG_9549 (pegang kepala) pada "ribuan ringgit" saat 24, pengguna rasa tiba-tiba. 43.0 s | FRIDGE_preview_v9.mp4 |
 | 2026-11-29 | Semua klip | Sari kata: "Ejap"→"Eh jap", "survei"→"survey". EXPORT AKHIR: 1080x1920, 30 fps, H.264 High yuv420p CRF 16, BT.709 TV, keyframe 2 s, AAC 256k 48 kHz stereo, −14.7 LUFS / −1.8 dBTP, faststart, 43.0 s, 51.8 MB | NAJAA_LG_Subscribe_All_Fridge_FINAL.mp4 |
+| 2026-11-29 | v10 | Tutup kamera ke siling di hujung v10: B-roll side by side (9553) dari "lama", pan peti ais (9547) dari "nak". Export akhir semula: −14.4 LUFS / −2.0 dBTP, 43.0 s, 52.0 MB | NAJAA_LG_Subscribe_All_Fridge_FINAL.mp4 |

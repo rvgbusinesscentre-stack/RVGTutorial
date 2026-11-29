@@ -53,7 +53,8 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
          sublogo="w:dengan", title=("w:ansuran", ["ANSURAN", "BULANAN"]), tail=0.12),
     dict(id="s10", name="CTA (v9)", dlg=("u_v9", "v9", 0.0, 4.92), vis=[(0, "sync")],
          title=("w:pm", ["PM NAJAA", "SEKARANG"]), tail=0.06),
-    dict(id="s11", name="CTA (v10)", dlg=("u_v10", "v10", 0.0, 4.39), vis=[(0, "sync")],
+    dict(id="s11", name="CTA (v10)", dlg=("u_v10", "v10", 0.0, 4.39),
+         vis=[(0, "sync"), ("w:lama", ("c9553_x14", 0.3)), ("w:nak", ("c9547_x14", 3.4))],  # tutup kamera ke siling
          chip=("w:jangan", "JANGAN TUNGGU ROSAK"), tail=0.15),
     dict(id="s12", name="End card", dlg=None, dur=2.4, vis=[(0, ("c9549", 1.6))], endcard=True),
 ]

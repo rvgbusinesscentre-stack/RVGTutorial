@@ -1,0 +1,58 @@
+[
+ {
+  "t": 2.95,
+  "type": "zoom"
+ },
+ {
+  "t": 5.9,
+  "type": "whip"
+ },
+ {
+  "t": 6.95,
+  "type": "flash"
+ },
+ {
+  "t": 8.4,
+  "type": "iris"
+ },
+ {
+  "t": 9.3,
+  "type": "whip"
+ },
+ {
+  "t": 10.8,
+  "type": "zoom"
+ },
+ {
+  "t": 14.05,
+  "type": "slide"
+ },
+ {
+  "t": 15.85,
+  "type": "flash"
+ },
+ {
+  "t": 17.35,
+  "type": "iris"
+ },
+ {
+  "t": 19.05,
+  "type": "whip"
+ },
+ {
+  "t": 20.85,
+  "type": "zoom"
+ },
+ {
+  "t": 24.9,
+  "type": "flash"
+ },
+ {
+  "t": 30.75,
+  "type": "slide"
+ },
+ {
+  "t": 41.1,
+  "type": "iris"
+ }
+]

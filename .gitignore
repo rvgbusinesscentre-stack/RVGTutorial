@@ -24,3 +24,5 @@ node_modules/
 .hyperframes/
 projek/*/comp/assets/
 projek/*/storyboard_*/
+output/.*/
+output/work-*/

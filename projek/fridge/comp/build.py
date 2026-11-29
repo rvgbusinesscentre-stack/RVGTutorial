@@ -25,8 +25,8 @@ FIX = {  # pembetulan ejaan yang disahkan pengguna (2026-11-29)
 }
 GOLD = "#E9C987"
 PRE, POST = 0.04, 0.06   # nafas yang dikekalkan sebelum/selepas ucapan
-TAIL = 0.30       # shot keluar dipanjangkan untuk transition bertindih
-XF = 0.28         # durasi transition
+TAIL = 0.35       # shot keluar dipanjangkan untuk crossfade
+XF = 0.35         # durasi crossfade
 
 # vis: senarai (anchor, sumber). anchor: 0 / saat dalam scene / "w:perkataan" / "end".
 # sumber: "sync" (video klip dialog itu sendiri) atau (fail, media_start).
@@ -42,7 +42,7 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
     dict(id="s05", name="French Door (v4)", dlg=("u_v4", "v4", 0.0, 3.1), vis=[(0, "sync")],
          chip=("w:french", "FRENCH DOOR"), tail=1.1),
     dict(id="s06", name="Design premium (v5)", dlg=("u_v5", "v5", 0.0, 3.45), vis=[(0, "sync")],
-         chip=("w:design", "DESIGN PREMIUM"), tail=0.3, keep_pauses=True),
+         chip=("w:design", "DESIGN PREMIUM"), tail=0.05, keep_pauses=True),
     dict(id="s07", name="Ruang simpanan (v5_s, ganti v6)", dlg=("u_v5_s", "v5_s", 0.0, 3.28), vis=[(0, "sync")], tail=0.0),
     dict(id="s07b", name="Ruang simpanan (v5ss, ganti v6)", dlg=("u_v5ss", "v5ss", 0.142, 3.45),
          vis=[(0, "sync"), ("w:simpan", ("c9554_x14", 0.0)), ("w:pun", ("c9550_x14", 0.5))],  # kurangkan shot dalam side by side
@@ -173,41 +173,16 @@ for i, sh in enumerate(shots):
     a, b = (-1.2, 1.2) if i % 2 == 0 else (1.2, -1.2)
     tl.append(f'tl.fromTo("#{vid}",{{yPercent:{a}}},{{yPercent:{b},duration:{d:.3f},ease:"none"}},{sh["st"]:.3f});')
     if i == 0:
-        tl.append(f'tl.fromTo("#{vid}",{{filter:"blur(16px) brightness(1.8)",scale:1.35}},{{filter:"blur(0px) brightness(1)",scale:1.08,duration:.5,ease:"expo.out"}},0);')
-        impacts.append(0.0)
+        tl.append(f'tl.fromTo("#{vid}",{{opacity:0}},{{opacity:1,duration:.5,ease:"power1.out"}},0);')
         continue
-    c = sh["st"]; prev = shots[i - 1]; pv = f'v{i-1:02d}'
-    # Potongan lompat dalam klip sama: punch-in tanpa animasi
+    c = sh["st"]; prev = shots[i - 1]
     if prev["f"] == sh["f"] and abs(sh["ms"] - (prev["ms"] + prev["d"])) < 0.05:
-        cuts.append((c, "seamless")); continue          # media bersambung: tiada potongan kelihatan
+        cuts.append((c, "seamless")); continue
     if sh["sync"] and prev["sync"] and prev["sc"] == sh["sc"] and prev["f"] == sh["f"]:
-        tl.append(f'tl.set("#{vid}",{{scale:{1.24 if i % 2 else 1.08}}},{c:.3f});')
-        cuts.append((c, "punch")); continue
-    x = XTYPES[xi % len(XTYPES)]; xi += 1
-    cuts.append((c, x))
-    if x == "spin":
-        tl.append(f'tl.fromTo("#{vid}",{{rotation:-14,scale:1.55,opacity:0,filter:"blur(20px)"}},{{rotation:0,scale:1.08,opacity:1,filter:"blur(0px)",duration:{XF+0.08},ease:"expo.out"}},{c:.3f});')
-        tl.append(f'tl.to("#{pv}",{{rotation:12,scale:1.4,filter:"blur(16px)",duration:{XF},ease:"power3.in"}},{c-0.1:.3f});')
-    elif x == "zoomthru":
-        tl.append(f'tl.to("#{pv}",{{scale:2.6,opacity:0,filter:"blur(14px)",duration:{XF},ease:"power3.in"}},{c-0.12:.3f});')
-        tl.append(f'tl.fromTo("#{vid}",{{scale:.72,filter:"blur(12px)"}},{{scale:1.08,filter:"blur(0px)",duration:{XF+0.1},ease:"expo.out"}},{c:.3f});')
-    elif x == "zoom":
-        tl.append(f'tl.fromTo("#{vid}",{{opacity:0,scale:1.4,filter:"blur(18px)"}},{{opacity:1,scale:1.08,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-    elif x == "whip":
-        tl.append(f'tl.fromTo("#{vid}",{{x:1100,filter:"blur(28px)"}},{{x:0,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-        tl.append(f'tl.to("#{pv}",{{x:-900,filter:"blur(28px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-    elif x == "whipv":
-        tl.append(f'tl.fromTo("#{vid}",{{y:1950,filter:"blur(28px)"}},{{y:0,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-        tl.append(f'tl.to("#{pv}",{{y:-1400,filter:"blur(28px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-    elif x == "iris":
-        tl.append(f'tl.fromTo("#{vid}",{{clipPath:"circle(0% at 50% 45%)"}},{{clipPath:"circle(120% at 50% 45%)",duration:{XF+0.08},ease:"power3.inOut"}},{c-0.06:.3f});')
-    elif x == "flash":
-        fid = f'fl{i:02d}'
-        els.append(f'<div class="clip flash" id="{fid}" data-start="{c-0.1:.3f}" data-duration="0.45" data-track-index="6"></div>')
-        tl.append(f'tl.fromTo("#{fid}",{{opacity:0}},{{opacity:.95,duration:.1,ease:"power2.in"}},{c-0.1:.3f});')
-        tl.append(f'tl.to("#{fid}",{{opacity:0,duration:.3,ease:"power2.out"}},{c:.3f});')
-        tl.append(f'tl.fromTo("#{vid}",{{scale:1.25}},{{scale:1.08,duration:.4,ease:"expo.out"}},{c:.3f});')
-    sfx(f"sx{i:02d}", "whoosh.wav", c - 0.2, 0.28, 0.5)
+        tl.append(f'tl.fromTo("#{vid}",{{opacity:0}},{{opacity:1,duration:.12,ease:"none"}},{c:.3f});')   # jump cut: fade pendek
+        cuts.append((c, "softcut")); continue
+    tl.append(f'tl.fromTo("#{vid}",{{opacity:0,scale:1.12}},{{opacity:1,scale:1.08,duration:{XF},ease:"power1.inOut"}},{c:.3f});')
+    cuts.append((c, "crossfade"))
 
 # ---- Dialog, sari kata karaoke, grafik ---------------------------------------
 for au in audios:
@@ -223,8 +198,7 @@ def chunks(words, maxw=3):
     return out
 
 def impact(at, strength=1.0):
-    impacts.append(at)
-    sfx(f"bm{len(impacts):02d}", "boom.wav", at, round(0.55 * strength, 2), 0.9)
+    pass   # versi smooth: tiada boom/gegaran/kilatan
 
 for sc in SCENES:
     s0, dur, A = sc["s0"], sc["dur"], sc["anchor"]
@@ -235,11 +209,12 @@ for sc in SCENES:
         if gi + 1 < len(groups): b = min(b, groups[gi + 1][0]["rs"])
         spans = "".join(f'<span class="w" id="{cid}w{j}">{html.escape(w["txt"].rstrip(",.").upper())}</span> ' for j, w in enumerate(g))
         els.append(f'<div class="clip cap" id="{cid}" data-start="{a:.3f}" data-duration="{max(b-a,0.1):.3f}" data-track-index="2">{spans}</div>')
+        tl.append(f'tl.fromTo("#{cid}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.18,ease:"power1.out"}},{a:.3f});')
         for j, w in enumerate(g):
             wid = f"#{cid}w{j}"
-            tl.append(f'tl.fromTo("{wid}",{{opacity:0,scale:.4,y:24}},{{opacity:1,scale:1.12,y:0,color:"{GOLD}",duration:.14,ease:"back.out(3)"}},{w["rs"]:.3f});')
+            tl.append(f'tl.to("{wid}",{{color:"{GOLD}",duration:.1}},{w["rs"]:.3f});')
             nxt = g[j + 1]["rs"] if j + 1 < len(g) else b
-            tl.append(f'tl.to("{wid}",{{scale:1,color:"#ffffff",duration:.12}},{max(nxt, w["rs"]+0.15):.3f});')
+            if nxt < b - 0.01: tl.append(f'tl.to("{wid}",{{color:"#ffffff",duration:.12}},{max(nxt, w["rs"]+0.15):.3f});')
     if "title" in sc:
         an, (l1, l2) = sc["title"]; a = A(an); tid = sc["id"] + "t"
         en = A(sc["title_until"]) if "title_until" in sc else s0 + dur
@@ -248,61 +223,49 @@ for sc in SCENES:
         els.append(f'<div class="clip title" id="{tid}" data-start="{a:.3f}" data-duration="{en-a:.3f}" data-track-index="3">'
                    f'<div class="mask"><div class="l1" style="font-size:{fs}px">{chars}</div></div>'
                    f'<div class="mask"><div class="l2" style="font-size:{fs}px">{html.escape(l2)}</div></div><div class="rule"></div></div>')
-        tl.append(f'tl.from("#{tid} .ch",{{yPercent:120,rotation:14,opacity:0,duration:.38,stagger:.028,ease:"back.out(2.2)"}},{a:.3f});')
-        tl.append(f'tl.from("#{tid} .l2",{{yPercent:110,scale:1.25,duration:.45,ease:"expo.out",transformOrigin:"0% 100%"}},{a+0.18:.3f});')
-        tl.append(f'tl.fromTo("#{tid} .l2",{{backgroundPosition:"-120% 0"}},{{backgroundPosition:"220% 0",duration:.9,ease:"power2.inOut"}},{a+0.4:.3f});')
-        tl.append(f'tl.from("#{tid} .rule",{{scaleX:0,duration:.5,ease:"expo.out",transformOrigin:"0% 50%"}},{a+0.3:.3f});')
-        tl.append(f'tl.to("#{tid}",{{opacity:0,y:-30,filter:"blur(10px)",duration:.2}},{en-0.2:.3f});')
+        tl.append(f'tl.from("#{tid} .l1, #{tid} .l2",{{yPercent:100,opacity:0,duration:.6,stagger:.12,ease:"power3.out"}},{a:.3f});')
+        tl.append(f'tl.from("#{tid} .rule",{{scaleX:0,duration:.6,ease:"power2.out",transformOrigin:"0% 50%"}},{a+0.3:.3f});')
+        tl.append(f'tl.to("#{tid}",{{opacity:0,duration:.3,ease:"power1.in"}},{en-0.3:.3f});')
         impact(a + 0.18)
     if "sublogo" in sc:
         a = A(sc["sublogo"]); sid = sc["id"] + "s"
         b = A(sc["title"][0]) if "title" in sc else s0 + dur
         els.append(f'<div class="clip glass sublogo" id="{sid}" data-start="{a:.3f}" data-duration="{b-a:.3f}" data-track-index="3">'
                    f'<span>dengan</span><img src="assets/lg_subscribe_white.png" alt="LG Subscribe"></div>')
-        tl.append(f'tl.fromTo("#{sid}",{{clipPath:"inset(0% 100% 0% 0% round 60px)",scale:1.2}},{{clipPath:"inset(0% 0% 0% 0% round 60px)",scale:1,duration:.5,ease:"expo.out"}},{a:.3f});')
+        tl.append(f'tl.fromTo("#{sid}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.45,ease:"power2.out"}},{a:.3f});')
         tl.append(f'tl.to("#{sid}",{{opacity:0,y:-20,duration:.2}},{b-0.2:.3f});')
-        sfx("sublogosx", "shine.wav", a + 0.1, 0.22)
     if "chip" in sc:
         an, txt = sc["chip"]; a = A(an); cid = sc["id"] + "k"
         els.append(f'<div class="clip glass chip" id="{cid}" data-start="{a:.3f}" data-duration="{s0+dur-a:.3f}" data-track-index="3">'
                    f'<i></i>{html.escape(txt)}</div>')
-        tl.append(f'tl.fromTo("#{cid}",{{clipPath:"inset(0% 100% 0% 0% round 60px)",x:-40,scale:1.15}},{{clipPath:"inset(0% 0% 0% 0% round 60px)",x:0,scale:1,duration:.45,ease:"expo.out"}},{a:.3f});')
-        tl.append(f'tl.from("#{cid} i",{{scale:0,duration:.3,ease:"back.out(3)"}},{a+0.15:.3f});')
+        tl.append(f'tl.fromTo("#{cid}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.45,ease:"power2.out"}},{a:.3f});')
         impact(a + 0.05, 0.8)
     if sc.get("endcard"):
         eid = sc["id"] + "e"
         els.append(f'<div class="clip endcard" id="{eid}" data-start="{s0:.3f}" data-duration="{dur:.3f}" data-track-index="4">'
                    f'<div class="ec-k">PM</div><div class="ec-n"><span>NAJAA</span></div><div class="ec-r"></div>'
                    f'<div class="ec-s">Survey ikut bajet rumah korang</div></div>')
-        tl.append(f'tl.from("#{eid}",{{opacity:0,duration:.25}},{s0:.3f});')
-        tl.append(f'tl.from("#{eid} .ec-k",{{y:30,opacity:0,scaleX:1.6,duration:.5,ease:"expo.out"}},{s0+0.1:.3f});')
-        tl.append(f'tl.from("#{eid} .ec-n span",{{yPercent:110,scale:1.3,duration:.55,ease:"expo.out"}},{s0+0.18:.3f});')
+        tl.append(f'tl.from("#{eid}",{{opacity:0,duration:.5}},{s0:.3f});')
+        tl.append(f'tl.from("#{eid} .ec-k",{{y:20,opacity:0,duration:.5,ease:"power2.out"}},{s0+0.15:.3f});')
+        tl.append(f'tl.from("#{eid} .ec-n span",{{yPercent:100,duration:.7,ease:"power3.out"}},{s0+0.25:.3f});')
         tl.append(f'tl.fromTo("#{eid} .ec-n span",{{backgroundPosition:"-120% 0"}},{{backgroundPosition:"220% 0",duration:1.1,ease:"power2.inOut"}},{s0+0.6:.3f});')
         tl.append(f'tl.from("#{eid} .ec-r",{{scaleX:0,duration:.6,ease:"expo.out"}},{s0+0.4:.3f});')
         tl.append(f'tl.from("#{eid} .ec-s",{{y:20,opacity:0,filter:"blur(8px)",duration:.4,ease:"power3.out"}},{s0+0.55:.3f});')
         impact(s0 + 0.2)
-        sfx("ecsx", "shine.wav", s0 + 0.6, 0.25)
+        sfx("ecsx", "shine.wav", s0 + 0.6, 0.12)
         lastv = f'v{len(shots)-1:02d}'
-        tl.append(f'tl.fromTo("#{lastv}",{{y:0,scale:1.08}},{{y:160,scale:1.24,duration:.8,ease:"expo.inOut"}},{s0:.3f});')
-
-# ---- Impact: gegaran kamera + kilatan emas ------------------------------------
-for k, at in enumerate(sorted(set(round(x, 3) for x in impacts))):
-    for j, (dx, dy) in enumerate([(14, -10), (-12, 8), (9, -6), (-6, 4), (3, -2), (0, 0)]):
-        tl.append(f'tl.to("#stage",{{x:{dx},y:{dy},duration:.035,ease:"none"}},{at + j*0.035:.3f});')
-    sid = f"st{k:02d}"
-    els.append(f'<div class="clip streak" id="{sid}" data-start="{at:.3f}" data-duration="0.45" data-track-index="6"></div>')
-    tl.append(f'tl.fromTo("#{sid}",{{xPercent:-120,opacity:.9}},{{xPercent:120,opacity:0,duration:.42,ease:"power2.out"}},{at:.3f});')
+        tl.append(f'tl.fromTo("#{lastv}",{{y:0,scale:1.08}},{{y:160,scale:1.24,duration:1.2,ease:"power2.inOut"}},{s0:.3f});')
 
 # ---- Lapisan tetap -------------------------------------------------------------
 els.append(f'<div class="clip grade" id="grade" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="1"></div>')
 els.append(f'<div class="clip logo" id="logo" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="8">'
            f'<div class="lw"><img src="assets/lg_subscribe_white.png" alt="LG Subscribe"><div class="sheen"></div></div></div>')
-tl.append('tl.fromTo("#logo .lw",{clipPath:"inset(0% 100% 0% 0%)",opacity:0},{clipPath:"inset(0% 0% 0% 0%)",opacity:1,duration:.7,ease:"expo.out"},0.05);')
-sfx("logosx", "shine.wav", 0.2, 0.18)
+tl.append('tl.fromTo("#logo .lw",{opacity:0},{opacity:1,duration:.8,ease:"power1.out"},0.05);')
+sfx("logosx", "shine.wav", 0.3, 0.1)
 s08 = next(s for s in SCENES if s["id"] == "s09"); s09 = next(s for s in SCENES if s["id"] == "s10"); s10 = SCENES[-1]
-for at in [0.4, s08["anchor"]("w:dengan") + 0.2, s09["anchor"]("w:pm") + 0.2, s10["s0"] + 0.5]:
+for at in [0.6, s10["s0"] + 0.6]:
     tl.append(f'tl.fromTo("#logo .sheen",{{xPercent:-120}},{{xPercent:120,duration:.8,ease:"power2.inOut"}},{at:.3f});')
-tl.append(f'tl.to("#logo",{{y:210,scale:1.6,duration:.6,ease:"expo.inOut"}},{s10["s0"]:.3f});')
+tl.append(f'tl.to("#logo",{{y:210,scale:1.6,duration:1.0,ease:"power2.inOut"}},{s10["s0"]:.3f});')
 
 json.dump([dict(id=i, name=n, start=round(s, 3), dur=d) for i, n, s, d in marks], open("scenes.json", "w"), indent=1, ensure_ascii=False)
 json.dump([dict(t=round(c, 3), type=x) for c, x in cuts], open("cuts.json", "w"), indent=1)

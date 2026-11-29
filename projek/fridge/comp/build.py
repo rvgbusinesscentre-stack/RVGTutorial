@@ -36,7 +36,7 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
          title=("w:macam-macam", ["MACAM-MACAM", "MODEL"]), tail=0.1),
     dict(id="s03", name="2 pintu (v2)", dlg=("u_v2", "v2", 0.0, 2.9), vis=[(0, "sync")],
          chip=("w:dua", "2 PINTU"), tail=0.8),
-    dict(id="s04", name="Side by side (v4_s, ganti v3)", dlg=("u_v4_s", "v4_s", 0.0, 2.63), vis=[(0, "sync")],
+    dict(id="s04", name="Side by side (v4_ss 4K, ganti v4_s/v3)", dlg=("u_v4_ss", "v4_ss", 0.0, 2.72), vis=[(0, "sync")],
          chip=("w:side", "SIDE BY SIDE"), tail=1.1),
     dict(id="s05", name="French Door (v4)", dlg=("u_v4", "v4", 0.0, 3.1), vis=[(0, "sync")],
          chip=("w:french", "FRENCH DOOR"), tail=1.1),

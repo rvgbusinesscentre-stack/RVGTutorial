@@ -19,56 +19,56 @@
  },
  {
   "id": "s04",
-  "name": "Side by side (v4_s, ganti v3)",
+  "name": "Side by side (v4_ss 4K, ganti v4_s/v3)",
   "start": 8.524,
-  "dur": 1.957
+  "dur": 1.97
  },
  {
   "id": "s05",
   "name": "French Door (v4)",
-  "start": 10.481,
+  "start": 10.494,
   "dur": 1.846
  },
  {
   "id": "s06",
   "name": "Design premium (v5)",
-  "start": 12.327,
+  "start": 12.34,
   "dur": 3.75
  },
  {
   "id": "s07",
   "name": "Ruang simpanan (v6)",
-  "start": 16.077,
+  "start": 16.09,
   "dur": 4.851
  },
  {
   "id": "s08",
   "name": "Tak perlu bayar sekaligus (v7)",
-  "start": 20.928,
+  "start": 20.941,
   "dur": 3.941
  },
  {
   "id": "s09",
   "name": "Ansuran LG Subscribe (v8)",
-  "start": 24.869,
+  "start": 24.882,
   "dur": 5.48
  },
  {
   "id": "s10",
   "name": "CTA (v9)",
-  "start": 30.349,
+  "start": 30.362,
   "dur": 4.596
  },
  {
   "id": "s11",
   "name": "CTA (v10)",
-  "start": 34.945,
+  "start": 34.958,
   "dur": 4.241
  },
  {
   "id": "s12",
   "name": "End card",
-  "start": 39.186,
+  "start": 39.199,
   "dur": 2.4
  }
 ]

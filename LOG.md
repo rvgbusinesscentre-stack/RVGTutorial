@@ -9,3 +9,4 @@
 | 2026-11-29 | 10 klip upload pengguna (raw/upload_1: intro, video_1, v2–v4, v6–v10) + IMG_9536 ganti v5 | v4: ikut susunan klip pengguna, kekalkan potongan dalaman, gaya v3 di atas; CTA kini penyampai depan kamera (v9, v10). ~41.5 s | FRIDGE_preview_v4.mp4 |
 | 2026-11-29 | + v4_s, v5 (upload) | Susunan akhir pengguna: intro, video_1, v2, v4_s (ganti v3), v4, v5, v6–v10, end card. Teks v4_s "Side by side" (ASR dengar "Saya baik-baik") perlu disahkan. 41.3 s | FRIDGE_preview_v5.mp4 |
 | 2026-11-29 | v5 | Pengguna rasa v5 tiba-tiba laju: audio v5 disahkan sama kelajuan (korelasi 1.0 dengan IMG_9536); punca ialah jeda dalaman 0.21 s yang dibuang. Jeda dikekalkan untuk v5 (keep_pauses), ekor 0.3 s | FRIDGE_preview_v6.mp4 |
+| 2026-11-29 | v4_ss (4K) | Ganti v4_s dengan v4_s versi 4K (v4_ss). Preview v6 (pembaikan v5 sahaja) digantikan v7 | FRIDGE_preview_v7.mp4 |

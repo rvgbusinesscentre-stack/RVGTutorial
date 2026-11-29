@@ -29,18 +29,18 @@ XF = 0.28         # durasi transition
 
 # vis: senarai (anchor, sumber). anchor: 0 / saat dalam scene / "w:perkataan" / "end".
 # sumber: "sync" (video klip dialog itu sendiri) atau (fail, media_start).
-SCENES = [  # v4: ikut susunan klip pengguna (raw/upload_1), v5 diganti IMG_9536 dari Drive
+SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
     dict(id="s01", name="Hook (intro)", dlg=("u_intro", "intro", 0.0, 3.39), vis=[(0, "sync")],
          title=("w:peti", ["PETI AIS", "BARU?"]), tail=0.08),
     dict(id="s02", name="Banyak model (video_1)", dlg=("u_video_1", "video_1", 0.0, 3.0), vis=[(0, "sync")],
          title=("w:macam-macam", ["MACAM-MACAM", "MODEL"]), tail=0.1),
     dict(id="s03", name="2 pintu (v2)", dlg=("u_v2", "v2", 0.0, 2.9), vis=[(0, "sync")],
          chip=("w:dua", "2 PINTU"), tail=0.8),
-    dict(id="s04", name="Side by side (v3)", dlg=None, dur=2.4, vis=[(0, ("u_v3", 0.3))],
-         chip=(0.05, "SIDE BY SIDE")),
+    dict(id="s04", name="Side by side (v4_s, ganti v3)", dlg=("u_v4_s", "v4_s", 0.0, 2.63), vis=[(0, "sync")],
+         chip=("w:side", "SIDE BY SIDE"), tail=1.1),
     dict(id="s05", name="French Door (v4)", dlg=("u_v4", "v4", 0.0, 3.1), vis=[(0, "sync")],
          chip=("w:french", "FRENCH DOOR"), tail=1.1),
-    dict(id="s06", name="Design premium (IMG_9536, ganti v5)", dlg=("c9536", "9536", 0.0, 3.25), vis=[(0, "sync")],
+    dict(id="s06", name="Design premium (v5)", dlg=("u_v5", "v5", 0.0, 3.45), vis=[(0, "sync")],
          chip=("w:design", "DESIGN PREMIUM"), tail=0.08),
     dict(id="s07", name="Ruang simpanan (v6)", dlg=("u_v6", "v6", 0.0, 5.22), vis=[(0, "sync")],
          chip=("w:keperluan", "IKUT KEPERLUAN KELUARGA"), tail=0.08),

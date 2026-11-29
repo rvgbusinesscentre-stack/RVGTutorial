@@ -18,3 +18,9 @@ work/
 *.M4V
 *.WAV
 *.MP3
+
+# Projek: dependensi, aset media dan gambar storyboard (wajah penyampai; repo public)
+node_modules/
+.hyperframes/
+projek/*/comp/assets/
+projek/*/storyboard_*/

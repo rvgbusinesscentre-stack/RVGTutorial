@@ -1,4 +1,4 @@
-# Plan: Video ALL FRIDGE PRODUCT (draf v1, menunggu kelulusan)
+# Plan: Video ALL FRIDGE PRODUCT (v1, DILULUSKAN 2026-11-29)
 
 Sumber: folder Drive "ALL FRIDGE PRODUCT PROJCT" (19 klip MOV, 1080x1920 selepas putaran, 60 fps, SDR BT.709).
 Formula: SEEIUWTOA (~40–48 s), 9:16.
@@ -7,14 +7,14 @@ Formula: SEEIUWTOA (~40–48 s), 9:16.
 |---|---|---|---|
 | 1 | 9516 | "Ejap, korang tengah cari peti ais baru? Janganlah scroll dulu" | Hook, muka penuh + teks besar |
 | 2 | 9526 | "Di LG ni macam-macam model yang korang boleh pilih" | Penyampai + deretan peti ais |
-| 3 | 9528 → 9551/9552 | "Nak peti sejuk [?] pintu?" | Label + B-roll peti 2 pintu |
+| 3 | 9528 → 9551/9552 | "Nak peti sejuk dua pintu?" | Label + B-roll peti 2 pintu |
 | 4 | 9531 → 9550/9557 | "French Door" | Label + B-roll French Door |
 | 5 | 9536 → 9555/9556/9554 | "ataupun design lebih premium. Semua kita ada." | B-roll InstaView + dispenser |
-| 6 | audio 9537 + B-roll 9553/9557 | "[?] nampak eksklusif, ruang simpanan pun boleh dipilih ikut keperluan keluarga. Nak simpan barang dapur banyak pun lebih mudah" | Visual 9537 tidak boleh guna (kamera ke lantai) |
-| 7 | 9544 | "Lagi best, tak semestinya korang perlu [keluarkan?] duit ribuan ringgit sekaligus" | Muka penuh + teks |
-| 8 | 9545 | "Sebab [dengan LG Subscribe?] ni korang boleh miliki peti ais idaman korang ni secara ansuran sahaja" | Teks ansuran |
+| 6 | audio 9537 + B-roll 9553/9557 | "Design dia buat nampak eksklusif [sahkan di storyboard], ruang simpanan pun boleh dipilih ikut keperluan keluarga. Nak simpan barang dapur banyak pun lebih mudah" | Visual 9537 tidak boleh guna (kamera ke lantai) |
+| 7 | 9544 | "Lagi best, tak semestinya korang perlu keluarkan duit ribuan ringgit sekaligus" | Muka penuh + teks |
+| 8 | 9545 | "Sebab dengan LG Subscribe ni korang boleh miliki peti ais idaman korang ni secara ansuran sahaja" | Teks ansuran |
 | 9 | audio 9547 + B-roll pan | "Nak tahu berapa bayaran bulanan untuk peti ais pilihan korang? PM Najaa sekarang, kita survei sama-sama ikut bajet keperluan rumah korang. Jangan tunggu peti ais lama rosak, baru nak cari" | CTA |
 | 10 | 9549 | (senyap) | End card |
 
 Tidak diguna: 9530 (gaya tangan, tiada dialog jelas). Bisukan suara latar dalam 9551.
-Perkataan [?] menunggu pengesahan pengguna.
+Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 9537 disahkan semula di storyboard.

@@ -11,3 +11,4 @@
 | 2026-11-29 | v5 | Pengguna rasa v5 tiba-tiba laju: audio v5 disahkan sama kelajuan (korelasi 1.0 dengan IMG_9536); punca ialah jeda dalaman 0.21 s yang dibuang. Jeda dikekalkan untuk v5 (keep_pauses), ekor 0.3 s | FRIDGE_preview_v6.mp4 |
 | 2026-11-29 | v4_ss (4K) | Ganti v4_s dengan v4_s versi 4K (v4_ss). Preview v6 (pembaikan v5 sahaja) digantikan v7 | FRIDGE_preview_v7.mp4 |
 | 2026-11-29 | v5_s, v5ss (4K) | Ganti v6 (saat 16) dengan v5_s + v5ss, disambung pada senyap 4.88 s dalam VO asal IMG_9537. 43.0 s | FRIDGE_preview_v8.mp4 |
+| 2026-11-29 | v7 | Buang cutaway IMG_9549 (pegang kepala) pada "ribuan ringgit" saat 24, pengguna rasa tiba-tiba. 43.0 s | FRIDGE_preview_v9.mp4 |

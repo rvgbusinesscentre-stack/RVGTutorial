@@ -46,7 +46,7 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
     dict(id="s07b", name="Ruang simpanan (v5ss, ganti v6)", dlg=("u_v5ss", "v5ss", 0.142, 3.45), vis=[(0, "sync")],
          chip=("w:keluarga", "IKUT KEPERLUAN KELUARGA"), tail=0.08),
     dict(id="s08", name="Tak perlu bayar sekaligus (v7)", dlg=("u_v7", "v7", 0.0, 4.2),
-         vis=[(0, "sync"), ("w:ribuan", ("c9549", 0.1))],
+         vis=[(0, "sync")],   # cutaway 9549 (pegang kepala) dibuang atas permintaan pengguna
          title=("w:tak", ["TAK PERLU BAYAR", "SEKALIGUS"]), tail=0.1),
     dict(id="s09", name="Ansuran LG Subscribe (v8)", dlg=("u_v8", "v8", 0.0, 5.36), vis=[(0, "sync")],
          sublogo="w:dengan", title=("w:ansuran", ["ANSURAN", "BULANAN"]), tail=0.12),

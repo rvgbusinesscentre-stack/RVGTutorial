@@ -32,20 +32,24 @@
   "type": "zoom"
  },
  {
-  "t": 21.355,
-  "type": "punch"
- },
- {
-  "t": 22.226,
+  "t": 19.988,
   "type": "whip"
  },
  {
-  "t": 26.167,
+  "t": 21.068,
   "type": "flash"
  },
  {
-  "t": 31.647,
+  "t": 22.226,
   "type": "spin"
+ },
+ {
+  "t": 26.167,
+  "type": "zoomthru"
+ },
+ {
+  "t": 31.647,
+  "type": "whipv"
  },
  {
   "t": 34.405,
@@ -53,7 +57,7 @@
  },
  {
   "t": 36.243,
-  "type": "zoomthru"
+  "type": "iris"
  },
  {
   "t": 38.116,
@@ -61,14 +65,14 @@
  },
  {
   "t": 38.714,
-  "type": "whipv"
+  "type": "flash"
  },
  {
   "t": 39.654,
-  "type": "iris"
+  "type": "zoom"
  },
  {
   "t": 40.484,
-  "type": "flash"
+  "type": "whip"
  }
 ]

@@ -18,3 +18,7 @@ Formula: SEEIUWTOA (~40–48 s), 9:16.
 
 Tidak diguna: 9530 (gaya tangan, tiada dialog jelas). Bisukan suara latar dalam 9551.
 Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 9537 disahkan semula di storyboard.
+
+## Muzik
+- "VOGUE" — BLUE STEEL (Nathan Rothschild), Epidemic Sound, recording id 2bbb6597-d9f9-4a75-80a4-209cb4881a6b, edit 43.3 s (`assets/muzik/ES_VOGUE_BlueSteel_43s.wav`).
+- Lesen: sah untuk saluran yang didaftarkan dalam langganan Epidemic Sound pengguna sahaja.

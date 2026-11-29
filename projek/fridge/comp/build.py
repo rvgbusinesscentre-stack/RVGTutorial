@@ -41,7 +41,7 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
     dict(id="s05", name="French Door (v4)", dlg=("u_v4", "v4", 0.0, 3.1), vis=[(0, "sync")],
          chip=("w:french", "FRENCH DOOR"), tail=1.1),
     dict(id="s06", name="Design premium (v5)", dlg=("u_v5", "v5", 0.0, 3.45), vis=[(0, "sync")],
-         chip=("w:design", "DESIGN PREMIUM"), tail=0.08),
+         chip=("w:design", "DESIGN PREMIUM"), tail=0.3, keep_pauses=True),
     dict(id="s07", name="Ruang simpanan (v6)", dlg=("u_v6", "v6", 0.0, 5.22), vis=[(0, "sync")],
          chip=("w:keperluan", "IKUT KEPERLUAN KELUARGA"), tail=0.08),
     dict(id="s08", name="Tak perlu bayar sekaligus (v7)", dlg=("u_v7", "v7", 0.0, 4.2),
@@ -80,7 +80,10 @@ for sc in SCENES:
         ws = merged
         # Segmen audio: julat [ms, me] tolak senyap sebenar (timing_silence.json)
         segs, cur = [], ms
-        for sa, sb in SIL.get(key, []):
+        sil = SIL.get(key, [])
+        if sc.get("keep_pauses"):   # kekalkan jeda dalaman; buang senyap di awal/hujung sahaja
+            sil = [x for x in sil if x[0] <= ms + 0.01 or x[1] >= me - 0.01]
+        for sa, sb in sil:
             sa2, sb2 = sa + POST, sb - PRE          # simpan sedikit nafas di tepi
             if sa <= cur + 0.01: sa2 = cur                # senyap di awal: tiada nafas dikekalkan
             if sb2 <= cur or sa2 >= me:

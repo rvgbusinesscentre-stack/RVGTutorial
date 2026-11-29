@@ -33,42 +33,42 @@
   "id": "s06",
   "name": "Design premium (v5)",
   "start": 12.327,
-  "dur": 3.42
+  "dur": 3.75
  },
  {
   "id": "s07",
   "name": "Ruang simpanan (v6)",
-  "start": 15.747,
+  "start": 16.077,
   "dur": 4.851
  },
  {
   "id": "s08",
   "name": "Tak perlu bayar sekaligus (v7)",
-  "start": 20.598,
+  "start": 20.928,
   "dur": 3.941
  },
  {
   "id": "s09",
   "name": "Ansuran LG Subscribe (v8)",
-  "start": 24.539,
+  "start": 24.869,
   "dur": 5.48
  },
  {
   "id": "s10",
   "name": "CTA (v9)",
-  "start": 30.019,
+  "start": 30.349,
   "dur": 4.596
  },
  {
   "id": "s11",
   "name": "CTA (v10)",
-  "start": 34.615,
+  "start": 34.945,
   "dur": 4.241
  },
  {
   "id": "s12",
   "name": "End card",
-  "start": 38.856,
+  "start": 39.186,
   "dur": 2.4
  }
 ]

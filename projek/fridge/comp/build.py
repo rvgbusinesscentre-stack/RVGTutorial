@@ -1,201 +1,302 @@
-"""Jana index.html untuk video ALL FRIDGE PRODUCT — v2 (gaya premium/eksklusif).
+"""Jana index.html untuk video ALL FRIDGE PRODUCT — v3 (pace laju, gempak, eksklusif).
 
-Satu sumber masa: timing_words.json (masa perkataan daripada transkrip).
-Semua video dibisukan; dialog datang daripada elemen <audio> berasingan,
-jadi transition video tidak mengganggu lip-sync. Versi v1 di archive/v1/.
+Perubahan daripada v2 (archive/v2/):
+- Jeda senyap antara ayat dibuang (atas permintaan pengguna: pace lebih laju);
+  potongan dalam klip yang sama ditutup dengan punch-in zoom.
+- Segmen SIDE BY SIDE baharu (IMG_9530 + IMG_9553).
+- B-roll dipercepat 1.4x; CTA jadi montaj laju.
+- Transition baharu: spin, zoom-through, whip mendatar/menegak, flash emas, iris.
+- Tajuk kinetik huruf demi huruf + impact (boom, gegaran kamera, kilatan emas).
+- Sari kata gaya karaoke: setiap perkataan muncul ketika disebut.
+
+Satu sumber masa: timing_words.json. Video dibisukan; dialog datang daripada
+elemen <audio> yang dipotong pada sempadan perkataan yang sama dengan video.
 """
 import json, html
 
 W = json.load(open("timing_words.json"))
+SIL = json.load(open("timing_silence.json"))  # senyap sebenar dalam audio
 
-# Pembetulan ejaan yang disahkan pengguna (2026-11-29)
-FIX = {
-    ("9526", "KLG"): "LG",
-    ("9544", "kuahkan"): "keluarkan",
-    ("9545", "The"): "dengan",
-    ("9545", "KLG"): "LG",
-    ("9545", "Subscribed"): "Subscribe",
-    ("9547", "Najas"): "Najaa",
+FIX = {  # pembetulan ejaan yang disahkan pengguna (2026-11-29)
+    ("9526", "KLG"): "LG", ("9544", "kuahkan"): "keluarkan", ("9545", "The"): "dengan",
+    ("9545", "KLG"): "LG", ("9545", "Subscribed"): "Subscribe", ("9547", "Najas"): "Najaa",
 }
-
 GOLD = "#E9C987"
-TAIL = 0.35          # shot keluar dipanjangkan supaya transition boleh bertindih
-XF = 0.34            # durasi transition masuk
+PRE, POST = 0.04, 0.06   # nafas yang dikekalkan sebelum/selepas ucapan
+TAIL = 0.30       # shot keluar dipanjangkan untuk transition bertindih
+XF = 0.28         # durasi transition
 
-# title: baris pertama putih, baris kedua emas.
+# vis: senarai (anchor, sumber). anchor: 0 / saat dalam scene / "w:perkataan" / "end".
+# sumber: "sync" (video klip dialog itu sendiri) atau (fail, media_start).
 SCENES = [
-    dict(id="s01", name="Hook", shots=[("c9516", 0.0, 2.95)], dlg=("c9516", 0.0, 2.95),
-         title=["PETI AIS", "BARU?"], title_at=0.35),
-    dict(id="s02", name="Banyak model", shots=[("c9526", 0.0, 2.95)], dlg=("c9526", 0.0, 2.95),
-         title=["MACAM-MACAM", "MODEL"], title_at=0.75),
-    dict(id="s03", name="2 pintu", shots=[("c9528", 0.0, 1.05), ("c9552", 0.3, 1.45)], dlg=("c9528", 0.0, 1.85),
-         chip="2 PINTU", chip_at=1.05),
-    dict(id="s04", name="French Door", shots=[("c9531", 0.0, 0.9), ("c9550", 0.0, 1.5)], dlg=("c9531", 0.0, 1.5),
-         chip="FRENCH DOOR", chip_at=0.05),
-    dict(id="s05", name="Design premium", shots=[("c9536", 0.0, 3.25)], dlg=("c9536", 0.0, 3.25),
-         chip="DESIGN PREMIUM", chip_at=0.6),
-    dict(id="s06", name="Ruang simpanan (VO 9537)",
-         shots=[("c9556", 0.0, 1.8), ("c9554", 0.0, 1.5), ("c9553", 0.3, 1.7), ("c9557", 0.5, 1.8)],
-         dlg=("vo9537", 1.25, 8.05), dlg_key="9537",
-         chip="IKUT KEPERLUAN KELUARGA", chip_at=3.55),
-    dict(id="s07", name="Tak perlu bayar sekaligus", shots=[("c9544", 0.0, 4.05)], dlg=("c9544", 0.0, 4.05),
-         title=["TAK PERLU BAYAR", "SEKALIGUS"], title_at=0.9),
-    dict(id="s08", name="Ansuran LG Subscribe", shots=[("c9545", 0.0, 5.85)], dlg=("c9545", 0.0, 5.85),
-         title=["ANSURAN", "BULANAN"], title_at=4.3, sublogo_at=1.0),
-    dict(id="s09", name="CTA", shots=[("c9547", 0.0, 10.35)], dlg=("c9547", 0.0, 10.35),
-         title=["PM NAJAA", "SEKARANG"], title_at=3.15),
-    dict(id="s10", name="End card", shots=[("c9549", 1.6, 2.9)], dlg=None, endcard=True),
+    dict(id="s01", name="Hook", dlg=("c9516", "9516", 0.0, 2.95), vis=[(0, "sync")],
+         title=("w:peti", ["PETI AIS", "BARU?"]), tail=0.08),
+    dict(id="s02", name="Banyak model", dlg=("c9526", "9526", 0.0, 2.95),
+         vis=[(0, "sync"), ("w:model", ("c9526_x14", 2.9))],
+         title=("w:macam-macam", ["MACAM-MACAM", "MODEL"]), tail=0.12),
+    dict(id="s03", name="2 pintu", dlg=("c9528", "9528", 0.0, 1.85),
+         vis=[(0, "sync"), ("w:dua", ("c9552_x14", 0.25))],
+         chip=("w:dua", "2 PINTU"), tail=0.45),
+    dict(id="s04", name="French Door", dlg=("c9531", "9531", 0.0, 1.5),
+         vis=[(0, "sync"), ("end", ("c9550_x14", 0.0))],
+         chip=(0.05, "FRENCH DOOR"), tail=0.6),
+    dict(id="s04b", name="Side by side", dlg=None, dur=1.75,
+         vis=[(0, ("c9530", 0.25)), (0.85, ("c9553_x14", 0.3))],
+         chip=(0.08, "SIDE BY SIDE")),
+    dict(id="s05", name="Design premium", dlg=("c9536", "9536", 0.0, 3.25), vis=[(0, "sync")],
+         chip=("w:design", "DESIGN PREMIUM"), tail=0.08),
+    dict(id="s06", name="Ruang simpanan (VO 9537)", dlg=("vo9537", "9537", 1.25, 8.05),
+         vis="even:" + json.dumps([["c9556_x14", 0.0], ["c9555_x14", 0.1], ["c9554_x14", 0.0], ["c9557_x14", 0.4]]),
+         chip=("w:keperluan", "IKUT KEPERLUAN KELUARGA"), tail=0.08),
+    dict(id="s07", name="Tak perlu bayar sekaligus", dlg=("c9544", "9544", 0.0, 4.05),
+         vis=[(0, "sync"), ("w:ribuan", ("c9549", 0.1))],
+         title=("w:tak", ["TAK PERLU BAYAR", "SEKALIGUS"]), tail=0.1),
+    dict(id="s08", name="Ansuran LG Subscribe", dlg=("c9545", "9545", 0.0, 5.85), vis=[(0, "sync")],
+         sublogo="w:dengan", title=("w:ansuran", ["ANSURAN", "BULANAN"]), tail=0.12),
+    dict(id="s09", name="CTA montaj", dlg=("c9547", "9547", 0.0, 10.35),
+         vis="even:" + json.dumps([["c9547_x14", 0.0], ["c9550_x14", 0.6], ["c9557_x14", 1.4], ["c9553_x14", 1.2],
+                                   ["c9556_x14", 0.9], ["c9526_x14", 3.0], ["c9547_x14", 3.4], ["c9552_x14", 0.9],
+                                   ["c9555_x14", 0.8], ["c9547_x14", 5.8]]),
+         title=("w:pm", ["PM NAJAA", "SEKARANG"]), title_until="w:jangan",
+         chip=("w:jangan", "JANGAN TUNGGU ROSAK"), tail=0.15),
+    dict(id="s10", name="End card", dlg=None, dur=2.4, vis=[(0, ("c9549", 1.6))], endcard=True),
 ]
+XTYPES = ["spin", "whip", "zoomthru", "flash", "whipv", "iris", "zoom", "whip", "flash", "spin",
+          "zoomthru", "whipv", "iris", "flash", "zoom", "whip", "spin", "zoomthru", "flash", "whipv"]
 
-# Jenis transition mengikut urutan potongan (berselang-seli supaya tidak berulang)
-XTYPES = ["zoom", "whip", "flash", "iris", "whip", "zoom", "slide", "flash", "iris", "whip",
-          "zoom", "flash", "slide", "iris", "zoom"]
+def ext(n): return "wav" if n.startswith("vo") else "mp4"
 
-def ext(name):
-    return "wav" if name.startswith("vo") else "mp4"
-
-def chunks(words, maxw=3):
-    out, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) >= maxw or w["w"][-1:] in ",.?!":
-            out.append(cur); cur = []
-    if cur: out.append(cur)
-    return out
-
-els, tl, scene_marks, cuts = [], [], [], []
-shots, t = [], 0.0
+# ---- Bina garis masa ----------------------------------------------------------
+shots, audios, words_out, marks, extras = [], [], [], [], []
+t = 0.0
 for sc in SCENES:
     s0 = t
-    for (f, ms, d) in sc["shots"]:
-        shots.append(dict(f=f, ms=ms, d=d, st=t, sc=sc["id"])); t = round(t + d, 3)
-    sc["s0"], sc["dur"] = s0, round(t - s0, 3)
-    scene_marks.append((sc["id"], sc["name"], s0, sc["dur"]))
+    segs, words = [], []
+    if sc["dlg"]:
+        f, key, ms, me = sc["dlg"]
+        ws = [dict(w) for w in W[key] if ms - 0.05 <= w["s"] < me]
+        merged = []
+        for w in ws:  # gabung "macam" + "-macam"
+            raw = w["w"].strip(); core = raw.rstrip(",.?!")
+            w["txt"] = FIX.get((key, core), core) + raw[len(core):]
+            if merged and raw.startswith("-"):
+                merged[-1]["txt"] += w["txt"]; merged[-1]["e"] = w["e"]
+            else:
+                merged.append(w)
+        ws = merged
+        # Segmen audio: julat [ms, me] tolak senyap sebenar (timing_silence.json)
+        segs, cur = [], ms
+        for sa, sb in SIL.get(key, []):
+            sa2, sb2 = sa + POST, sb - PRE          # simpan sedikit nafas di tepi
+            if sa <= cur + 0.01: sa2 = cur                # senyap di awal: tiada nafas dikekalkan
+            if sb2 <= cur or sa2 >= me:
+                if sa2 >= me: break
+                continue
+            if sa2 > cur + 0.05: segs.append([cur, min(sa2, me)])
+            cur = max(cur, sb2)
+        if me > cur + 0.05: segs.append([cur, me])
+        ot = s0
+        for sg in segs:
+            sg.append(ot); ot += sg[1] - sg[0]
+        speech_end = ot
+        def m2o(tm):
+            for a_, b_, o_ in segs:
+                if tm < a_: return o_                 # dalam jeda yang dibuang -> segmen seterusnya
+                if tm <= b_: return o_ + (tm - a_)
+            return speech_end
+        for w in ws:
+            w["rs"] = m2o(w["s"]); w["re"] = max(m2o(w["e"]), w["rs"] + 0.08)
+        words = [w for w in ws if "rs" in w]
+        for k, (a_, b_, o_) in enumerate(segs):
+            audios.append(dict(id=f'{sc["id"]}a{k}', f=f"{f}.{ext(f)}", st=o_, d=b_ - a_, ms=a_))
+        dur = speech_end - s0 + sc.get("tail", 0.1)
+    else:
+        dur = sc["dur"]
+    sc["s0"], sc["dur"], sc["words"], sc["segs"] = s0, round(dur, 3), words, segs
+
+    def anchor(an, s0=s0, dur=dur, segs=segs, words=words, sc=sc):
+        if an == 0 or an is None: return s0
+        if isinstance(an, (int, float)): return s0 + an
+        if an == "end": return (segs[-1][2] + segs[-1][1] - segs[-1][0]) if segs else s0 + dur
+        key = an[2:].lower()
+        for w in words:
+            if w["txt"].lower().rstrip(",.?!") == key: return w["rs"] - 0.03
+        raise KeyError(f'{sc["id"]}: anchor {an} tidak dijumpai')
+    sc["anchor"] = anchor
+
+    vis = sc["vis"]
+    if isinstance(vis, str) and vis.startswith("even:"):
+        items = json.loads(vis[5:]); n = len(items); step = dur / n
+        vis = [(i * step, tuple(it)) for i, it in enumerate(items)]
+    pts = [(max(s0, anchor(an)), src) for an, src in vis] + [(s0 + dur, None)]
+    for (st, src), (en, _) in zip(pts, pts[1:]):
+        if en - st < 0.05: continue
+        if src == "sync":
+            # Satu shot bagi setiap segmen audio dalam julat [st, en): potongan lompat
+            for a_, b_, o_ in segs:
+                lo, hi = max(st, o_), min(en, o_ + (b_ - a_))
+                if hi - lo > 0.02:
+                    shots.append(dict(f=sc["dlg"][0], ms=a_ + (lo - o_), st=lo, d=hi - lo, sc=sc["id"], sync=True))
+            last_end = max((o_ + b_ - a_ for a_, b_, o_ in segs), default=st)
+            if en > last_end + 0.02 and st < en and en - max(st, last_end) < 0.3 and shots and shots[-1]["sc"] == sc["id"]:
+                shots[-1]["d"] += en - max(st, last_end)       # ekor pendek: panjangkan shot terakhir
+            elif en > last_end + 0.02 and st < en:  # ekor selepas ucapan
+                a_, b_, o_ = segs[-1]; lo = max(st, last_end)
+                shots.append(dict(f=sc["dlg"][0], ms=b_ + (lo - last_end), st=lo, d=en - lo, sc=sc["id"], sync=True))
+        else:
+            shots.append(dict(f=src[0], ms=src[1], st=st, d=en - st, sc=sc["id"], sync=False))
+    marks.append((sc["id"], sc["name"], s0, sc["dur"]))
+    t = round(s0 + dur, 3)
 TOTAL = t
 
-# ---- Video shots + transition ----------------------------------------------
+els, tl, cuts, impacts = [], [], [], []
+def sfx(id_, f, at, vol, d=0.9):
+    els.append(f'<audio class="clip" id="{id_}" src="assets/{f}" data-start="{max(at,0):.3f}" data-duration="{d}" data-volume="{vol}" data-track-index="7"></audio>')
+
+# ---- Shot video + transition -------------------------------------------------
+xi = 0
 for i, sh in enumerate(shots):
     last = i == len(shots) - 1
     d = sh["d"] + (0 if last else TAIL)
     vid = f'v{i:02d}'
     els.append(f'<video class="clip shot" id="{vid}" src="assets/{sh["f"]}.mp4" muted playsinline style="z-index:{i+1}" '
                f'data-start="{sh["st"]:.3f}" data-duration="{d:.3f}" data-media-start="{sh["ms"]:.3f}" data-track-index="0"></video>')
-    # Ken Burns: drift perlahan (skala tetap 1.08 dalam CSS), arah berselang
-    a, b = (-26, 26) if i % 2 == 0 else (26, -26)
-    tl.append(f'tl.fromTo("#{vid}",{{yPercent:{a/19.2:.3f}}},{{yPercent:{b/19.2:.3f},duration:{d:.3f},ease:"none"}},{sh["st"]:.3f});')
-    a = 1.08
+    a, b = (-1.2, 1.2) if i % 2 == 0 else (1.2, -1.2)
+    tl.append(f'tl.fromTo("#{vid}",{{yPercent:{a}}},{{yPercent:{b},duration:{d:.3f},ease:"none"}},{sh["st"]:.3f});')
     if i == 0:
-        tl.append(f'tl.fromTo("#{vid}",{{filter:"blur(14px) brightness(1.6)"}},{{filter:"blur(0px) brightness(1)",duration:.45,ease:"power3.out"}},0);')
+        tl.append(f'tl.fromTo("#{vid}",{{filter:"blur(16px) brightness(1.8)",scale:1.35}},{{filter:"blur(0px) brightness(1)",scale:1.08,duration:.5,ease:"expo.out"}},0);')
+        impacts.append(0.0)
         continue
-    c = sh["st"]; prev = f'v{i-1:02d}'; x = XTYPES[(i - 1) % len(XTYPES)]
+    c = sh["st"]; prev = shots[i - 1]; pv = f'v{i-1:02d}'
+    # Potongan lompat dalam klip sama: punch-in tanpa animasi
+    if sh["sync"] and prev["sync"] and prev["sc"] == sh["sc"] and prev["f"] == sh["f"]:
+        tl.append(f'tl.set("#{vid}",{{scale:{1.24 if i % 2 else 1.08}}},{c:.3f});')
+        cuts.append((c, "punch")); continue
+    x = XTYPES[xi % len(XTYPES)]; xi += 1
     cuts.append((c, x))
-    if x == "zoom":
-        tl.append(f'tl.fromTo("#{vid}",{{opacity:0,filter:"blur(18px)"}},{{opacity:1,filter:"blur(0px)",duration:{XF},ease:"power3.out"}},{c:.3f});')
-        tl.append(f'tl.fromTo("#{vid}",{{scale:1.35}},{{scale:{a},duration:{XF+0.1},ease:"power3.out",immediateRender:false}},{c:.3f});')
-        tl.append(f'tl.to("#{prev}",{{scale:1.25,filter:"blur(10px)",duration:{XF},ease:"power2.in"}},{c:.3f});')
+    if x == "spin":
+        tl.append(f'tl.fromTo("#{vid}",{{rotation:-14,scale:1.55,opacity:0,filter:"blur(20px)"}},{{rotation:0,scale:1.08,opacity:1,filter:"blur(0px)",duration:{XF+0.08},ease:"expo.out"}},{c:.3f});')
+        tl.append(f'tl.to("#{pv}",{{rotation:12,scale:1.4,filter:"blur(16px)",duration:{XF},ease:"power3.in"}},{c-0.1:.3f});')
+    elif x == "zoomthru":
+        tl.append(f'tl.to("#{pv}",{{scale:2.6,opacity:0,filter:"blur(14px)",duration:{XF},ease:"power3.in"}},{c-0.12:.3f});')
+        tl.append(f'tl.fromTo("#{vid}",{{scale:.72,filter:"blur(12px)"}},{{scale:1.08,filter:"blur(0px)",duration:{XF+0.1},ease:"expo.out"}},{c:.3f});')
+    elif x == "zoom":
+        tl.append(f'tl.fromTo("#{vid}",{{opacity:0,scale:1.4,filter:"blur(18px)"}},{{opacity:1,scale:1.08,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
     elif x == "whip":
-        tl.append(f'tl.fromTo("#{vid}",{{x:1080,filter:"blur(24px)"}},{{x:0,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-        tl.append(f'tl.to("#{prev}",{{x:-700,filter:"blur(24px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
-    elif x == "slide":
-        tl.append(f'tl.fromTo("#{vid}",{{y:1920}},{{y:0,duration:{XF+0.06},ease:"expo.out"}},{c:.3f});')
-        tl.append(f'tl.to("#{prev}",{{y:-500,opacity:.4,duration:{XF+0.06},ease:"expo.out"}},{c:.3f});')
+        tl.append(f'tl.fromTo("#{vid}",{{x:1100,filter:"blur(28px)"}},{{x:0,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
+        tl.append(f'tl.to("#{pv}",{{x:-900,filter:"blur(28px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
+    elif x == "whipv":
+        tl.append(f'tl.fromTo("#{vid}",{{y:1950,filter:"blur(28px)"}},{{y:0,filter:"blur(0px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
+        tl.append(f'tl.to("#{pv}",{{y:-1400,filter:"blur(28px)",duration:{XF},ease:"expo.out"}},{c:.3f});')
     elif x == "iris":
-        tl.append(f'tl.fromTo("#{vid}",{{clipPath:"circle(0% at 50% 45%)"}},{{clipPath:"circle(120% at 50% 45%)",duration:{XF+0.1},ease:"power3.inOut"}},{c:.3f});')
+        tl.append(f'tl.fromTo("#{vid}",{{clipPath:"circle(0% at 50% 45%)"}},{{clipPath:"circle(120% at 50% 45%)",duration:{XF+0.08},ease:"power3.inOut"}},{c-0.06:.3f});')
     elif x == "flash":
-        tl.append(f'tl.fromTo("#{vid}",{{opacity:0}},{{opacity:1,duration:.06}},{c:.3f});')
         fid = f'fl{i:02d}'
-        els.append(f'<div class="clip flash" id="{fid}" data-start="{c-0.12:.3f}" data-duration="0.5" data-track-index="6"></div>')
-        tl.append(f'tl.fromTo("#{fid}",{{opacity:0}},{{opacity:.9,duration:.12,ease:"power2.in"}},{c-0.12:.3f});')
-        tl.append(f'tl.to("#{fid}",{{opacity:0,duration:.35,ease:"power2.out"}},{c:.3f});')
-    els.append(f'<audio class="clip" id="sx{i:02d}" src="assets/whoosh.wav" data-start="{max(c-0.22,0):.3f}" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>')
+        els.append(f'<div class="clip flash" id="{fid}" data-start="{c-0.1:.3f}" data-duration="0.45" data-track-index="6"></div>')
+        tl.append(f'tl.fromTo("#{fid}",{{opacity:0}},{{opacity:.95,duration:.1,ease:"power2.in"}},{c-0.1:.3f});')
+        tl.append(f'tl.to("#{fid}",{{opacity:0,duration:.3,ease:"power2.out"}},{c:.3f});')
+        tl.append(f'tl.fromTo("#{vid}",{{scale:1.25}},{{scale:1.08,duration:.4,ease:"expo.out"}},{c:.3f});')
+    sfx(f"sx{i:02d}", "whoosh.wav", c - 0.2, 0.28, 0.5)
 
-# ---- Dialog + sari kata + grafik ---------------------------------------------
+# ---- Dialog, sari kata karaoke, grafik ---------------------------------------
+for au in audios:
+    els.append(f'<audio class="clip" id="{au["id"]}" src="assets/{au["f"]}" data-start="{au["st"]:.3f}" data-duration="{au["d"]:.3f}" '
+               f'data-media-start="{au["ms"]:.3f}" data-volume="1" data-track-index="5"></audio>')
+
+def chunks(words, maxw=3):
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= maxw or w["txt"][-1:] in ",.?!": out.append(cur); cur = []
+    if cur: out.append(cur)
+    return out
+
+def impact(at, strength=1.0):
+    impacts.append(at)
+    sfx(f"bm{len(impacts):02d}", "boom.wav", at, round(0.55 * strength, 2), 0.9)
+
 for sc in SCENES:
-    s0, dur = sc["s0"], sc["dur"]
-    if sc["dlg"]:
-        f, ms, me = sc["dlg"]
-        key = sc.get("dlg_key", f[1:])
-        els.append(f'<audio class="clip" id="{sc["id"]}a" src="assets/{f}.{ext(f)}" data-start="{s0:.3f}" data-duration="{me-ms:.3f}" '
-                   f'data-media-start="{ms:.3f}" data-volume="1" data-track-index="5"></audio>')
-        words = [dict(w) for w in W[key] if ms - 0.05 <= w["s"] < me]
-        for w in words:
-            raw = w["w"].strip(); core = raw.rstrip(",.?!"); punct = raw[len(core):]
-            w["txt"] = FIX.get((key, core), core) + punct
-            w["rs"] = s0 + (w["s"] - ms); w["re"] = s0 + (w["e"] - ms)
-        # Gabung "macam" + "-macam" jadi satu perkataan
-        merged = []
-        for w in words:
-            if merged and w["w"].startswith("-"):
-                merged[-1]["txt"] += w["txt"]; merged[-1]["re"] = w["re"]; merged[-1]["w"] += w["w"]
-            else:
-                merged.append(w)
-        words = merged
-        groups = chunks(words)
-        for gi, g in enumerate(groups):
-            cid = f'{sc["id"]}c{gi}'
-            a = g[0]["rs"]; b = min(g[-1]["re"] + 0.15, s0 + dur)
-            if gi + 1 < len(groups): b = min(b, groups[gi + 1][0]["rs"])
-            spans = "".join(f'<span class="w" id="{cid}w{j}">{html.escape(w["txt"].rstrip(",.").upper())}</span> '
-                            for j, w in enumerate(g))
-            els.append(f'<div class="clip cap" id="{cid}" data-start="{a:.3f}" data-duration="{b-a:.3f}" data-track-index="2">{spans}</div>')
-            tl.append(f'tl.fromTo("#{cid} .w",{{y:30,opacity:0,filter:"blur(8px)"}},{{y:0,opacity:1,filter:"blur(0px)",duration:.22,stagger:.04,ease:"power3.out"}},{a:.3f});')
-            for j, w in enumerate(g):
-                tl.append(f'tl.to("#{cid}w{j}",{{color:"{GOLD}",scale:1.08,duration:.08,ease:"power2.out"}},{w["rs"]:.3f});')
-                tl.append(f'tl.to("#{cid}w{j}",{{scale:1,duration:.15}},{w["rs"]+0.1:.3f});')
+    s0, dur, A = sc["s0"], sc["dur"], sc["anchor"]
+    groups = chunks(sc["words"])
+    for gi, g in enumerate(groups):
+        cid = f'{sc["id"]}c{gi}'
+        a = g[0]["rs"]; b = min(g[-1]["re"] + 0.18, s0 + dur)
+        if gi + 1 < len(groups): b = min(b, groups[gi + 1][0]["rs"])
+        spans = "".join(f'<span class="w" id="{cid}w{j}">{html.escape(w["txt"].rstrip(",.").upper())}</span> ' for j, w in enumerate(g))
+        els.append(f'<div class="clip cap" id="{cid}" data-start="{a:.3f}" data-duration="{max(b-a,0.1):.3f}" data-track-index="2">{spans}</div>')
+        for j, w in enumerate(g):
+            wid = f"#{cid}w{j}"
+            tl.append(f'tl.fromTo("{wid}",{{opacity:0,scale:.4,y:24}},{{opacity:1,scale:1.12,y:0,color:"{GOLD}",duration:.14,ease:"back.out(3)"}},{w["rs"]:.3f});')
+            nxt = g[j + 1]["rs"] if j + 1 < len(g) else b
+            tl.append(f'tl.to("{wid}",{{scale:1,color:"#ffffff",duration:.12}},{max(nxt, w["rs"]+0.15):.3f});')
     if "title" in sc:
-        a = s0 + sc["title_at"]; tid = sc["id"] + "t"
-        l1, l2 = sc["title"]
-        fs = min(108, int(860 / (0.8 * max(len(l1), len(l2)))))  # muat dalam 860 px
-        els.append(f'<div class="clip title" id="{tid}" data-start="{a:.3f}" data-duration="{s0+dur-a:.3f}" data-track-index="3">'
-                   f'<div class="mask"><div class="l1" style="font-size:{fs}px">{html.escape(l1)}</div></div>'
+        an, (l1, l2) = sc["title"]; a = A(an); tid = sc["id"] + "t"
+        en = A(sc["title_until"]) if "title_until" in sc else s0 + dur
+        fs = min(112, int(860 / (0.8 * max(len(l1), len(l2)))))
+        chars = "".join(f'<span class="ch">{"&nbsp;" if ch == " " else html.escape(ch)}</span>' for ch in l1)
+        els.append(f'<div class="clip title" id="{tid}" data-start="{a:.3f}" data-duration="{en-a:.3f}" data-track-index="3">'
+                   f'<div class="mask"><div class="l1" style="font-size:{fs}px">{chars}</div></div>'
                    f'<div class="mask"><div class="l2" style="font-size:{fs}px">{html.escape(l2)}</div></div><div class="rule"></div></div>')
-        tl.append(f'tl.from("#{tid} .l1, #{tid} .l2",{{yPercent:110,duration:.55,stagger:.1,ease:"expo.out"}},{a:.3f});')
-        tl.append(f'tl.from("#{tid} .l1, #{tid} .l2",{{scaleX:1.14,duration:.9,stagger:.1,ease:"expo.out",transformOrigin:"0% 50%"}},{a:.3f});')
-        tl.append(f'tl.from("#{tid} .rule",{{width:0,duration:.6,ease:"expo.out"}},{a+0.25:.3f});')
-        tl.append(f'tl.fromTo("#{tid} .l2",{{backgroundPosition:"-120% 0"}},{{backgroundPosition:"220% 0",duration:1.1,ease:"power2.inOut"}},{a+0.35:.3f});')
-    if "sublogo_at" in sc:
-        a = s0 + sc["sublogo_at"]; sid = sc["id"] + "s"
-        b = s0 + sc.get("title_at", dur)
+        tl.append(f'tl.from("#{tid} .ch",{{yPercent:120,rotation:14,opacity:0,duration:.38,stagger:.028,ease:"back.out(2.2)"}},{a:.3f});')
+        tl.append(f'tl.from("#{tid} .l2",{{yPercent:110,scale:1.25,duration:.45,ease:"expo.out",transformOrigin:"0% 100%"}},{a+0.18:.3f});')
+        tl.append(f'tl.fromTo("#{tid} .l2",{{backgroundPosition:"-120% 0"}},{{backgroundPosition:"220% 0",duration:.9,ease:"power2.inOut"}},{a+0.4:.3f});')
+        tl.append(f'tl.from("#{tid} .rule",{{scaleX:0,duration:.5,ease:"expo.out",transformOrigin:"0% 50%"}},{a+0.3:.3f});')
+        tl.append(f'tl.to("#{tid}",{{opacity:0,y:-30,filter:"blur(10px)",duration:.2}},{en-0.2:.3f});')
+        impact(a + 0.18)
+    if "sublogo" in sc:
+        a = A(sc["sublogo"]); sid = sc["id"] + "s"
+        b = A(sc["title"][0]) if "title" in sc else s0 + dur
         els.append(f'<div class="clip glass sublogo" id="{sid}" data-start="{a:.3f}" data-duration="{b-a:.3f}" data-track-index="3">'
                    f'<span>dengan</span><img src="assets/lg_subscribe_white.png" alt="LG Subscribe"></div>')
-        tl.append(f'tl.fromTo("#{sid}",{{clipPath:"inset(0% 100% 0% 0% round 60px)",opacity:0}},{{clipPath:"inset(0% 0% 0% 0% round 60px)",opacity:1,duration:.6,ease:"expo.out"}},{a:.3f});')
-        tl.append(f'tl.to("#{sid}",{{opacity:0,y:-20,duration:.25}},{b-0.25:.3f});')
+        tl.append(f'tl.fromTo("#{sid}",{{clipPath:"inset(0% 100% 0% 0% round 60px)",scale:1.2}},{{clipPath:"inset(0% 0% 0% 0% round 60px)",scale:1,duration:.5,ease:"expo.out"}},{a:.3f});')
+        tl.append(f'tl.to("#{sid}",{{opacity:0,y:-20,duration:.2}},{b-0.2:.3f});')
+        sfx("sublogosx", "shine.wav", a + 0.1, 0.22)
     if "chip" in sc:
-        a = s0 + sc["chip_at"]; cid = sc["id"] + "k"
+        an, txt = sc["chip"]; a = A(an); cid = sc["id"] + "k"
         els.append(f'<div class="clip glass chip" id="{cid}" data-start="{a:.3f}" data-duration="{s0+dur-a:.3f}" data-track-index="3">'
-                   f'<i></i>{html.escape(sc["chip"])}</div>')
-        tl.append(f'tl.fromTo("#{cid}",{{clipPath:"inset(0% 100% 0% 0% round 60px)",x:-30}},{{clipPath:"inset(0% 0% 0% 0% round 60px)",x:0,duration:.55,ease:"expo.out"}},{a:.3f});')
-        tl.append(f'tl.from("#{cid} i",{{scale:0,duration:.3,ease:"back.out(3)"}},{a+0.2:.3f});')
+                   f'<i></i>{html.escape(txt)}</div>')
+        tl.append(f'tl.fromTo("#{cid}",{{clipPath:"inset(0% 100% 0% 0% round 60px)",x:-40,scale:1.15}},{{clipPath:"inset(0% 0% 0% 0% round 60px)",x:0,scale:1,duration:.45,ease:"expo.out"}},{a:.3f});')
+        tl.append(f'tl.from("#{cid} i",{{scale:0,duration:.3,ease:"back.out(3)"}},{a+0.15:.3f});')
+        impact(a + 0.05, 0.8)
     if sc.get("endcard"):
         eid = sc["id"] + "e"
         els.append(f'<div class="clip endcard" id="{eid}" data-start="{s0:.3f}" data-duration="{dur:.3f}" data-track-index="4">'
                    f'<div class="ec-k">PM</div><div class="ec-n"><span>NAJAA</span></div><div class="ec-r"></div>'
                    f'<div class="ec-s">Survey ikut bajet rumah korang</div></div>')
-        tl.append(f'tl.from("#{eid}",{{opacity:0,duration:.4}},{s0:.3f});')
-        tl.append(f'tl.from("#{eid} .ec-k",{{y:30,opacity:0,scaleX:1.6,duration:.6,ease:"expo.out"}},{s0+0.15:.3f});')
-        tl.append(f'tl.from("#{eid} .ec-n span",{{yPercent:110,duration:.7,ease:"expo.out"}},{s0+0.25:.3f});')
-        tl.append(f'tl.fromTo("#{eid} .ec-n span",{{backgroundPosition:"-120% 0"}},{{backgroundPosition:"220% 0",duration:1.3,ease:"power2.inOut"}},{s0+0.7:.3f});')
-        tl.append(f'tl.from("#{eid} .ec-r",{{width:0,duration:.7,ease:"expo.out"}},{s0+0.5:.3f});')
-        tl.append(f'tl.from("#{eid} .ec-s",{{y:20,opacity:0,filter:"blur(8px)",duration:.5,ease:"power3.out"}},{s0+0.7:.3f});')
-        els.append(f'<audio class="clip" id="ecsx" src="assets/shine.wav" data-start="{s0+0.7:.3f}" data-duration="0.9" data-volume="0.25" data-track-index="7"></audio>')
+        tl.append(f'tl.from("#{eid}",{{opacity:0,duration:.25}},{s0:.3f});')
+        tl.append(f'tl.from("#{eid} .ec-k",{{y:30,opacity:0,scaleX:1.6,duration:.5,ease:"expo.out"}},{s0+0.1:.3f});')
+        tl.append(f'tl.from("#{eid} .ec-n span",{{yPercent:110,scale:1.3,duration:.55,ease:"expo.out"}},{s0+0.18:.3f});')
+        tl.append(f'tl.fromTo("#{eid} .ec-n span",{{backgroundPosition:"-120% 0"}},{{backgroundPosition:"220% 0",duration:1.1,ease:"power2.inOut"}},{s0+0.6:.3f});')
+        tl.append(f'tl.from("#{eid} .ec-r",{{scaleX:0,duration:.6,ease:"expo.out"}},{s0+0.4:.3f});')
+        tl.append(f'tl.from("#{eid} .ec-s",{{y:20,opacity:0,filter:"blur(8px)",duration:.4,ease:"power3.out"}},{s0+0.55:.3f});')
+        impact(s0 + 0.2)
+        sfx("ecsx", "shine.wav", s0 + 0.6, 0.25)
+        lastv = f'v{len(shots)-1:02d}'
+        tl.append(f'tl.fromTo("#{lastv}",{{y:0,scale:1.08}},{{y:160,scale:1.24,duration:.8,ease:"expo.inOut"}},{s0:.3f});')
 
-# ---- Lapisan tetap: gred, logo ----------------------------------------------
+# ---- Impact: gegaran kamera + kilatan emas ------------------------------------
+for k, at in enumerate(sorted(set(round(x, 3) for x in impacts))):
+    for j, (dx, dy) in enumerate([(14, -10), (-12, 8), (9, -6), (-6, 4), (3, -2), (0, 0)]):
+        tl.append(f'tl.to("#stage",{{x:{dx},y:{dy},duration:.035,ease:"none"}},{at + j*0.035:.3f});')
+    sid = f"st{k:02d}"
+    els.append(f'<div class="clip streak" id="{sid}" data-start="{at:.3f}" data-duration="0.45" data-track-index="6"></div>')
+    tl.append(f'tl.fromTo("#{sid}",{{xPercent:-120,opacity:.9}},{{xPercent:120,opacity:0,duration:.42,ease:"power2.out"}},{at:.3f});')
+
+# ---- Lapisan tetap -------------------------------------------------------------
 els.append(f'<div class="clip grade" id="grade" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="1"></div>')
 els.append(f'<div class="clip logo" id="logo" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="8">'
            f'<div class="lw"><img src="assets/lg_subscribe_white.png" alt="LG Subscribe"><div class="sheen"></div></div></div>')
-tl.append('tl.fromTo("#logo .lw",{clipPath:"inset(0% 100% 0% 0%)",opacity:0},{clipPath:"inset(0% 0% 0% 0%)",opacity:1,duration:.8,ease:"expo.out"},0.1);')
-els.append('<audio class="clip" id="logosx" src="assets/shine.wav" data-start="0.300" data-duration="0.9" data-volume="0.18" data-track-index="7"></audio>')
-tl.append('tl.set("#logo .sheen",{xPercent:-120},0);')
-for at in [0.5, SCENES[7]["s0"] + 1.1, SCENES[8]["s0"] + 3.15, SCENES[9]["s0"] + 0.6]:
-    tl.append(f'tl.fromTo("#logo .sheen",{{xPercent:-120}},{{xPercent:120,duration:.9,ease:"power2.inOut"}},{at:.3f});')
-ec = SCENES[9]["s0"]
-tl.append(f'tl.to("#logo",{{y:210,scale:1.6,duration:.7,ease:"expo.inOut"}},{ec:.3f});')
-tl.append(f'tl.fromTo("#v{len(shots)-1:02d}",{{y:0,scale:1.08}},{{y:160,scale:1.24,duration:.9,ease:"expo.inOut"}},{ec:.3f});')
+tl.append('tl.fromTo("#logo .lw",{clipPath:"inset(0% 100% 0% 0%)",opacity:0},{clipPath:"inset(0% 0% 0% 0%)",opacity:1,duration:.7,ease:"expo.out"},0.05);')
+sfx("logosx", "shine.wav", 0.2, 0.18)
+s08 = next(s for s in SCENES if s["id"] == "s08"); s09 = next(s for s in SCENES if s["id"] == "s09"); s10 = SCENES[-1]
+for at in [0.4, s08["anchor"]("w:dengan") + 0.2, s09["anchor"]("w:pm") + 0.2, s10["s0"] + 0.5]:
+    tl.append(f'tl.fromTo("#logo .sheen",{{xPercent:-120}},{{xPercent:120,duration:.8,ease:"power2.inOut"}},{at:.3f});')
+tl.append(f'tl.to("#logo",{{y:210,scale:1.6,duration:.6,ease:"expo.inOut"}},{s10["s0"]:.3f});')
 
-json.dump([dict(id=i, name=n, start=round(s, 3), dur=d) for i, n, s, d in scene_marks],
-          open("scenes.json", "w"), indent=1, ensure_ascii=False)
+json.dump([dict(id=i, name=n, start=round(s, 3), dur=d) for i, n, s, d in marks], open("scenes.json", "w"), indent=1, ensure_ascii=False)
 json.dump([dict(t=round(c, 3), type=x) for c, x in cuts], open("cuts.json", "w"), indent=1)
 
+vids = [e for e in els if e.startswith("<video")]; rest = [e for e in els if not e.startswith("<video")]
 page = f"""<!doctype html>
 <html><head><meta charset="utf-8">
 <style>
@@ -204,18 +305,18 @@ page = f"""<!doctype html>
   @font-face {{ font-family:"NJ Display"; src:url("assets/fonts/InterDisplay-Black.otf"); font-weight:900; }}
   :root {{ --gold:{GOLD}; --gold2:#B8893E; }}
   html,body {{ margin:0; background:#000; }}
-  #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:#000;
-          font-family:"NJ Display",sans-serif; }}
+  #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; font-family:"NJ Display",sans-serif; }}
+  #stage {{ position:absolute; inset:-40px; }}
   .clip {{ position:absolute; }}
-  .shot {{ inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 45%; }}
-  /* Gred eksklusif: gelap di atas/bawah + vignette + kehangatan lembut */
+  .shot {{ left:40px; top:40px; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 45%; }}
   .grade {{ inset:0; z-index:50; pointer-events:none;
            background:
              linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 22%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 58%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.7) 100%),
              radial-gradient(ellipse 85% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%),
              linear-gradient(0deg,rgba(255,190,110,.05),rgba(255,190,110,.05)); }}
   .flash {{ inset:0; z-index:60; background:radial-gradient(ellipse at 50% 45%,#fff 0%,#FFF2D6 55%,#F3D9A4 100%); opacity:0; }}
-  /* Logo LG Subscribe: atas tengah, di bawah zon tab TikTok */
+  .streak {{ left:-200px; top:-200px; width:1480px; height:2320px; z-index:61; pointer-events:none; mix-blend-mode:screen;
+            background:linear-gradient(115deg,rgba(0,0,0,0) 40%,rgba(255,226,160,.55) 48%,rgba(255,250,235,.9) 50%,rgba(255,226,160,.55) 52%,rgba(0,0,0,0) 60%); }}
   .logo {{ left:0; right:0; top:190px; height:66px; z-index:80; display:flex; justify-content:center; transform-origin:50% 50%; }}
   .logo .lw {{ position:relative; height:58px; overflow:hidden; }}
   .logo img {{ height:58px; display:block; filter:drop-shadow(0 4px 14px rgba(0,0,0,.55)); }}
@@ -223,35 +324,29 @@ page = f"""<!doctype html>
                  background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,236,190,1) 50%,rgba(255,255,255,0) 65%);
                  -webkit-mask:url(assets/lg_subscribe_white.png) center/100% 100% no-repeat;
                  mask:url(assets/lg_subscribe_white.png) center/100% 100% no-repeat; }}
-  /* Sari kata */
-  .cap {{ left:80px; right:140px; top:1290px; text-align:center; font-weight:800; font-size:70px;
-          line-height:1.1; color:#fff; z-index:70;
-          -webkit-text-stroke:8px rgba(0,0,0,.85); paint-order:stroke fill;
-          text-shadow:0 8px 24px rgba(0,0,0,.55); }}
-  .cap .w {{ display:inline-block; }}
-  /* Tajuk: baris 1 putih, baris 2 emas berkilau */
-  .title {{ left:70px; right:140px; top:330px; z-index:70; }}
-  .title .mask {{ overflow:hidden; padding:4px 0 8px; }}
-  .title .l1, .title .l2 {{ font-weight:900; font-size:108px; line-height:.98; letter-spacing:-2px; white-space:nowrap; }}
+  .cap {{ left:70px; right:130px; top:1290px; text-align:center; font-weight:900; font-size:74px;
+          line-height:1.12; color:#fff; z-index:70;
+          -webkit-text-stroke:9px rgba(0,0,0,.9); paint-order:stroke fill; text-shadow:0 8px 24px rgba(0,0,0,.55); }}
+  .cap .w {{ display:inline-block; margin:0 8px; }}
+  .title {{ left:70px; right:130px; top:320px; z-index:70; }}
+  .title .mask {{ overflow:hidden; padding:6px 0 10px; }}
+  .title .l1, .title .l2 {{ font-weight:900; line-height:.98; letter-spacing:-2px; white-space:nowrap; }}
   .title .l1 {{ color:#fff; text-shadow:0 6px 30px rgba(0,0,0,.5); }}
-  .title .l2 {{ background:linear-gradient(100deg,var(--gold2) 0%,var(--gold) 35%,#FFF6DD 50%,var(--gold) 65%,var(--gold2) 100%);
-               background-size:200% 100%; background-position:-120% 0;
-               -webkit-background-clip:text; background-clip:text; color:transparent;
+  .title .ch {{ display:inline-block; }}
+  .title .l2 {{ display:inline-block; background:linear-gradient(100deg,var(--gold2) 0%,var(--gold) 35%,#FFF6DD 50%,var(--gold) 65%,var(--gold2) 100%);
+               background-size:200% 100%; background-position:-120% 0; -webkit-background-clip:text; background-clip:text; color:transparent;
                filter:drop-shadow(0 6px 22px rgba(0,0,0,.55)); }}
-  .title .rule {{ width:180px; height:6px; margin-top:16px; background:linear-gradient(90deg,var(--gold),rgba(233,201,135,0)); }}
-  /* Kaca untuk chip & logo kecil */
-  .glass {{ background:rgba(12,12,14,.5); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3);
-           border:2px solid rgba(233,201,135,.75); border-radius:60px; box-shadow:0 12px 40px rgba(0,0,0,.35); z-index:70; }}
-  .chip {{ left:70px; top:340px; color:#fff; font-weight:800; font-size:54px; letter-spacing:3px;
-          padding:18px 36px 20px 30px; display:flex; align-items:center; gap:20px; white-space:nowrap; }}
-  .chip i {{ width:18px; height:18px; border-radius:50%; background:var(--gold); box-shadow:0 0 16px var(--gold); }}
-  .sublogo {{ left:70px; top:340px; color:#fff; font-weight:700; font-size:44px; padding:16px 34px;
-             display:flex; align-items:center; gap:18px; }}
+  .title .rule {{ width:200px; height:7px; margin-top:14px; background:linear-gradient(90deg,var(--gold),rgba(233,201,135,0)); }}
+  .glass {{ background:rgba(12,12,14,.52); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3);
+           border:2px solid rgba(233,201,135,.8); border-radius:60px; box-shadow:0 12px 40px rgba(0,0,0,.35); z-index:70; }}
+  .chip {{ left:70px; top:330px; color:#fff; font-weight:900; font-size:58px; letter-spacing:3px;
+          padding:18px 38px 20px 30px; display:flex; align-items:center; gap:20px; white-space:nowrap; transform-origin:0% 50%; }}
+  .chip i {{ width:20px; height:20px; border-radius:50%; background:var(--gold); box-shadow:0 0 18px var(--gold); }}
+  .sublogo {{ left:70px; top:330px; color:#fff; font-weight:700; font-size:44px; padding:16px 34px; display:flex; align-items:center; gap:18px; transform-origin:0% 50%; }}
   .sublogo img {{ height:42px; }}
-  /* End card */
   .endcard {{ inset:0; z-index:75; display:flex; flex-direction:column; align-items:center; padding-top:540px;
              background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.1) 60%,rgba(0,0,0,0) 100%); color:#fff; }}
-  .ec-k {{ font-size:56px; font-weight:800; letter-spacing:22px; color:#fff; margin-left:22px; }}
+  .ec-k {{ font-size:56px; font-weight:800; letter-spacing:22px; margin-left:22px; }}
   .ec-n {{ overflow:hidden; padding:0 10px 10px; }}
   .ec-n span {{ display:block; font-size:230px; font-weight:900; line-height:.95; letter-spacing:-6px;
                background:linear-gradient(100deg,var(--gold2) 0%,var(--gold) 35%,#FFF6DD 50%,var(--gold) 65%,var(--gold2) 100%);
@@ -261,7 +356,10 @@ page = f"""<!doctype html>
 </style></head>
 <body>
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-duration="{TOTAL:.3f}">
-{chr(10).join(els)}
+<div id="stage">
+{chr(10).join(vids)}
+</div>
+{chr(10).join(rest)}
 </div>
 <script src="assets/gsap.min.js"></script>
 <script>
@@ -275,6 +373,6 @@ page = f"""<!doctype html>
 </body></html>
 """
 open("index.html", "w").write(page)
-print(f"index.html v2: {len(els)} elemen, {len(cuts)} transition, durasi {TOTAL:.2f} s")
-for c, x in cuts:
-    print(f"  cut {c:6.2f} {x}")
+print(f"index.html v3: {len(shots)} shot, {len(cuts)} potongan, {len(impacts)} impact, durasi {TOTAL:.2f} s")
+for i, n, s, d in marks:
+    print(f"  {i:5s} {s:6.2f}–{s+d:6.2f}  {n}")

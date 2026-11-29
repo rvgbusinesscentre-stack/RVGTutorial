@@ -122,6 +122,14 @@ for sc in SCENES:
             raw = w["w"].strip(); core = raw.rstrip(",.?!"); punct = raw[len(core):]
             w["txt"] = FIX.get((key, core), core) + punct
             w["rs"] = s0 + (w["s"] - ms); w["re"] = s0 + (w["e"] - ms)
+        # Gabung "macam" + "-macam" jadi satu perkataan
+        merged = []
+        for w in words:
+            if merged and w["w"].startswith("-"):
+                merged[-1]["txt"] += w["txt"]; merged[-1]["re"] = w["re"]; merged[-1]["w"] += w["w"]
+            else:
+                merged.append(w)
+        words = merged
         groups = chunks(words)
         for gi, g in enumerate(groups):
             cid = f'{sc["id"]}c{gi}'

@@ -9,3 +9,6 @@
 *.mp3
 *.m4a
 *.aac
+
+# Salinan Master Knowledge (bahan kursus, jangan commit — repo public)
+knowledge/

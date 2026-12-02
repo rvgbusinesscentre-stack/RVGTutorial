@@ -37,8 +37,9 @@ Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10
   kad 4 pilihan bernombor, kad Washer + Dryer, ilustrasi stacking/sebelah menyebelah, ❌ 2 Mesin / ✅ 1 Mesin: Basuh + Kering,
   👉 panel kawalan WashTower, kad undian, mockup telefon "PM Najaa", end card kuning.
 - Muzik: "Lately (Instrumental Version)", Epidemic d0686454-e23f-4522-b79e-77a70b894c06, edit 49 s (`assets/muzik/ES_Lately_49s.wav`).
-- Storyboard v1 dihantar — menunggu kelulusan.
+- Storyboard v1 dihantar.
 
 ## Versi MINIMAL x CALLOUT (projek/washer/callout_min) — diminta 2026-12-02 ("sama mcm peti ais")
 - Renderer sama dengan projek/fridge/callout_min; FX sama dengan versi callout washer (telefon di kiri). Muzik ES_Lately_49s.
-- Storyboard v1 dihantar — menunggu kelulusan.
+- Storyboard v1 dihantar.
+- MINIMAL x CALLOUT diluluskan & dirender -> output/NAJAA_LG_Subscribe_Washer_Dryer_MINIMAL_CALLOUT.mp4.

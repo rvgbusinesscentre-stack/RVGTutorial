@@ -29,3 +29,4 @@
 | 2026-12-02 | washer dryer (minimal) | Buang latar putih (tajuk, ilustrasi, poll, CTA, end card) atas permintaan pengguna; ganti panel kaca lut sinar + teks putih; end card guna footage kabur | — |
 | 2026-12-02 | washer dryer | Render 3 versi: CERIA (ilustrasi gambar pengguna), MODERN MINIMAL (panel kaca), DARK TECH. Semua 48.6 s, −13.9 LUFS | NAJAA_LG_Subscribe_Washer_Dryer_{CERIA,MINIMAL,DARKTECH}.mp4 |
 | 2026-12-02 | ALL FRIDGE (minimal) | Versi Modern minimal: komposisi + storyboard 14 frame (~42.6 s) — menunggu kelulusan | — |
+| 2026-12-02 | ALL FRIDGE (minimal) | Storyboard diluluskan. Render dengan muzik "Glorious" (ducking), 42.7 s, −13.9 LUFS / −3.8 dBTP | NAJAA_LG_Subscribe_All_Fridge_MINIMAL.mp4 |

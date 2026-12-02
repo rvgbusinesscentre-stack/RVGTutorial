@@ -26,4 +26,4 @@ Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 953
 ## Versi MODERN MINIMAL (projek/fridge/minimal) — 2026-12-02
 - Diminta pengguna. Susunan klip, suara dan footage sama dengan versi akhir smooth; gaya minimal: panel kaca lut sinar, Inter Display, merah LG, nombor nipis 01–04 untuk jenis (2 Pintu / Side by Side / French Door / Design Premium), garis bawah merah pada perkataan, wipe bersih dengan garis merah, end card footage kabur.
 - Muzik: "Glorious (Instrumental Version)", Epidemic 941039ee-edf6-4fde-9e9c-87be01025399, edit 43 s (`assets/muzik/ES_Glorious_43s.wav`).
-- Storyboard dihantar — menunggu kelulusan.
+- Storyboard diluluskan; render: projek/fridge/minimal/finalize.sh -> output/NAJAA_LG_Subscribe_All_Fridge_MINIMAL.mp4

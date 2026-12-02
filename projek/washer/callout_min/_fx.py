@@ -6,8 +6,7 @@ HL = {"empat", "pilihan", "front", "load", "stacking", "sebelah", "menyebelah", 
       "keringkan", "praktikal", "washtower", "menegak", "panel", "kemas", "premium", "team", "button", "biru", "najaa", "subscribe"}
 FOUR = [("washer", "Front Load Asing"), ("topload", "Top Load"), ("twoin1", "Washer Dryer 2 in 1"), ("tower", "WashTower")]
 FX = {
-    "s01": [dict(k="emoji", at="w:tahu", until="w:empat", e="🤔", pos=(780, 520), size=150),
-            dict(k="cards", at="w:empat", y=400, items=FOUR, num=True, size=200, stagger=.12),
+    "s01": [dict(k="cards", at="w:empat", y=400, items=FOUR, num=True, size=200, stagger=.12),
             dict(k="logopulse", at="w:subscribe", sfx=False)],
     "s02": [dict(k="callout", at="w:pertama", until="w:washer", txt="01 FRONT LOAD ASING", box=(70, 380), to=(585, 1000)),
             dict(k="cards", at="w:washer", until="w:secara", y=420, items=[("washer", "Washer"), ("dryer", "Dryer")], plus=True, size=250),

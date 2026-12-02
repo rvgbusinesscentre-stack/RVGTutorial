@@ -1,0 +1,50 @@
+[
+ {
+  "id": "s01",
+  "name": "Hook: 4 pilihan",
+  "start": 0.0,
+  "dur": 4.55
+ },
+ {
+  "id": "s02",
+  "name": "01 Front load asing + ilustrasi",
+  "start": 4.55,
+  "dur": 9.406
+ },
+ {
+  "id": "s03",
+  "name": "02 Top load",
+  "start": 13.956,
+  "dur": 5.2
+ },
+ {
+  "id": "s04",
+  "name": "03 Washer dryer 2 in 1",
+  "start": 19.156,
+  "dur": 9.008
+ },
+ {
+  "id": "s05",
+  "name": "04 WashTower",
+  "start": 28.164,
+  "dur": 10.446
+ },
+ {
+  "id": "s06",
+  "name": "Team mana satu",
+  "start": 38.61,
+  "dur": 3.123
+ },
+ {
+  "id": "s07",
+  "name": "CTA PM Najaa",
+  "start": 41.733,
+  "dur": 4.25
+ },
+ {
+  "id": "s08",
+  "name": "End card",
+  "start": 45.983,
+  "dur": 2.6
+ }
+]

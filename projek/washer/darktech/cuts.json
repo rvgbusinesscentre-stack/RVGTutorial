@@ -1,0 +1,54 @@
+[
+ {
+  "t": 4.55,
+  "type": "scan"
+ },
+ {
+  "t": 7.456,
+  "type": "flicker"
+ },
+ {
+  "t": 10.276,
+  "type": "flicker"
+ },
+ {
+  "t": 13.956,
+  "type": "scan"
+ },
+ {
+  "t": 19.156,
+  "type": "scan"
+ },
+ {
+  "t": 21.829,
+  "type": "flicker"
+ },
+ {
+  "t": 24.369,
+  "type": "flicker"
+ },
+ {
+  "t": 28.164,
+  "type": "scan"
+ },
+ {
+  "t": 33.972,
+  "type": "flicker"
+ },
+ {
+  "t": 36.01,
+  "type": "flicker"
+ },
+ {
+  "t": 38.61,
+  "type": "scan"
+ },
+ {
+  "t": 41.733,
+  "type": "scan"
+ },
+ {
+  "t": 45.983,
+  "type": "scan"
+ }
+]

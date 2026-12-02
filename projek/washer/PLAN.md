@@ -25,3 +25,9 @@ Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10
 - Muzik: "Feel Good (Instrumental Version)" — PØW, Epidemic Sound, recording 9d32c212-a67f-43ac-b7ff-4f1d01e40ece, edit 48.5 s (`assets/muzik/ES_FeelGood_POW_48s.wav`).
 - Storyboard ceria diluluskan; render: projek/washer/ceria/finalize.sh -> output/NAJAA_LG_Subscribe_Washer_Dryer_CERIA.mp4. Nota: skrip (gsap) mesti fail sebenar, bukan symlink, atau render HyperFrames gagal.
 - Ilustrasi susunan kini guna gambar rujukan pengguna (`assets/logo/ref/washer_dryer_stack_side.webp`, latar lutsinar; dipotong jadi ref_stack.png & ref_side.png). Tambahan: gelang cahaya merah berdenyut dari tanda "+", kilauan drum berputar.
+
+## Versi MODERN MINIMAL (projek/washer/minimal) & DARK TECH (projek/washer/darktech)
+- Diminta 2026-12-02 untuk perbandingan. Footage, suara, enjin masa dan ilustrasi (gambar rujukan pengguna) sama dengan versi ceria.
+- Minimal: Inter Display, putih/kelabu + merah LG #A50034, nombor nipis 01–04, garis bawah merah pada perkataan, wipe bersih dengan garis merah. Muzik "Glorious (Instrumental Version)" — Adelyn Paik / Anders Lystell, Epidemic 941039ee-edf6-4fde-9e9c-87be01025399, edit 49 s.
+- Dark tech: footage digelapkan + rona biru, garis imbasan, HUD penjuru, JetBrains Mono, neon cyan, transition imbasan + glitch. Muzik "Runaway" — Otherguys, Epidemic 16342ff2-d5b3-48db-b6ae-eb39c20a8044, edit 49 s.
+- Storyboard kedua-dua versi dihantar — menunggu kelulusan untuk render (bersama versi ceria dengan ilustrasi baharu).

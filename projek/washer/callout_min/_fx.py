@@ -25,6 +25,5 @@ FX = {
     "s06": [dict(k="cards", at="w:team", y=400, items=FOUR, num=True, size=200, stagger=.1),
             dict(k="emoji", at="w:mana", e="🤔", pos=(830, 760), size=140)],
     "s07": [dict(k="headline", at="w:button", until="w:ataupun", y=380, lines=("Tekan button", "BIRU 👇")),
-            dict(k="emoji", at="w:button", until="w:ataupun", e="👇", pos=(470, 1600), size=140, move="bounce", sfx=False),
-            dict(k="phone", at="w:ataupun", left=50, msgs=("Nak tahu info lebih lanjut 🙋‍♀️", "PM Najaa sekarang 👍"))],
+            dict(k="button", at="w:button", tap="w:pm", txt="💬 PM NAJAA")],
 }

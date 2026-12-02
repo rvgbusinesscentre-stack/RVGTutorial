@@ -20,8 +20,7 @@ FX = {
     "s08": [dict(k="vs", at="w:keluarkan", y=420, no="Bayar ribuan sekaligus")],
     "s09": [dict(k="vs", at=0, y=420, no="Bayar ribuan sekaligus", no_in=False, yes="Ansuran bulanan 💰", yes_at="w:ansuran", sfx=False),
             dict(k="logopulse", at="w:subscribe", sfx=False)],
-    "s10": [dict(k="emoji", at="w:berapa", e="🤔", pos=(120, 520), size=150),
-            dict(k="phone", at="w:pm", until=("s11", "w:jangan"), msgs=("Nak tahu bayaran bulanan peti ais 🙋‍♀️", "PM Najaa, kita survey ikut bajet 👍"))],
-    "s11": [dict(k="emoji", at="w:bajet", until="w:jangan", e="💰", pos=(120, 560), size=140),
-            dict(k="headline", at="w:jangan", y=380, lines=("Jangan tunggu", "ROSAK ⚠️"))],
+    "s10": [dict(k="checklist", at="w:berapa", until=("s11", "w:jangan"), y=430,
+                 rows=[("Tanya bayaran bulanan", "w:berapa"), ("PM Najaa sekarang", "w:pm"), ("Survey ikut bajet", ("s11", "w:bajet"))])],
+    "s11": [dict(k="headline", at="w:jangan", y=380, lines=("Jangan tunggu", "ROSAK ⚠️"))],
 }

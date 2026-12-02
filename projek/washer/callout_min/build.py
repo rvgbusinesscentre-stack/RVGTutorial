@@ -1,4 +1,4 @@
-"""Video 4 PILIHAN WASHER & DRYER — versi MINIMAL x CALLOUT (rupa minimal + elemen gaya rujukan TikTok pengguna). v2: emoji awal dibuang."""
+"""Video 4 PILIHAN WASHER & DRYER — versi MINIMAL x CALLOUT. v2: emoji awal dibuang, butang biru ganti telefon chat."""
 import json, html
 
 W = json.load(open("timing_words.json"))
@@ -145,8 +145,7 @@ FX = {
     "s06": [dict(k="cards", at="w:team", y=400, items=FOUR, num=True, size=200, stagger=.1),
             dict(k="emoji", at="w:mana", e="🤔", pos=(830, 760), size=140)],
     "s07": [dict(k="headline", at="w:button", until="w:ataupun", y=380, lines=("Tekan button", "BIRU 👇")),
-            dict(k="emoji", at="w:button", until="w:ataupun", e="👇", pos=(470, 1600), size=140, move="bounce", sfx=False),
-            dict(k="phone", at="w:ataupun", left=50, msgs=("Nak tahu info lebih lanjut 🙋‍♀️", "PM Najaa sekarang 👍"))],
+            dict(k="button", at="w:button", tap="w:pm", txt="💬 PM NAJAA")],
 }
 
 # ================= Bahagian visual: CALLOUT (gaya rujukan TikTok pengguna) =================
@@ -332,6 +331,30 @@ for sc in SCENES:
             tl.append(f'tl.fromTo("#{eid} .r",{{scale:0,transformOrigin:"100% 100%"}},{{scale:1,duration:.3,ease:"back.out(2.5)"}},{a+1.1:.3f});')
             sfx(eid + "q", "pop.wav", a + 1.1, 0.22, 0.5)
             out()
+        elif kind == "button":
+            ta = T(sc["id"], fx["tap"])
+            els.append(f'<div class="clip btn" id="{eid}" data-start="{a:.3f}" data-duration="{d:.3f}" data-track-index="4">'
+                       f'<div class="pill">{html.escape(fx["txt"])}</div><div class="rip"></div><div class="hand">👆</div></div>')
+            tl.append(f'tl.fromTo("#{eid} .pill",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.45,ease:"back.out(1.8)"}},{a:.3f});')
+            tl.append(f'tl.fromTo("#{eid} .hand",{{y:260,opacity:0}},{{y:0,opacity:1,duration:.4,ease:"power3.out"}},{ta-0.4:.3f});')
+            tl.append(f'tl.to("#{eid} .pill",{{scale:.9,duration:.08}},{ta:.3f});')
+            tl.append(f'tl.to("#{eid} .pill",{{scale:1,duration:.3,ease:"back.out(3)"}},{ta+0.08:.3f});')
+            tl.append(f'tl.to("#{eid} .hand",{{y:14,duration:.08,yoyo:true,repeat:1}},{ta-0.02:.3f});')
+            tl.append(f'tl.fromTo("#{eid} .rip",{{scale:.3,opacity:.8}},{{scale:2.4,opacity:0,duration:.6,ease:"power2.out",immediateRender:false}},{ta:.3f});')
+            sfx(eid + "t", "pop.wav", ta, 0.25, 0.5)
+            out()
+        elif kind == "checklist":
+            rows = "".join(f'<div class="row" id="{eid}r{j}"><span class="bx"><i>✔</i></span><span class="t">{html.escape(t_)}</span></div>' for j, (t_, _) in enumerate(fx["rows"]))
+            els.append(f'<div class="clip chk" id="{eid}" style="top:{fx.get("y", 420)}px" data-start="{a:.3f}" data-duration="{d:.3f}" data-track-index="4">{rows}</div>')
+            tl.append(f'tl.fromTo("#{eid}",{{clipPath:"inset(0% 100% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 0%)",duration:.45,ease:"power3.inOut"}},{a:.3f});')
+            tl.append(f'tl.fromTo("#{eid} .row",{{x:-30,opacity:0}},{{x:0,opacity:.55,duration:.35,stagger:.1,ease:"power3.out"}},{a+0.2:.3f});')
+            for j, (_, ran) in enumerate(fx["rows"]):
+                rt = max(T(sc["id"], ran), a + 0.5 + 0.1 * j)
+                tl.append(f'tl.to("#{eid}r{j}",{{opacity:1,duration:.15}},{rt:.3f});')
+                tl.append(f'tl.to("#{eid}r{j} .bx",{{backgroundColor:"{RED}",borderColor:"{RED}",duration:.15}},{rt:.3f});')
+                tl.append(f'tl.fromTo("#{eid}r{j} .bx i",{{scale:0}},{{scale:1,duration:.3,ease:"back.out(3)"}},{rt:.3f});')
+                if j: sfx(f"{eid}k{j}", "pop.wav", rt, 0.2, 0.5)
+            out()
         elif kind == "logopulse":
             tl.append(f'tl.fromTo("#logo img",{{scale:1.35}},{{scale:1,duration:.45,ease:"back.out(3)"}},{a:.3f});')
     if sc.get("endcard"):
@@ -404,6 +427,17 @@ page = f"""<!doctype html>
   .ill img.side {{ height:auto; width:820px; top:120px; }}
   .ill .lb {{ position:absolute; left:0; right:0; margin:0 auto; width:max-content; bottom:46px; background:var(--red); color:#fff; font-weight:800; font-size:46px; padding:14px 34px; border-radius:4px; }}
   .ill .nt {{ position:absolute; right:24px; top:16px; font-weight:700; font-size:22px; color:rgba(0,0,0,.45); }}
+  .btn {{ left:0; right:0; top:1590px; height:200px; z-index:75; display:flex; justify-content:center; }}
+  .btn .pill {{ position:relative; z-index:2; background:#1E6BFF; color:#fff; font-weight:800; font-size:56px; padding:30px 70px; border-radius:999px; height:max-content;
+               box-shadow:0 16px 40px rgba(30,107,255,.45),0 0 0 6px rgba(255,255,255,.35); letter-spacing:-.5px; }}
+  .btn .rip {{ position:absolute; left:50%; top:60px; width:200px; height:200px; margin-left:-100px; margin-top:-100px; border-radius:50%; border:6px solid #fff; z-index:3; opacity:0; }}
+  .btn .hand {{ position:absolute; left:50%; top:70px; margin-left:-10px; z-index:4; font-size:130px; line-height:1; filter:drop-shadow(0 8px 12px rgba(0,0,0,.4)); }}
+  .chk {{ left:70px; z-index:74; display:flex; flex-direction:column; gap:26px; padding:40px 50px 42px 40px; border-radius:8px;
+         background:rgba(18,18,22,.55); backdrop-filter:blur(22px) saturate(1.2); -webkit-backdrop-filter:blur(22px) saturate(1.2);
+         border:1.5px solid rgba(255,255,255,.25); border-left:12px solid var(--red); }}
+  .chk .row {{ display:flex; align-items:center; gap:24px; color:#fff; font-weight:800; font-size:50px; white-space:nowrap; letter-spacing:-.5px; }}
+  .chk .bx {{ width:58px; height:58px; border-radius:8px; border:4px solid rgba(255,255,255,.8); display:flex; align-items:center; justify-content:center; flex:none; }}
+  .chk .bx i {{ font-style:normal; font-size:38px; color:#fff; font-family:"NJ Min",sans-serif; display:block; }}
   .phone {{ top:430px; width:400px; height:800px; z-index:74; border-radius:60px; background:#111; padding:16px; box-sizing:border-box; box-shadow:0 30px 60px rgba(0,0,0,.55); transform-origin:50% 100%; }}
   .phone .scr {{ width:100%; height:100%; border-radius:46px; background:#F3F3F5; overflow:hidden; display:flex; flex-direction:column; gap:22px; }}
   .phone .top {{ display:flex; align-items:center; gap:16px; padding:46px 22px 20px; background:var(--red); color:#fff; }}

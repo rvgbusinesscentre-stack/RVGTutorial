@@ -52,6 +52,17 @@
   .ill img.side { height:auto; width:820px; top:120px; }
   .ill .lb { position:absolute; left:0; right:0; margin:0 auto; width:max-content; bottom:46px; background:var(--red); color:#fff; font-weight:800; font-size:46px; padding:14px 34px; border-radius:4px; }
   .ill .nt { position:absolute; right:24px; top:16px; font-weight:700; font-size:22px; color:rgba(0,0,0,.45); }
+  .btn { left:0; right:0; top:1590px; height:200px; z-index:75; display:flex; justify-content:center; }
+  .btn .pill { position:relative; z-index:2; background:#1E6BFF; color:#fff; font-weight:800; font-size:56px; padding:30px 70px; border-radius:999px; height:max-content;
+               box-shadow:0 16px 40px rgba(30,107,255,.45),0 0 0 6px rgba(255,255,255,.35); letter-spacing:-.5px; }
+  .btn .rip { position:absolute; left:50%; top:60px; width:200px; height:200px; margin-left:-100px; margin-top:-100px; border-radius:50%; border:6px solid #fff; z-index:3; opacity:0; }
+  .btn .hand { position:absolute; left:50%; top:70px; margin-left:-10px; z-index:4; font-size:130px; line-height:1; filter:drop-shadow(0 8px 12px rgba(0,0,0,.4)); }
+  .chk { left:70px; z-index:74; display:flex; flex-direction:column; gap:26px; padding:40px 50px 42px 40px; border-radius:8px;
+         background:rgba(18,18,22,.55); backdrop-filter:blur(22px) saturate(1.2); -webkit-backdrop-filter:blur(22px) saturate(1.2);
+         border:1.5px solid rgba(255,255,255,.25); border-left:12px solid var(--red); }
+  .chk .row { display:flex; align-items:center; gap:24px; color:#fff; font-weight:800; font-size:50px; white-space:nowrap; letter-spacing:-.5px; }
+  .chk .bx { width:58px; height:58px; border-radius:8px; border:4px solid rgba(255,255,255,.8); display:flex; align-items:center; justify-content:center; flex:none; }
+  .chk .bx i { font-style:normal; font-size:38px; color:#fff; font-family:"NJ Min",sans-serif; display:block; }
   .phone { top:430px; width:400px; height:800px; z-index:74; border-radius:60px; background:#111; padding:16px; box-sizing:border-box; box-shadow:0 30px 60px rgba(0,0,0,.55); transform-origin:50% 100%; }
   .phone .scr { width:100%; height:100%; border-radius:46px; background:#F3F3F5; overflow:hidden; display:flex; flex-direction:column; gap:22px; }
   .phone .top { display:flex; align-items:center; gap:16px; padding:46px 22px 20px; background:var(--red); color:#fff; }
@@ -201,14 +212,11 @@
 <div class="clip vs" id="s09f0" style="top:420px" data-start="26.847" data-duration="5.480" data-track-index="3"><div class="row no"><span class="mk">❌</span><span class="t">Bayar ribuan sekaligus</span></div><div class="row yes"><span class="mk">✅</span><span class="t">Ansuran bulanan 💰</span></div></div>
 <audio class="clip" id="s09f0q" src="assets/pop.wav" data-start="31.117" data-duration="0.5" data-volume="0.24" data-track-index="7"></audio>
 <audio class="clip" id="s10f0p" src="assets/pop.wav" data-start="32.562" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
-<div class="clip emo" id="s10f0" style="left:120px;top:520px;font-size:150px" data-start="32.562" data-duration="4.361" data-track-index="3">🤔</div>
-<audio class="clip" id="s10f1p" src="assets/pop.wav" data-start="34.922" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
-<div class="clip phone" id="s10f1" style="left:600px" data-start="34.922" data-duration="3.791" data-track-index="4"><div class="scr"><div class="top"><div class="av">N</div><div><div class="nm">Najaa</div><div class="on">online</div></div></div><div class="bb q">Nak tahu bayaran bulanan peti ais 🙋‍♀️</div><div class="bb r">PM Najaa, kita survey ikut bajet 👍</div></div></div>
-<audio class="clip" id="s10f1q" src="assets/pop.wav" data-start="36.022" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
-<audio class="clip" id="s11f0p" src="assets/pop.wav" data-start="37.393" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
-<div class="clip emo" id="s11f0" style="left:120px;top:560px;font-size:140px" data-start="37.393" data-duration="1.320" data-track-index="3">💰</div>
-<audio class="clip" id="s11f1p" src="assets/pop.wav" data-start="38.713" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
-<div class="clip hd" id="s11f1" style="top:380px" data-start="38.713" data-duration="2.451" data-track-index="3"><div class="h1">Jangan tunggu</div><div class="h2">ROSAK ⚠️</div></div>
+<div class="clip chk" id="s10f0" style="top:430px" data-start="32.562" data-duration="6.151" data-track-index="4"><div class="row" id="s10f0r0"><span class="bx"><i>✔</i></span><span class="t">Tanya bayaran bulanan</span></div><div class="row" id="s10f0r1"><span class="bx"><i>✔</i></span><span class="t">PM Najaa sekarang</span></div><div class="row" id="s10f0r2"><span class="bx"><i>✔</i></span><span class="t">Survey ikut bajet</span></div></div>
+<audio class="clip" id="s10f0k1" src="assets/pop.wav" data-start="34.922" data-duration="0.5" data-volume="0.2" data-track-index="7"></audio>
+<audio class="clip" id="s10f0k2" src="assets/pop.wav" data-start="37.393" data-duration="0.5" data-volume="0.2" data-track-index="7"></audio>
+<audio class="clip" id="s11f0p" src="assets/pop.wav" data-start="38.713" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip hd" id="s11f0" style="top:380px" data-start="38.713" data-duration="2.451" data-track-index="3"><div class="h1">Jangan tunggu</div><div class="h2">ROSAK ⚠️</div></div>
 <div class="clip endcard" id="s12e" data-start="41.164" data-duration="2.400" data-track-index="4"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"><div class="pm">PM 💬</div><div class="nm">NAJAA</div><div class="bar"></div><div class="ln">Survey ikut bajet rumah korang</div></div>
 <audio class="clip" id="s12ep" src="assets/pop.wav" data-start="41.364" data-duration="0.5" data-volume="0.25" data-track-index="7"></audio>
 <div class="clip grade" id="grade" data-start="0" data-duration="43.564" data-track-index="1"></div>
@@ -455,19 +463,21 @@
   tl.fromTo("#s09f0 .yes .mk",{scale:2.4,rotation:-20},{scale:1,rotation:0,duration:.35,ease:"back.out(3)"},31.217);
   tl.to("#s09f0",{opacity:0,duration:.2},32.127);
   tl.fromTo("#logo img",{scale:1.35},{scale:1,duration:.45,ease:"back.out(3)"},27.757);
-  tl.fromTo("#s10f0",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},32.562);
-  tl.to("#s10f0",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:6,ease:"sine.inOut"},32.962);
-  tl.to("#s10f0",{opacity:0,duration:.2},36.723);
-  tl.fromTo("#s10f1",{x:520,rotation:14},{x:0,rotation:-5,duration:.5,ease:"back.out(1.5)"},34.922);
-  tl.fromTo("#s10f1 .q",{scale:0,transformOrigin:"0% 100%"},{scale:1,duration:.3,ease:"back.out(2.5)"},35.422);
-  tl.fromTo("#s10f1 .r",{scale:0,transformOrigin:"100% 100%"},{scale:1,duration:.3,ease:"back.out(2.5)"},36.022);
-  tl.to("#s10f1",{opacity:0,duration:.2},38.513);
-  tl.fromTo("#s11f0",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},37.393);
-  tl.to("#s11f0",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:0,ease:"sine.inOut"},37.793);
-  tl.to("#s11f0",{opacity:0,duration:.2},38.513);
-  tl.fromTo("#s11f1 .h1",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},38.713);
-  tl.fromTo("#s11f1 .h2",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"power3.out"},38.863);
-  tl.to("#s11f1",{opacity:0,duration:.2},40.964);
+  tl.fromTo("#s10f0",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.45,ease:"power3.inOut"},32.562);
+  tl.fromTo("#s10f0 .row",{x:-30,opacity:0},{x:0,opacity:.55,duration:.35,stagger:.1,ease:"power3.out"},32.762);
+  tl.to("#s10f0r0",{opacity:1,duration:.15},33.062);
+  tl.to("#s10f0r0 .bx",{backgroundColor:"#A50034",borderColor:"#A50034",duration:.15},33.062);
+  tl.fromTo("#s10f0r0 .bx i",{scale:0},{scale:1,duration:.3,ease:"back.out(3)"},33.062);
+  tl.to("#s10f0r1",{opacity:1,duration:.15},34.922);
+  tl.to("#s10f0r1 .bx",{backgroundColor:"#A50034",borderColor:"#A50034",duration:.15},34.922);
+  tl.fromTo("#s10f0r1 .bx i",{scale:0},{scale:1,duration:.3,ease:"back.out(3)"},34.922);
+  tl.to("#s10f0r2",{opacity:1,duration:.15},37.393);
+  tl.to("#s10f0r2 .bx",{backgroundColor:"#A50034",borderColor:"#A50034",duration:.15},37.393);
+  tl.fromTo("#s10f0r2 .bx i",{scale:0},{scale:1,duration:.3,ease:"back.out(3)"},37.393);
+  tl.to("#s10f0",{opacity:0,duration:.2},38.513);
+  tl.fromTo("#s11f0 .h1",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},38.713);
+  tl.fromTo("#s11f0 .h2",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"power3.out"},38.863);
+  tl.to("#s11f0",{opacity:0,duration:.2},40.964);
   tl.fromTo("#s12e",{opacity:0},{opacity:1,duration:.3},41.164);
   tl.fromTo("#s12e > *",{y:24,opacity:0},{y:0,opacity:1,duration:.5,stagger:.08,ease:"power3.out"},41.464);
   tl.to("#logo",{opacity:0,duration:.2},41.164);

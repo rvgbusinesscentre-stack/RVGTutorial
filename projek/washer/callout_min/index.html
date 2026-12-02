@@ -52,6 +52,17 @@
   .ill img.side { height:auto; width:820px; top:120px; }
   .ill .lb { position:absolute; left:0; right:0; margin:0 auto; width:max-content; bottom:46px; background:var(--red); color:#fff; font-weight:800; font-size:46px; padding:14px 34px; border-radius:4px; }
   .ill .nt { position:absolute; right:24px; top:16px; font-weight:700; font-size:22px; color:rgba(0,0,0,.45); }
+  .btn { left:0; right:0; top:1590px; height:200px; z-index:75; display:flex; justify-content:center; }
+  .btn .pill { position:relative; z-index:2; background:#1E6BFF; color:#fff; font-weight:800; font-size:56px; padding:30px 70px; border-radius:999px; height:max-content;
+               box-shadow:0 16px 40px rgba(30,107,255,.45),0 0 0 6px rgba(255,255,255,.35); letter-spacing:-.5px; }
+  .btn .rip { position:absolute; left:50%; top:60px; width:200px; height:200px; margin-left:-100px; margin-top:-100px; border-radius:50%; border:6px solid #fff; z-index:3; opacity:0; }
+  .btn .hand { position:absolute; left:50%; top:70px; margin-left:-10px; z-index:4; font-size:130px; line-height:1; filter:drop-shadow(0 8px 12px rgba(0,0,0,.4)); }
+  .chk { left:70px; z-index:74; display:flex; flex-direction:column; gap:26px; padding:40px 50px 42px 40px; border-radius:8px;
+         background:rgba(18,18,22,.55); backdrop-filter:blur(22px) saturate(1.2); -webkit-backdrop-filter:blur(22px) saturate(1.2);
+         border:1.5px solid rgba(255,255,255,.25); border-left:12px solid var(--red); }
+  .chk .row { display:flex; align-items:center; gap:24px; color:#fff; font-weight:800; font-size:50px; white-space:nowrap; letter-spacing:-.5px; }
+  .chk .bx { width:58px; height:58px; border-radius:8px; border:4px solid rgba(255,255,255,.8); display:flex; align-items:center; justify-content:center; flex:none; }
+  .chk .bx i { font-style:normal; font-size:38px; color:#fff; font-family:"NJ Min",sans-serif; display:block; }
   .phone { top:430px; width:400px; height:800px; z-index:74; border-radius:60px; background:#111; padding:16px; box-sizing:border-box; box-shadow:0 30px 60px rgba(0,0,0,.55); transform-origin:50% 100%; }
   .phone .scr { width:100%; height:100%; border-radius:46px; background:#F3F3F5; overflow:hidden; display:flex; flex-direction:column; gap:22px; }
   .phone .top { display:flex; align-items:center; gap:16px; padding:46px 22px 20px; background:var(--red); color:#fff; }
@@ -189,10 +200,9 @@
 <div class="clip emo" id="s06f1" style="left:830px;top:760px;font-size:140px" data-start="39.633" data-duration="2.100" data-track-index="3">🤔</div>
 <audio class="clip" id="s07f0p" src="assets/pop.wav" data-start="43.533" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
 <div class="clip hd" id="s07f0" style="top:380px" data-start="43.533" data-duration="0.900" data-track-index="3"><div class="h1">Tekan button</div><div class="h2">BIRU 👇</div></div>
-<div class="clip emo" id="s07f1" style="left:470px;top:1600px;font-size:140px" data-start="43.533" data-duration="0.900" data-track-index="3">👇</div>
-<audio class="clip" id="s07f2p" src="assets/pop.wav" data-start="44.433" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
-<div class="clip phone" id="s07f2" style="left:50px" data-start="44.433" data-duration="1.550" data-track-index="4"><div class="scr"><div class="top"><div class="av">N</div><div><div class="nm">Najaa</div><div class="on">online</div></div></div><div class="bb q">Nak tahu info lebih lanjut 🙋‍♀️</div><div class="bb r">PM Najaa sekarang 👍</div></div></div>
-<audio class="clip" id="s07f2q" src="assets/pop.wav" data-start="45.533" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<audio class="clip" id="s07f1p" src="assets/pop.wav" data-start="43.533" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip btn" id="s07f1" data-start="43.533" data-duration="2.450" data-track-index="4"><div class="pill">💬 PM NAJAA</div><div class="rip"></div><div class="hand">👆</div></div>
+<audio class="clip" id="s07f1t" src="assets/pop.wav" data-start="44.793" data-duration="0.5" data-volume="0.25" data-track-index="7"></audio>
 <div class="clip endcard" id="s08e" data-start="45.983" data-duration="2.600" data-track-index="4"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"><div class="pm">PM 💬</div><div class="nm">NAJAA</div><div class="bar"></div><div class="ln">Tekan button biru dekat bawah 👇</div></div>
 <audio class="clip" id="s08ep" src="assets/pop.wav" data-start="46.183" data-duration="0.5" data-volume="0.25" data-track-index="7"></audio>
 <div class="clip grade" id="grade" data-start="0" data-duration="48.583" data-track-index="1"></div>
@@ -454,12 +464,13 @@
   tl.fromTo("#s07f0 .h1",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},43.533);
   tl.fromTo("#s07f0 .h2",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"power3.out"},43.683);
   tl.to("#s07f0",{opacity:0,duration:.2},44.233);
-  tl.fromTo("#s07f1",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},43.533);
-  tl.to("#s07f1",{opacity:0,duration:.2},44.233);
-  tl.fromTo("#s07f2",{x:-520,rotation:-14},{x:0,rotation:5,duration:.5,ease:"back.out(1.5)"},44.433);
-  tl.fromTo("#s07f2 .q",{scale:0,transformOrigin:"0% 100%"},{scale:1,duration:.3,ease:"back.out(2.5)"},44.933);
-  tl.fromTo("#s07f2 .r",{scale:0,transformOrigin:"100% 100%"},{scale:1,duration:.3,ease:"back.out(2.5)"},45.533);
-  tl.to("#s07f2",{opacity:0,duration:.2},45.783);
+  tl.fromTo("#s07f1 .pill",{y:60,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.8)"},43.533);
+  tl.fromTo("#s07f1 .hand",{y:260,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},44.393);
+  tl.to("#s07f1 .pill",{scale:.9,duration:.08},44.793);
+  tl.to("#s07f1 .pill",{scale:1,duration:.3,ease:"back.out(3)"},44.873);
+  tl.to("#s07f1 .hand",{y:14,duration:.08,yoyo:true,repeat:1},44.773);
+  tl.fromTo("#s07f1 .rip",{scale:.3,opacity:.8},{scale:2.4,opacity:0,duration:.6,ease:"power2.out",immediateRender:false},44.793);
+  tl.to("#s07f1",{opacity:0,duration:.2},45.783);
   tl.fromTo("#s08e",{opacity:0},{opacity:1,duration:.3},45.983);
   tl.fromTo("#s08e > *",{y:24,opacity:0},{y:0,opacity:1,duration:.5,stagger:.08,ease:"power3.out"},46.283);
   tl.to("#logo",{opacity:0,duration:.2},45.983);

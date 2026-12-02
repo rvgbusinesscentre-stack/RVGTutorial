@@ -23,4 +23,4 @@ Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10
 - Diminta 2026-12-02. Palet teal/kuning/pink/ungu, font Fredoka, sari kata pop setiap perkataan dengan sorotan warna, lencana nombor berputar + emoji, transition jalur warna, denyutan zoom ikut beat (121 BPM, setiap 2 ketukan).
 - Ilustrasi susunan front load asing (sticker washer & dryer dipotong daripada IMG_9609, dilabel "ilustrasi susunan"): STACKING pada "secara", SEBELAH MENYEBELAH pada "sebelah".
 - Muzik: "Feel Good (Instrumental Version)" — PØW, Epidemic Sound, recording 9d32c212-a67f-43ac-b7ff-4f1d01e40ece, edit 48.5 s (`assets/muzik/ES_FeelGood_POW_48s.wav`).
-- Storyboard ceria dihantar — menunggu "ok storyboard".
+- Storyboard ceria diluluskan; render: projek/washer/ceria/finalize.sh -> output/NAJAA_LG_Subscribe_Washer_Dryer_CERIA.mp4. Nota: skrip (gsap) mesti fail sebenar, bukan symlink, atau render HyperFrames gagal.

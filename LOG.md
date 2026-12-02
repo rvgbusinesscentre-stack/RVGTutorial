@@ -23,3 +23,4 @@
 | 2026-12-02 | IMG_9644 | Buang kelipan ~4 frame (penyampai di meja) pada 3.958–4.033 s dalam klip asal 9644 (saat ~17 dalam video): frame diganti frame drum terakhir, durasi kekal. 47.7 s | NAJAA_LG_Subscribe_Washer_Dryer_v2.mp4 |
 | 2026-12-02 | washer dryer (ceria) | Versi kedua gaya Ceria & bertenaga + ilustrasi stacking/sebelah menyebelah. Storyboard 15 frame (~48.6 s) — menunggu kelulusan | — |
 | 2026-12-02 | washer dryer (ceria) | Storyboard ceria diluluskan. Render dengan muzik PØW "Feel Good" (ducking), 48.6 s, −13.9 LUFS / −5.0 dBTP. Kelipan 9644 sudah dibuang (proxy dikongsi) | NAJAA_LG_Subscribe_Washer_Dryer_CERIA.mp4 |
+| 2026-12-02 | washer dryer (ceria) | Ilustrasi susunan ditukar jadi bilik dobi imaginasi (dinding jubin, lantai kayu, rak, pokok, bakul) + tanda "+" antara washer & dryer. Frame terjejas dihantar — menunggu pengesahan sebelum render | — |

@@ -203,24 +203,38 @@ for si, sc in enumerate(SCENES):
         sfx(f"{sid}sx", "pop.wav", a, 0.25, 0.4)
     if "illus" in sc:
         a1 = A(sc["illus"][0]); a2 = A(sc["illus"][1]); iid = sc["id"] + "i"
+        # Bilik dobi imaginasi (CSS + emoji) — produk sebenar daripada IMG_9609, dilabel ilustrasi
         els.append(f'<div class="clip illus" id="{iid}" data-start="{a1:.3f}" data-duration="{end-a1:.3f}" data-track-index="4">'
-                   f'<div class="card"><div class="lab lab1">⬆️ STACKING</div><div class="lab lab2">↔️ SEBELAH MENYEBELAH</div>'
+                   f'<div class="card"><div class="wall"></div><div class="floor"></div>'
+                   f'<div class="shelf"><span>🧴</span><span>🧼</span><span>🧺</span></div><div class="towel">🧻</div>'
+                   f'<div class="deco plant">🪴</div><div class="deco basket">🧺</div><div class="deco sock">🧦</div>'
                    f'<img class="dry" src="assets/st_dryer.png" alt="dryer"><img class="was" src="assets/st_washer.png" alt="washer">'
-                   f'<div class="tag tdry">DRYER</div><div class="tag twas">WASHER</div><div class="note">ilustrasi susunan</div></div></div>')
-        # Susunan 1: bertindih (dryer atas washer)
+                   f'<div class="plus">+</div>'
+                   f'<div class="tag tdry">DRYER</div><div class="tag twas">WASHER</div>'
+                   f'<div class="lab lab1">⬆️ STACKING</div><div class="lab lab2">↔️ SEBELAH MENYEBELAH</div>'
+                   f'<div class="note">ilustrasi susunan</div></div></div>')
+        S = .46                         # skala sticker; lantai pada y=690
+        WX, WY = 358, 690 - 668 * S     # washer (494x668)
+        DX, DY = 352, WY - 698 * S      # dryer (520x698) di atas washer
+        PX, PY = 472 - 48, WY - 48      # tanda + pada sambungan
         tl.append(f'tl.from("#{iid} .card",{{scale:.4,opacity:0,rotation:-6,duration:.5,ease:"back.out(1.8)"}},{a1:.3f});')
-        tl.append(f'tl.fromTo("#{iid} .was",{{x:348,y:1300,scale:.5}},{{x:348,y:445,scale:.5,duration:.45,ease:"back.out(1.6)"}},{a1+0.1:.3f});')
-        tl.append(f'tl.fromTo("#{iid} .dry",{{x:342,y:-600,scale:.5}},{{x:342,y:100,scale:.5,duration:.55,ease:"bounce.out"}},{a1+0.3:.3f});')
-        tl.append(f'tl.from("#{iid} .lab1",{{scale:0,duration:.35,ease:"back.out(2.5)"}},{a1+0.5:.3f});')
-        tl.append(f'tl.fromTo("#{iid} .tdry",{{x:640,y:240,scale:0}},{{x:640,y:240,scale:1,duration:.35,ease:"back.out(2.5)"}},{a1+0.6:.3f});')
-        tl.append(f'tl.fromTo("#{iid} .twas",{{x:640,y:590,scale:0}},{{x:640,y:590,scale:1,duration:.35,ease:"back.out(2.5)"}},{a1+0.7:.3f});')
+        tl.append(f'tl.from("#{iid} .deco, #{iid} .shelf span, #{iid} .towel",{{scale:0,duration:.3,stagger:.05,ease:"back.out(3)"}},{a1+0.15:.3f});')
+        tl.append(f'tl.fromTo("#{iid} .was",{{x:{WX},y:1300,scale:{S}}},{{x:{WX},y:{WY:.0f},scale:{S},duration:.45,ease:"back.out(1.6)"}},{a1+0.1:.3f});')
+        tl.append(f'tl.fromTo("#{iid} .dry",{{x:{DX},y:-700,scale:{S}}},{{x:{DX},y:{DY:.0f},scale:{S},duration:.55,ease:"bounce.out"}},{a1+0.3:.3f});')
+        tl.append(f'tl.fromTo("#{iid} .plus",{{x:{PX},y:{PY:.0f},scale:0,rotation:-180}},{{x:{PX},y:{PY:.0f},scale:1,rotation:0,duration:.45,ease:"back.out(2.6)"}},{a1+0.75:.3f});')
+        tl.append(f'tl.from("#{iid} .lab1",{{scale:0,duration:.35,ease:"back.out(2.5)"}},{a1+0.55:.3f});')
+        tl.append(f'tl.fromTo("#{iid} .tdry",{{x:640,y:{DY+120:.0f},scale:0}},{{x:640,y:{DY+120:.0f},scale:1,duration:.35,ease:"back.out(2.5)"}},{a1+0.6:.3f});')
+        tl.append(f'tl.fromTo("#{iid} .twas",{{x:640,y:{WY+120:.0f},scale:0}},{{x:640,y:{WY+120:.0f},scale:1,duration:.35,ease:"back.out(2.5)"}},{a1+0.7:.3f});')
         sfx(f"{iid}sx1", "pop.wav", a1 + 0.5, 0.3, 0.4); sfx(f"{iid}sx1b", "pop.wav", a1 + 0.8, 0.25, 0.4, track=8)
-        # Susunan 2: sebelah menyebelah
+        # Susunan 2: sebelah menyebelah, + di tengah
+        WX2, DX2 = 150, 560
         tl.append(f'tl.to("#{iid} .lab1",{{scale:0,duration:.2}},{a2:.3f});')
-        tl.append(f'tl.to("#{iid} .dry",{{x:520,y:345,scale:.5,duration:.6,ease:"back.inOut(1.4)"}},{a2:.3f});')
-        tl.append(f'tl.to("#{iid} .was",{{x:150,y:360,duration:.6,ease:"back.inOut(1.4)"}},{a2+0.05:.3f});')
-        tl.append(f'tl.to("#{iid} .tdry",{{x:600,y:705,duration:.5,ease:"power2.inOut"}},{a2:.3f}); tl.to("#{iid} .twas",{{x:220,y:705,duration:.5,ease:"power2.inOut"}},{a2:.3f});')
+        tl.append(f'tl.to("#{iid} .dry",{{x:{DX2},y:{690-698*S:.0f},duration:.6,ease:"back.inOut(1.4)"}},{a2:.3f});')
+        tl.append(f'tl.to("#{iid} .was",{{x:{WX2},duration:.6,ease:"back.inOut(1.4)"}},{a2+0.05:.3f});')
+        tl.append(f'tl.to("#{iid} .plus",{{x:{(WX2+494*S+DX2)/2-48:.0f},y:{690-668*S/2-48:.0f},rotation:360,duration:.6,ease:"back.inOut(1.4)"}},{a2:.3f});')
+        tl.append(f'tl.to("#{iid} .twas",{{x:{WX2+40},y:{WY-70:.0f},duration:.5,ease:"power2.inOut"}},{a2:.3f}); tl.to("#{iid} .tdry",{{x:{DX2+60},y:{690-698*S-70:.0f},duration:.5,ease:"power2.inOut"}},{a2:.3f});')
         tl.append(f'tl.from("#{iid} .lab2",{{scale:0,duration:.35,ease:"back.out(2.5)"}},{a2+0.45:.3f});')
+        tl.append(f'tl.to("#{iid} .plus",{{scale:1.18,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"}},{a2+0.7:.3f});')
         sfx(f"{iid}sx2", "swish.wav", a2, 0.25, 0.6); sfx(f"{iid}sx3", "pop.wav", a2 + 0.45, 0.3, 0.4)
         tl.append(f'tl.to("#{iid}",{{scale:.85,opacity:0,duration:.25}},{end-0.25:.3f});')
     if "chip" in sc:
@@ -297,14 +311,27 @@ page = f"""<!doctype html>
   .subchip {{ left:120px; top:470px; z-index:70; background:var(--yel); color:var(--ink); font-weight:700; font-size:46px; padding:10px 28px 14px; border-radius:20px;
              border:6px solid var(--ink); box-shadow:0 8px 0 var(--ink); transform:rotate(2deg); }}
   .illus {{ left:60px; right:60px; top:470px; height:800px; z-index:68; }}
-  .illus .card {{ position:absolute; inset:0; border-radius:44px; border:8px solid var(--ink); box-shadow:0 14px 0 var(--ink); overflow:hidden;
-                 background:radial-gradient(circle at 20% 15%,#fff7c2 0 12%,transparent 13%),radial-gradient(circle at 85% 80%,#c9f7f0 0 15%,transparent 16%),#E8FBF8; }}
-  .illus img {{ position:absolute; left:0; top:0; transform-origin:0 0; }}
-  .illus .lab {{ position:absolute; left:0; right:0; margin:0 auto; width:max-content; top:22px; z-index:3; background:var(--teal); color:#fff; font-weight:700; font-size:52px;
-                padding:8px 28px 12px; border-radius:20px; border:6px solid var(--ink); }}
-  .illus .lab2 {{ background:var(--pink); font-size:46px; }}
-  .illus .tag {{ position:absolute; left:0; top:0; z-index:3; background:var(--yel); color:var(--ink); font-weight:700; font-size:34px; padding:4px 16px 7px; border-radius:14px; border:5px solid var(--ink); }}
-  .illus .note {{ position:absolute; right:22px; bottom:12px; font-weight:600; font-size:26px; color:rgba(27,27,47,.55); }}
+  .illus .card {{ position:absolute; inset:0; border-radius:44px; border:8px solid var(--ink); box-shadow:0 14px 0 var(--ink); overflow:hidden; background:#DDF6F1; }}
+  .illus .wall {{ position:absolute; left:0; right:0; top:0; height:690px;
+                 background:linear-gradient(90deg,rgba(255,255,255,.55) 2px,transparent 2px) 0 0/96px 96px,
+                            linear-gradient(0deg,rgba(255,255,255,.55) 2px,transparent 2px) 0 0/96px 96px,
+                            linear-gradient(180deg,#CFF3EC,#E9FBF7); }}
+  .illus .floor {{ position:absolute; left:0; right:0; top:690px; bottom:0;
+                  background:repeating-linear-gradient(90deg,#E8B77C 0 120px,#DDA866 120px 124px); border-top:6px solid var(--ink); }}
+  .illus .shelf {{ position:absolute; left:28px; top:120px; width:230px; height:14px; background:#B9845A; border:5px solid var(--ink); border-radius:8px;
+                  display:flex; justify-content:space-around; align-items:flex-end; }}
+  .illus .shelf span {{ font-size:58px; line-height:1; margin-bottom:12px; display:inline-block; }}
+  .illus .towel {{ position:absolute; right:40px; top:110px; font-size:70px; }}
+  .illus .deco {{ position:absolute; font-size:110px; line-height:1; }}
+  .illus .plant {{ left:20px; top:570px; }} .illus .basket {{ right:16px; top:590px; font-size:96px; }} .illus .sock {{ right:150px; top:650px; font-size:54px; transform:rotate(-20deg); }}
+  .illus img {{ position:absolute; left:0; top:0; transform-origin:0 0; z-index:2; filter:drop-shadow(0 10px 0 rgba(27,27,47,.35)); }}
+  .illus .plus {{ position:absolute; left:0; top:0; z-index:4; width:96px; height:96px; border-radius:50%; background:var(--yel); border:7px solid var(--ink);
+                 box-shadow:0 7px 0 var(--ink); color:var(--ink); font-weight:700; font-size:86px; line-height:82px; text-align:center; }}
+  .illus .lab {{ position:absolute; left:0; right:0; margin:0 auto; width:max-content; top:712px; z-index:5; background:var(--teal); color:#fff; font-weight:700; font-size:46px;
+                padding:4px 26px 8px; border-radius:18px; border:6px solid var(--ink); }}
+  .illus .lab2 {{ background:var(--pink); font-size:42px; }}
+  .illus .tag {{ position:absolute; left:0; top:0; z-index:5; background:#fff; color:var(--ink); font-weight:700; font-size:32px; padding:3px 14px 6px; border-radius:14px; border:5px solid var(--ink); }}
+  .illus .note {{ position:absolute; right:20px; top:14px; z-index:5; font-weight:600; font-size:24px; color:rgba(27,27,47,.55); }}
   .poll {{ left:110px; right:110px; top:270px; z-index:72; display:flex; flex-direction:column; gap:12px; }}
   .poll .q {{ align-self:center; background:var(--yel); color:var(--ink); font-weight:700; font-size:58px; padding:8px 30px 12px; border-radius:22px; border:7px solid var(--ink);
              box-shadow:0 8px 0 var(--ink); transform:rotate(-2deg); margin-bottom:4px; }}

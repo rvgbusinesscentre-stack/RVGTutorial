@@ -30,3 +30,5 @@
 | 2026-12-02 | washer dryer | Render 3 versi: CERIA (ilustrasi gambar pengguna), MODERN MINIMAL (panel kaca), DARK TECH. Semua 48.6 s, −13.9 LUFS | NAJAA_LG_Subscribe_Washer_Dryer_{CERIA,MINIMAL,DARKTECH}.mp4 |
 | 2026-12-02 | ALL FRIDGE (minimal) | Versi Modern minimal: komposisi + storyboard 14 frame (~42.6 s) — menunggu kelulusan | — |
 | 2026-12-02 | ALL FRIDGE (minimal) | Storyboard diluluskan. Render dengan muzik "Glorious" (ducking), 42.7 s, −13.9 LUFS / −3.8 dBTP | NAJAA_LG_Subscribe_All_Fridge_MINIMAL.mp4 |
+| 2026-12-02 | IMG_9652.MOV (upload), IMG_9651.MOV (Drive washer dryer) | Peti ais v2: IMG_9652 ganti klip French Door (v4); IMG_9651 ganti v5_s + v5ss (ruang simpanan). Versi hitam-emas & minimal dirender semula | output/NAJAA_LG_Subscribe_All_Fridge_FINAL_v2.mp4, output/NAJAA_LG_Subscribe_All_Fridge_MINIMAL_v2.mp4 |
+| 2026-12-02 | Footage peti ais & washer (rujukan gaya: IMG_9648) | Versi CALLOUT dibina (caption ditaip, callout + anak panah, kad ikon, ❌/✅, mockup telefon); storyboard v1 menunggu kelulusan | projek/fridge/callout, projek/washer/callout |

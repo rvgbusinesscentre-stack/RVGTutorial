@@ -1,0 +1,15 @@
+# Plan: Video 4 Pilihan Washer & Dryer (draf v1, menunggu kelulusan)
+
+Sumber: folder Drive "washer dryer" (7 klip). Gaya: FRESH & BERSIH (putih, biru langit, perak; font bulat; label pil putih bergaris biru; gelembung; wipe/slide lembut). Logo LG Subscribe atas tengah. Muzik pop ceria (Epidemic Sound), ducking bawah suara.
+
+| # | Klip | Dialog | Visual |
+|---|---|---|---|
+| 1 | 9626 | Korang nak tahu tak dekat LG Subscribe ni ada empat pilihan model untuk washer dan dryer | Hook + tajuk "4 PILIHAN" |
+| 2 | 9609 | Yang pertama model front load washer dan dryer asing, sesuai untuk korang yang nak susun mesin basuh dan dryer secara stacking ataupun sebelah menyebelah | 01 FRONT LOAD ASING; 3 framing |
+| 3 | 9644 | Yang kedua ni semestinya model kegemaran mak-mak kita iaitu top load washer | 02 TOP LOAD |
+| 4 | 9615 | Yang ketiga ni pula, washer dryer 2 in 1. Satu mesin boleh basuh dan keringkan baju. Tak perlu nak pindahkan pakaian ke mesin lain. Memang praktikal | 03 WASHER DRYER 2 IN 1 |
+| 5 | 9616 | Dan last sekali model LG WashTower, washer dan dryer dalam satu susunan menegak, dengan panel kawalan di bahagian tengah, nampak lebih kemas dan premium | 04 WASHTOWER |
+| 6 | 9617 | Jadi korang team yang mana satu? | Soalan engagement |
+| 7 | 9625 | Nak tahu info lebih lanjut, korang boleh tekan button biru dekat bawah ataupun PM Najaa sekarang | CTA + end card; buang hujung kabur |
+
+Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10.7 dB), mungkin muzik latar booth.

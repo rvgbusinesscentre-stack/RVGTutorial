@@ -1,0 +1,452 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family:"NJ Pop"; src:url("assets/fonts/poppins-latin-700-normal.woff2"); font-weight:700; }
+  @font-face { font-family:"NJ Pop"; src:url("assets/fonts/poppins-latin-800-normal.woff2"); font-weight:800; }
+  @font-face { font-family:"NJ Pop"; src:url("assets/fonts/poppins-latin-900-normal.woff2"); font-weight:900; }
+  @font-face { font-family:"NJ Emoji"; src:url("assets/fonts/NotoColorEmoji.ttf"); }
+  :root { --yel:#FFD400; }
+  html,body { margin:0; background:#000; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; font-family:"NJ Pop","NJ Emoji",sans-serif; }
+  #stage { position:absolute; inset:0; }
+  .clip { position:absolute; }
+  .shot { left:0; top:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 50%; filter:saturate(1.08) contrast(1.05); }
+  .grade { inset:0; z-index:50; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 66%,rgba(0,0,0,.38) 100%); }
+  .flash { inset:0; z-index:60; background:#fff; }
+  .logo { left:0; right:0; top:150px; z-index:80; display:flex; justify-content:center; }
+  .logo img { height:54px; }
+  .cap { left:70px; right:70px; top:1430px; z-index:70; text-align:center; font-weight:900; font-size:70px; line-height:1.16; color:#fff;
+          text-shadow:0 0 3px #000,0 0 3px #000,0 4px 0 rgba(0,0,0,.65),0 6px 22px rgba(0,0,0,.5); }
+  .cap .w { display:inline-block; }
+  .cap .w i { font-style:normal; }
+  .cap .hl { color:var(--yel); }
+  .co { inset:0; z-index:72; pointer-events:none; }
+  .co .arw { position:absolute; inset:0; width:1080px; height:1920px; overflow:visible; }
+  .co .ap, .co .ah { fill:none; stroke:#fff; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
+  .co .ring { fill:none; stroke:var(--yel); stroke-width:7; }
+  .co .box { position:absolute; background:var(--yel); color:#111; font-weight:900; font-size:54px; line-height:1; padding:20px 34px 18px; border-radius:18px;
+             white-space:nowrap; box-shadow:0 10px 0 rgba(0,0,0,.35); border:4px solid #111; transform-origin:50% 100%; }
+  .cards { left:0; right:0; z-index:72; display:flex; justify-content:center; align-items:center; gap:18px; }
+  .cards .card { position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .cards .ib { width:100%; border-radius:30px; background:rgba(20,20,24,.72); border:5px solid #fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.4); }
+  .cards .ic { width:66%; height:66%; }
+  .cards .cl { color:#fff; font-weight:800; font-size:36px; text-align:center; line-height:1.05; text-shadow:0 0 3px #000,0 3px 10px rgba(0,0,0,.7); }
+  .cards b { position:absolute; top:-18px; left:-12px; z-index:2; background:var(--yel); color:#111; font-weight:900; font-size:30px; padding:4px 12px; border-radius:12px; border:3px solid #111; }
+  .cards .plus { color:#fff; font-weight:900; font-size:110px; line-height:1; margin-top:-40px; text-shadow:0 0 18px rgba(255,40,70,.9),0 0 4px #000; }
+  .vs { left:60px; right:60px; z-index:72; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .vs .row { display:flex; align-items:center; gap:18px; padding:16px 34px 16px 22px; border-radius:22px; font-weight:900; font-size:58px; white-space:nowrap; }
+  .vs .no { background:rgba(20,20,24,.78); color:#fff; border:4px solid rgba(255,255,255,.85); }
+  .vs .no .t { text-decoration:line-through; text-decoration-color:#ff3b3b; text-decoration-thickness:7px; }
+  .vs .yes { background:var(--yel); color:#111; border:4px solid #111; box-shadow:0 10px 0 rgba(0,0,0,.35); }
+  .vs .mk { font-size:62px; display:inline-block; }
+  .emo { z-index:73; line-height:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+  .hd { left:40px; right:40px; z-index:72; text-align:center; }
+  .hd .h1 { color:#fff; font-weight:800; font-size:62px; text-shadow:0 0 3px #000,0 4px 14px rgba(0,0,0,.7); }
+  .hd .h2 { display:inline-block; margin-top:6px; color:var(--yel); font-weight:900; font-size:118px; line-height:1.02; text-shadow:0 0 4px #000,0 6px 0 rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.5); }
+  .ill { left:90px; right:90px; height:860px; z-index:72; border-radius:44px; background:rgba(255,255,255,.94); border:6px solid #111; box-shadow:0 14px 0 rgba(0,0,0,.35); overflow:hidden; }
+  .ill img { position:absolute; left:0; right:0; margin:0 auto; top:40px; height:640px; }
+  .ill img.side { height:auto; width:820px; top:120px; }
+  .ill .lb { position:absolute; left:0; right:0; margin:0 auto; width:max-content; bottom:46px; background:var(--yel); color:#111; font-weight:900; font-size:50px; padding:14px 34px; border-radius:16px; border:4px solid #111; }
+  .ill .nt { position:absolute; right:24px; top:16px; font-weight:700; font-size:22px; color:rgba(0,0,0,.45); }
+  .phone { left:600px; top:430px; width:400px; height:800px; z-index:74; border-radius:60px; background:#111; padding:16px; box-sizing:border-box; box-shadow:0 30px 60px rgba(0,0,0,.55); transform-origin:50% 100%; }
+  .phone .scr { width:100%; height:100%; border-radius:46px; background:#ECE5DD; overflow:hidden; display:flex; flex-direction:column; gap:22px; }
+  .phone .top { display:flex; align-items:center; gap:16px; padding:46px 22px 20px; background:#075E54; color:#fff; }
+  .phone .av { width:64px; height:64px; border-radius:50%; background:var(--yel); color:#111; font-weight:900; font-size:34px; display:flex; align-items:center; justify-content:center; }
+  .phone .nm { font-weight:800; font-size:32px; } .phone .on { font-weight:700; font-size:20px; opacity:.8; }
+  .phone .bb { margin:0 20px; padding:16px 20px; border-radius:22px; font-weight:700; font-size:28px; line-height:1.2; max-width:270px; box-shadow:0 2px 4px rgba(0,0,0,.15); }
+  .phone .q { background:#fff; color:#111; align-self:flex-start; border-bottom-left-radius:6px; }
+  .phone .r { background:#DCF8C6; color:#111; align-self:flex-end; border-bottom-right-radius:6px; }
+  .endcard { inset:0; z-index:78; background:rgba(8,8,10,.6); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:48px; padding-bottom:100px; }
+  .endcard img { height:72px; }
+  .endcard .pm { background:var(--yel); color:#111; font-weight:900; font-size:120px; line-height:1; padding:28px 50px 24px; border-radius:30px; border:6px solid #111; box-shadow:0 14px 0 rgba(0,0,0,.4); }
+  .endcard .ln { color:#fff; font-weight:800; font-size:48px; text-align:center; padding:0 60px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-duration="43.564">
+<div id="stage">
+<video class="clip shot" id="v00" src="assets/u_intro_crop.mp4" muted playsinline style="z-index:1" data-start="0.000" data-duration="2.372" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v01" src="assets/u_intro_crop.mp4" muted playsinline style="z-index:2" data-start="2.022" data-duration="1.578" data-media-start="2.242" data-track-index="0"></video>
+<video class="clip shot" id="v02" src="assets/u_video_1.mp4" muted playsinline style="z-index:3" data-start="3.250" data-duration="3.450" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v03" src="assets/u_v2.mp4" muted playsinline style="z-index:4" data-start="6.350" data-duration="2.524" data-media-start="0.343" data-track-index="0"></video>
+<video class="clip shot" id="v04" src="assets/u_v4_ss.mp4" muted playsinline style="z-index:5" data-start="8.524" data-duration="2.320" data-media-start="0.615" data-track-index="0"></video>
+<video class="clip shot" id="v05" src="assets/u_v4n.mp4" muted playsinline style="z-index:6" data-start="10.494" data-duration="2.824" data-media-start="0.560" data-track-index="0"></video>
+<video class="clip shot" id="v06" src="assets/u_v5.mp4" muted playsinline style="z-index:7" data-start="12.968" data-duration="3.850" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v07" src="assets/u_v5n.mp4" muted playsinline style="z-index:8" data-start="16.468" data-duration="5.859" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v08" src="assets/u_v5n.mp4" muted playsinline style="z-index:9" data-start="21.977" data-duration="1.279" data-media-start="5.674" data-track-index="0"></video>
+<video class="clip shot" id="v09" src="assets/c9556_x14.mp4" muted playsinline style="z-index:10" data-start="22.906" data-duration="2.300" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v10" src="assets/c9547_x14.mp4" muted playsinline style="z-index:11" data-start="24.856" data-duration="0.970" data-media-start="2.600" data-track-index="0"></video>
+<video class="clip shot" id="v11" src="assets/c9557_x14.mp4" muted playsinline style="z-index:12" data-start="25.476" data-duration="1.721" data-media-start="1.200" data-track-index="0"></video>
+<video class="clip shot" id="v12" src="assets/u_v8.mp4" muted playsinline style="z-index:13" data-start="26.847" data-duration="5.830" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v13" src="assets/u_v9.mp4" muted playsinline style="z-index:14" data-start="32.327" data-duration="3.108" data-media-start="0.275" data-track-index="0"></video>
+<video class="clip shot" id="v14" src="assets/u_v9.mp4" muted playsinline style="z-index:15" data-start="35.085" data-duration="2.188" data-media-start="3.142" data-track-index="0"></video>
+<video class="clip shot" id="v15" src="assets/u_v10.mp4" muted playsinline style="z-index:16" data-start="36.923" data-duration="2.223" data-media-start="0.000" data-track-index="0"></video>
+<video class="clip shot" id="v16" src="assets/u_v10.mp4" muted playsinline style="z-index:17" data-start="38.796" data-duration="0.948" data-media-start="2.172" data-track-index="0"></video>
+<video class="clip shot" id="v17" src="assets/c9555_x14.mp4" muted playsinline style="z-index:18" data-start="39.394" data-duration="1.290" data-media-start="0.300" data-track-index="0"></video>
+<video class="clip shot" id="v18" src="assets/c9526_x14.mp4" muted playsinline style="z-index:19" data-start="40.334" data-duration="1.180" data-media-start="3.300" data-track-index="0"></video>
+<video class="clip shot" id="v19" src="assets/c9547_x14.mp4" muted playsinline style="z-index:20" data-start="41.164" data-duration="2.400" data-media-start="4.600" data-track-index="0"></video>
+</div>
+<div class="clip flash" id="fl02" data-start="3.250" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx02" src="assets/swish.wav" data-start="3.050" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl03" data-start="6.350" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx03" src="assets/swish.wav" data-start="6.150" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl04" data-start="8.524" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx04" src="assets/swish.wav" data-start="8.324" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl05" data-start="10.494" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx05" src="assets/swish.wav" data-start="10.294" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl06" data-start="12.968" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx06" src="assets/swish.wav" data-start="12.768" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl07" data-start="16.468" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx07" src="assets/swish.wav" data-start="16.268" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl09" data-start="22.906" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx09" src="assets/swish.wav" data-start="22.706" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl12" data-start="26.847" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx12" src="assets/swish.wav" data-start="26.647" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl13" data-start="32.327" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx13" src="assets/swish.wav" data-start="32.127" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl15" data-start="36.923" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx15" src="assets/swish.wav" data-start="36.723" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<div class="clip flash" id="fl19" data-start="41.164" data-duration="0.2" data-track-index="6"></div>
+<audio class="clip" id="sx19" src="assets/swish.wav" data-start="40.964" data-duration="0.6" data-volume="0.18" data-track-index="7"></audio>
+<audio class="clip" id="s01a0" src="assets/u_intro_crop.mp4" data-start="0.000" data-duration="2.022" data-media-start="0.000" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s01a1" src="assets/u_intro_crop.mp4" data-start="2.022" data-duration="1.148" data-media-start="2.242" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s02a0" src="assets/u_video_1.mp4" data-start="3.250" data-duration="3.000" data-media-start="0.000" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s03a0" src="assets/u_v2.mp4" data-start="6.350" data-duration="1.374" data-media-start="0.343" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s04a0" src="assets/u_v4_ss.mp4" data-start="8.524" data-duration="0.870" data-media-start="0.615" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s05a0" src="assets/u_v4n.mp4" data-start="10.494" data-duration="1.124" data-media-start="0.560" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s06a0" src="assets/u_v5.mp4" data-start="12.968" data-duration="3.450" data-media-start="0.000" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s07a0" src="assets/u_v5n.mp4" data-start="16.468" data-duration="5.509" data-media-start="0.000" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s07a1" src="assets/u_v5n.mp4" data-start="21.977" data-duration="0.849" data-media-start="5.674" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s08a0" src="assets/u_v7.mp4" data-start="22.906" data-duration="3.841" data-media-start="0.180" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s09a0" src="assets/u_v8.mp4" data-start="26.847" data-duration="5.360" data-media-start="0.000" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s10a0" src="assets/u_v9.mp4" data-start="32.327" data-duration="2.758" data-media-start="0.275" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s10a1" src="assets/u_v9.mp4" data-start="35.085" data-duration="1.778" data-media-start="3.142" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s11a0" src="assets/u_v10.mp4" data-start="36.923" data-duration="1.873" data-media-start="0.000" data-volume="1" data-track-index="5"></audio>
+<audio class="clip" id="s11a1" src="assets/u_v10.mp4" data-start="38.796" data-duration="2.218" data-media-start="2.172" data-volume="1" data-track-index="5"></audio>
+<div class="clip cap" id="s01c0" data-start="0.000" data-duration="0.540" data-track-index="2"><span class="w" id="s01c0w0"><i>E</i><i>h</i><i> </i><i>j</i><i>a</i><i>p</i></span></div>
+<div class="clip cap" id="s01c1" data-start="0.540" data-duration="0.640" data-track-index="2"><span class="w" id="s01c1w0"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i></span> <span class="w" id="s01c1w1"><i>t</i><i>e</i><i>n</i><i>g</i><i>a</i><i>h</i></span> <span class="w" id="s01c1w2"><i>c</i><i>a</i><i>r</i><i>i</i></span></div>
+<div class="clip cap" id="s01c2" data-start="1.180" data-duration="0.790" data-track-index="2"><span class="w" id="s01c2w0"><i>p</i><i>e</i><i>t</i><i>i</i></span> <span class="w" id="s01c2w1"><i>a</i><i>i</i><i>s</i></span> <span class="w hl" id="s01c2w2"><i>b</i><i>a</i><i>r</i><i>u</i><i>?</i></span></div>
+<div class="clip cap" id="s01c3" data-start="2.022" data-duration="0.888" data-track-index="2"><span class="w" id="s01c3w0"><i>J</i><i>a</i><i>n</i><i>g</i><i>a</i><i>n</i><i>l</i><i>a</i><i>h</i></span> <span class="w" id="s01c3w1"><i>s</i><i>c</i><i>r</i><i>o</i><i>l</i><i>l</i></span> <span class="w" id="s01c3w2"><i>d</i><i>u</i><i>l</i><i>u</i></span></div>
+<div class="clip cap" id="s02c0" data-start="3.250" data-duration="0.780" data-track-index="2"><span class="w" id="s02c0w0"><i>D</i><i>i</i></span> <span class="w" id="s02c0w1"><i>L</i><i>G</i></span> <span class="w" id="s02c0w2"><i>n</i><i>i</i></span></div>
+<div class="clip cap" id="s02c1" data-start="4.030" data-duration="1.240" data-track-index="2"><span class="w hl" id="s02c1w0"><i>m</i><i>a</i><i>c</i><i>a</i><i>m</i><i>-</i><i>m</i><i>a</i><i>c</i><i>a</i><i>m</i></span> <span class="w hl" id="s02c1w1"><i>m</i><i>o</i><i>d</i><i>e</i><i>l</i></span> <span class="w" id="s02c1w2"><i>y</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s02c2" data-start="5.270" data-duration="1.050" data-track-index="2"><span class="w" id="s02c2w0"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i></span> <span class="w" id="s02c2w1"><i>b</i><i>o</i><i>l</i><i>e</i><i>h</i></span> <span class="w" id="s02c2w2"><i>p</i><i>i</i><i>l</i><i>i</i><i>h</i></span></div>
+<div class="clip cap" id="s03c0" data-start="6.350" data-duration="0.497" data-track-index="2"><span class="w" id="s03c0w0"><i>N</i><i>a</i><i>k</i></span> <span class="w" id="s03c0w1"><i>p</i><i>e</i><i>t</i><i>i</i></span> <span class="w" id="s03c0w2"><i>a</i><i>i</i><i>s</i></span></div>
+<div class="clip cap" id="s03c1" data-start="6.847" data-duration="0.910" data-track-index="2"><span class="w hl" id="s03c1w0"><i>d</i><i>u</i><i>a</i></span> <span class="w hl" id="s03c1w1"><i>p</i><i>i</i><i>n</i><i>t</i><i>u</i><i>?</i></span></div>
+<div class="clip cap" id="s04c0" data-start="8.559" data-duration="1.020" data-track-index="2"><span class="w hl" id="s04c0w0"><i>S</i><i>i</i><i>d</i><i>e</i></span> <span class="w" id="s04c0w1"><i>b</i><i>y</i></span> <span class="w hl" id="s04c0w2"><i>s</i><i>i</i><i>d</i><i>e</i></span></div>
+<div class="clip cap" id="s05c0" data-start="10.574" data-duration="1.160" data-track-index="2"><span class="w hl" id="s05c0w0"><i>F</i><i>r</i><i>e</i><i>n</i><i>c</i><i>h</i></span> <span class="w hl" id="s05c0w1"><i>D</i><i>o</i><i>o</i><i>r</i></span></div>
+<div class="clip cap" id="s06c0" data-start="12.968" data-duration="1.340" data-track-index="2"><span class="w" id="s06c0w0"><i>A</i><i>t</i><i>a</i><i>u</i><i>p</i><i>u</i><i>n</i></span> <span class="w" id="s06c0w1"><i>d</i><i>e</i><i>s</i><i>i</i><i>g</i><i>n</i></span> <span class="w" id="s06c0w2"><i>l</i><i>e</i><i>b</i><i>i</i><i>h</i></span></div>
+<div class="clip cap" id="s06c1" data-start="14.308" data-duration="0.720" data-track-index="2"><span class="w hl" id="s06c1w0"><i>p</i><i>r</i><i>e</i><i>m</i><i>i</i><i>u</i><i>m</i></span></div>
+<div class="clip cap" id="s06c2" data-start="15.028" data-duration="1.330" data-track-index="2"><span class="w" id="s06c2w0"><i>S</i><i>e</i><i>m</i><i>u</i><i>a</i></span> <span class="w" id="s06c2w1"><i>k</i><i>i</i><i>t</i><i>a</i></span> <span class="w" id="s06c2w2"><i>a</i><i>d</i><i>a</i></span></div>
+<div class="clip cap" id="s07c0" data-start="16.468" data-duration="0.880" data-track-index="2"><span class="w" id="s07c0w0"><i>D</i><i>e</i><i>s</i><i>i</i><i>g</i><i>n</i></span> <span class="w" id="s07c0w1"><i>m</i><i>e</i><i>m</i><i>b</i><i>u</i><i>a</i><i>t</i></span> <span class="w" id="s07c0w2"><i>n</i><i>a</i><i>m</i><i>p</i><i>a</i><i>k</i></span></div>
+<div class="clip cap" id="s07c1" data-start="17.348" data-duration="0.600" data-track-index="2"><span class="w hl" id="s07c1w0"><i>e</i><i>k</i><i>s</i><i>k</i><i>l</i><i>u</i><i>s</i><i>i</i><i>f</i></span></div>
+<div class="clip cap" id="s07c2" data-start="17.948" data-duration="0.840" data-track-index="2"><span class="w" id="s07c2w0"><i>r</i><i>u</i><i>a</i><i>n</i><i>g</i></span> <span class="w" id="s07c2w1"><i>s</i><i>i</i><i>m</i><i>p</i><i>a</i><i>n</i><i>a</i><i>n</i></span> <span class="w" id="s07c2w2"><i>p</i><i>u</i><i>n</i></span></div>
+<div class="clip cap" id="s07c3" data-start="18.788" data-duration="0.900" data-track-index="2"><span class="w" id="s07c3w0"><i>b</i><i>o</i><i>l</i><i>e</i><i>h</i></span> <span class="w" id="s07c3w1"><i>d</i><i>i</i><i>p</i><i>i</i><i>l</i><i>i</i><i>h</i></span> <span class="w" id="s07c3w2"><i>i</i><i>k</i><i>u</i><i>t</i></span></div>
+<div class="clip cap" id="s07c4" data-start="19.688" data-duration="0.760" data-track-index="2"><span class="w" id="s07c4w0"><i>k</i><i>e</i><i>p</i><i>e</i><i>r</i><i>l</i><i>u</i><i>a</i><i>n</i></span> <span class="w hl" id="s07c4w1"><i>k</i><i>e</i><i>l</i><i>u</i><i>a</i><i>r</i><i>g</i><i>a</i></span></div>
+<div class="clip cap" id="s07c5" data-start="20.448" data-duration="0.660" data-track-index="2"><span class="w" id="s07c5w0"><i>N</i><i>a</i><i>k</i></span> <span class="w" id="s07c5w1"><i>s</i><i>i</i><i>m</i><i>p</i><i>a</i><i>n</i></span> <span class="w" id="s07c5w2"><i>b</i><i>a</i><i>r</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s07c6" data-start="21.108" data-duration="0.915" data-track-index="2"><span class="w" id="s07c6w0"><i>d</i><i>a</i><i>p</i><i>u</i><i>r</i></span> <span class="w" id="s07c6w1"><i>b</i><i>a</i><i>n</i><i>y</i><i>a</i><i>k</i></span> <span class="w" id="s07c6w2"><i>p</i><i>u</i><i>n</i></span></div>
+<div class="clip cap" id="s07c7" data-start="22.023" data-duration="0.883" data-track-index="2"><span class="w" id="s07c7w0"><i>l</i><i>e</i><i>b</i><i>i</i><i>h</i></span> <span class="w hl" id="s07c7w1"><i>m</i><i>u</i><i>d</i><i>a</i><i>h</i></span></div>
+<div class="clip cap" id="s08c0" data-start="22.906" data-duration="0.720" data-track-index="2"><span class="w" id="s08c0w0"><i>L</i><i>a</i><i>g</i><i>i</i></span> <span class="w" id="s08c0w1"><i>b</i><i>e</i><i>s</i><i>t</i></span></div>
+<div class="clip cap" id="s08c1" data-start="23.626" data-duration="1.100" data-track-index="2"><span class="w" id="s08c1w0"><i>t</i><i>a</i><i>k</i></span> <span class="w" id="s08c1w1"><i>s</i><i>e</i><i>m</i><i>e</i><i>s</i><i>t</i><i>i</i><i>n</i><i>y</i><i>a</i></span> <span class="w" id="s08c1w2"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s08c2" data-start="24.726" data-duration="0.780" data-track-index="2"><span class="w" id="s08c2w0"><i>p</i><i>e</i><i>r</i><i>l</i><i>u</i></span> <span class="w" id="s08c2w1"><i>k</i><i>e</i><i>l</i><i>u</i><i>a</i><i>r</i><i>k</i><i>a</i><i>n</i></span> <span class="w" id="s08c2w2"><i>d</i><i>u</i><i>i</i><i>t</i></span></div>
+<div class="clip cap" id="s08c3" data-start="25.506" data-duration="1.341" data-track-index="2"><span class="w hl" id="s08c3w0"><i>r</i><i>i</i><i>b</i><i>u</i><i>a</i><i>n</i></span> <span class="w" id="s08c3w1"><i>r</i><i>i</i><i>n</i><i>g</i><i>g</i><i>i</i><i>t</i></span> <span class="w hl" id="s08c3w2"><i>s</i><i>e</i><i>k</i><i>a</i><i>l</i><i>i</i><i>g</i><i>u</i><i>s</i></span></div>
+<div class="clip cap" id="s09c0" data-start="26.847" data-duration="0.940" data-track-index="2"><span class="w" id="s09c0w0"><i>S</i><i>e</i><i>b</i><i>a</i><i>b</i></span> <span class="w" id="s09c0w1"><i>d</i><i>e</i><i>n</i><i>g</i><i>a</i><i>n</i></span> <span class="w" id="s09c0w2"><i>L</i><i>G</i></span></div>
+<div class="clip cap" id="s09c1" data-start="27.787" data-duration="0.860" data-track-index="2"><span class="w hl" id="s09c1w0"><i>S</i><i>u</i><i>b</i><i>s</i><i>c</i><i>r</i><i>i</i><i>b</i><i>e</i></span> <span class="w" id="s09c1w1"><i>n</i><i>i</i></span> <span class="w" id="s09c1w2"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s09c2" data-start="28.647" data-duration="1.060" data-track-index="2"><span class="w" id="s09c2w0"><i>b</i><i>o</i><i>l</i><i>e</i><i>h</i></span> <span class="w" id="s09c2w1"><i>m</i><i>i</i><i>l</i><i>i</i><i>k</i><i>i</i></span> <span class="w" id="s09c2w2"><i>p</i><i>e</i><i>t</i><i>i</i></span></div>
+<div class="clip cap" id="s09c3" data-start="29.707" data-duration="0.720" data-track-index="2"><span class="w" id="s09c3w0"><i>a</i><i>i</i><i>s</i></span> <span class="w" id="s09c3w1"><i>i</i><i>d</i><i>a</i><i>m</i><i>a</i><i>n</i></span> <span class="w" id="s09c3w2"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s09c4" data-start="30.427" data-duration="1.180" data-track-index="2"><span class="w" id="s09c4w0"><i>n</i><i>i</i></span> <span class="w" id="s09c4w1"><i>s</i><i>e</i><i>c</i><i>a</i><i>r</i><i>a</i></span> <span class="w hl" id="s09c4w2"><i>a</i><i>n</i><i>s</i><i>u</i><i>r</i><i>a</i><i>n</i></span></div>
+<div class="clip cap" id="s09c5" data-start="31.607" data-duration="0.630" data-track-index="2"><span class="w" id="s09c5w0"><i>s</i><i>a</i><i>h</i><i>a</i><i>j</i><i>a</i></span></div>
+<div class="clip cap" id="s10c0" data-start="32.327" data-duration="0.625" data-track-index="2"><span class="w" id="s10c0w0"><i>N</i><i>a</i><i>k</i></span> <span class="w" id="s10c0w1"><i>t</i><i>a</i><i>h</i><i>u</i></span> <span class="w" id="s10c0w2"><i>b</i><i>e</i><i>r</i><i>a</i><i>p</i><i>a</i></span></div>
+<div class="clip cap" id="s10c1" data-start="32.952" data-duration="0.860" data-track-index="2"><span class="w" id="s10c1w0"><i>b</i><i>a</i><i>y</i><i>a</i><i>r</i><i>a</i><i>n</i></span> <span class="w" id="s10c1w1"><i>b</i><i>u</i><i>l</i><i>a</i><i>n</i><i>a</i><i>n</i></span> <span class="w" id="s10c1w2"><i>u</i><i>n</i><i>t</i><i>u</i><i>k</i></span></div>
+<div class="clip cap" id="s10c2" data-start="33.812" data-duration="0.740" data-track-index="2"><span class="w" id="s10c2w0"><i>p</i><i>e</i><i>t</i><i>i</i></span> <span class="w" id="s10c2w1"><i>a</i><i>i</i><i>s</i></span> <span class="w" id="s10c2w2"><i>p</i><i>i</i><i>l</i><i>i</i><i>h</i><i>a</i><i>n</i></span></div>
+<div class="clip cap" id="s10c3" data-start="34.552" data-duration="0.400" data-track-index="2"><span class="w" id="s10c3w0"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i><i>?</i></span></div>
+<div class="clip cap" id="s10c4" data-start="34.952" data-duration="1.071" data-track-index="2"><span class="w" id="s10c4w0"><i>P</i><i>M</i></span> <span class="w hl" id="s10c4w1"><i>N</i><i>a</i><i>j</i><i>a</i><i>a</i></span> <span class="w" id="s10c4w2"><i>s</i><i>e</i><i>k</i><i>a</i><i>r</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s10c5" data-start="36.023" data-duration="0.900" data-track-index="2"><span class="w" id="s10c5w0"><i>k</i><i>i</i><i>t</i><i>a</i></span> <span class="w" id="s10c5w1"><i>s</i><i>u</i><i>r</i><i>v</i><i>e</i><i>y</i></span></div>
+<div class="clip cap" id="s11c0" data-start="36.923" data-duration="0.800" data-track-index="2"><span class="w" id="s11c0w0"><i>s</i><i>a</i><i>m</i><i>a</i><i>-</i><i>s</i><i>a</i><i>m</i><i>a</i></span> <span class="w" id="s11c0w1"><i>i</i><i>k</i><i>u</i><i>t</i></span> <span class="w hl" id="s11c0w2"><i>b</i><i>a</i><i>j</i><i>e</i><i>t</i></span></div>
+<div class="clip cap" id="s11c1" data-start="37.723" data-duration="1.020" data-track-index="2"><span class="w" id="s11c1w0"><i>k</i><i>e</i><i>p</i><i>e</i><i>r</i><i>l</i><i>u</i><i>a</i><i>n</i></span> <span class="w" id="s11c1w1"><i>r</i><i>u</i><i>m</i><i>a</i><i>h</i></span> <span class="w" id="s11c1w2"><i>k</i><i>o</i><i>r</i><i>a</i><i>n</i><i>g</i></span></div>
+<div class="clip cap" id="s11c2" data-start="38.743" data-duration="0.621" data-track-index="2"><span class="w" id="s11c2w0"><i>J</i><i>a</i><i>n</i><i>g</i><i>a</i><i>n</i></span> <span class="w" id="s11c2w1"><i>t</i><i>u</i><i>n</i><i>g</i><i>g</i><i>u</i></span> <span class="w" id="s11c2w2"><i>p</i><i>e</i><i>t</i><i>i</i></span></div>
+<div class="clip cap" id="s11c3" data-start="39.364" data-duration="0.740" data-track-index="2"><span class="w" id="s11c3w0"><i>a</i><i>i</i><i>s</i></span> <span class="w" id="s11c3w1"><i>l</i><i>a</i><i>m</i><i>a</i></span> <span class="w hl" id="s11c3w2"><i>r</i><i>o</i><i>s</i><i>a</i><i>k</i></span></div>
+<div class="clip cap" id="s11c4" data-start="40.104" data-duration="1.060" data-track-index="2"><span class="w hl" id="s11c4w0"><i>b</i><i>a</i><i>r</i><i>u</i></span> <span class="w" id="s11c4w1"><i>n</i><i>a</i><i>k</i></span> <span class="w" id="s11c4w2"><i>c</i><i>a</i><i>r</i><i>i</i></span></div>
+<audio class="clip" id="s01f0p" src="assets/pop.wav" data-start="0.510" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s01f0" style="left:780px;top:470px;font-size:150px" data-start="0.510" data-duration="2.740" data-track-index="3">👀</div>
+<audio class="clip" id="s01f1p" src="assets/pop.wav" data-start="1.992" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s01f1" style="left:800px;top:760px;font-size:150px" data-start="1.992" data-duration="1.258" data-track-index="3">✋</div>
+<audio class="clip" id="s02f0p" src="assets/pop.wav" data-start="4.000" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip cards" id="s02f0" style="top:400px" data-start="4.000" data-duration="2.350" data-track-index="3"><div class="card" style="width:240px"><div class="ib" style="height:240px"><svg viewBox="0 0 100 100" class="ic"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="6" width="48" height="88" rx="6"/><line x1="26" y1="36" x2="74" y2="36"/><line x1="66" y1="16" x2="66" y2="28"/><line x1="66" y1="44" x2="66" y2="62"/></g></svg></div><div class="cl">2 Pintu</div></div><div class="card" style="width:240px"><div class="ib" style="height:240px"><svg viewBox="0 0 100 100" class="ic"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="6" width="64" height="88" rx="6"/><line x1="50" y1="6" x2="50" y2="94"/><line x1="44" y1="38" x2="44" y2="58"/><line x1="56" y1="38" x2="56" y2="58"/></g></svg></div><div class="cl">Side by Side</div></div><div class="card" style="width:240px"><div class="ib" style="height:240px"><svg viewBox="0 0 100 100" class="ic"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="6" width="64" height="88" rx="6"/><line x1="50" y1="6" x2="50" y2="56"/><line x1="18" y1="56" x2="82" y2="56"/><line x1="50" y1="56" x2="50" y2="94"/><line x1="44" y1="24" x2="44" y2="40"/><line x1="56" y1="24" x2="56" y2="40"/></g></svg></div><div class="cl">French Door</div></div></div>
+<audio class="clip" id="s03f0p" src="assets/pop.wav" data-start="6.817" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip co" id="s03f0" data-start="6.817" data-duration="1.707" data-track-index="3"><svg class="arw" viewBox="0 0 1080 1920"><path class="ap" d="M295 506 Q345 739 800 780" style="stroke-dasharray:614;stroke-dashoffset:614"/><path class="ah" d="M768 755 L800 780 L764 799"/><circle class="ring" cx="800" cy="780" r="46"/></svg><div class="box" style="left:80px;top:400px">2 PINTU</div></div>
+<audio class="clip" id="s04f0p" src="assets/pop.wav" data-start="8.529" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip co" id="s04f0" data-start="8.529" data-duration="1.965" data-track-index="3"><svg class="arw" viewBox="0 0 1080 1920"><path class="ap" d="M410 506 Q461 841 920 900" style="stroke-dasharray:698;stroke-dashoffset:698"/><path class="ah" d="M889 874 L920 900 L883 917"/><circle class="ring" cx="920" cy="900" r="46"/></svg><div class="box" style="left:80px;top:400px">SIDE BY SIDE</div></div>
+<audio class="clip" id="s05f0p" src="assets/pop.wav" data-start="10.544" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip co" id="s05f0" data-start="10.544" data-duration="2.424" data-track-index="3"><svg class="arw" viewBox="0 0 1080 1920"><path class="ap" d="M387 486 Q421 804 720 860" style="stroke-dasharray:544;stroke-dashoffset:544"/><path class="ah" d="M691 832 L720 860 L683 875"/><circle class="ring" cx="720" cy="860" r="46"/></svg><div class="box" style="left:80px;top:380px">FRENCH DOOR</div></div>
+<audio class="clip" id="s05f1p" src="assets/pop.wav" data-start="12.294" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s05f1" style="left:860px;top:560px;font-size:130px" data-start="12.294" data-duration="0.674" data-track-index="3">✨</div>
+<audio class="clip" id="s06f0p" src="assets/pop.wav" data-start="13.558" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip hd" id="s06f0" style="top:360px" data-start="13.558" data-duration="2.910" data-track-index="3"><div class="h1">Design lebih</div><div class="h2">PREMIUM ✨</div></div>
+<audio class="clip" id="s06f1p" src="assets/pop.wav" data-start="14.998" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s06f1" style="left:820px;top:780px;font-size:140px" data-start="14.998" data-duration="1.470" data-track-index="3">👍</div>
+<audio class="clip" id="s07f0p" src="assets/pop.wav" data-start="16.468" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip hd" id="s07f0" style="top:380px" data-start="16.468" data-duration="1.450" data-track-index="3"><div class="h1">Nampak</div><div class="h2">EKSKLUSIF ✨</div></div>
+<audio class="clip" id="s07f1p" src="assets/pop.wav" data-start="19.658" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip co" id="s07f1" data-start="19.658" data-duration="3.248" data-track-index="3"><svg class="arw" viewBox="0 0 1080 1920"><path class="ap" d="M654 486 Q494 743 540 1000" style="stroke-dasharray:539;stroke-dashoffset:539"/><path class="ah" d="M556 963 L540 1000 L512 970"/><circle class="ring" cx="540" cy="1000" r="46"/></svg><div class="box" style="left:70px;top:380px">IKUT KEPERLUAN KELUARGA</div></div>
+<audio class="clip" id="s07f2p" src="assets/pop.wav" data-start="20.878" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s07f2" style="left:800px;top:1150px;font-size:140px" data-start="20.878" data-duration="2.028" data-track-index="3">🛒</div>
+<audio class="clip" id="s08f0p" src="assets/pop.wav" data-start="24.856" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip vs" id="s08f0" style="top:420px" data-start="24.856" data-duration="1.991" data-track-index="3"><div class="row no"><span class="mk">❌</span><span class="t">Bayar ribuan sekaligus</span></div></div>
+<div class="clip vs" id="s09f0" style="top:420px" data-start="26.847" data-duration="5.480" data-track-index="3"><div class="row no"><span class="mk">❌</span><span class="t">Bayar ribuan sekaligus</span></div><div class="row yes"><span class="mk">✅</span><span class="t">Ansuran bulanan 💰</span></div></div>
+<audio class="clip" id="s09f0q" src="assets/pop.wav" data-start="31.117" data-duration="0.5" data-volume="0.24" data-track-index="7"></audio>
+<audio class="clip" id="s10f0p" src="assets/pop.wav" data-start="32.562" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s10f0" style="left:120px;top:520px;font-size:150px" data-start="32.562" data-duration="4.361" data-track-index="3">🤔</div>
+<audio class="clip" id="s10f1p" src="assets/pop.wav" data-start="34.922" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip phone" id="s10f1" style="left:600px" data-start="34.922" data-duration="3.791" data-track-index="4"><div class="scr"><div class="top"><div class="av">N</div><div><div class="nm">Najaa</div><div class="on">online</div></div></div><div class="bb q">Nak tahu bayaran bulanan peti ais 🙋‍♀️</div><div class="bb r">PM Najaa, kita survey ikut bajet 👍</div></div></div>
+<audio class="clip" id="s10f1q" src="assets/pop.wav" data-start="36.022" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<audio class="clip" id="s11f0p" src="assets/pop.wav" data-start="37.393" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip emo" id="s11f0" style="left:120px;top:560px;font-size:140px" data-start="37.393" data-duration="1.320" data-track-index="3">💰</div>
+<audio class="clip" id="s11f1p" src="assets/pop.wav" data-start="38.713" data-duration="0.5" data-volume="0.22" data-track-index="7"></audio>
+<div class="clip hd" id="s11f1" style="top:380px" data-start="38.713" data-duration="2.451" data-track-index="3"><div class="h1">Jangan tunggu</div><div class="h2">ROSAK ⚠️</div></div>
+<div class="clip endcard" id="s12e" data-start="41.164" data-duration="2.400" data-track-index="4"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"><div class="pm">PM NAJAA 💬</div><div class="ln">Survey ikut bajet rumah korang</div></div>
+<audio class="clip" id="s12ep" src="assets/pop.wav" data-start="41.364" data-duration="0.5" data-volume="0.25" data-track-index="7"></audio>
+<div class="clip grade" id="grade" data-start="0" data-duration="43.564" data-track-index="1"></div>
+<div class="clip logo" id="logo" data-start="0" data-duration="43.564" data-track-index="8"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#v00",{scale:1.18},{scale:1.04,duration:.45,ease:"back.out(1.6)"},0);
+  tl.fromTo("#v01",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},2.022);
+  tl.fromTo("#fl02",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},3.250);
+  tl.fromTo("#v02",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},3.250);
+  tl.fromTo("#fl03",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},6.350);
+  tl.fromTo("#v03",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},6.350);
+  tl.fromTo("#fl04",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},8.524);
+  tl.fromTo("#v04",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},8.524);
+  tl.fromTo("#fl05",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},10.494);
+  tl.fromTo("#v05",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},10.494);
+  tl.fromTo("#fl06",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},12.968);
+  tl.fromTo("#v06",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},12.968);
+  tl.fromTo("#fl07",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},16.468);
+  tl.fromTo("#v07",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},16.468);
+  tl.fromTo("#v08",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},21.977);
+  tl.fromTo("#fl09",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},22.906);
+  tl.fromTo("#v09",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},22.906);
+  tl.fromTo("#v10",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},24.856);
+  tl.fromTo("#v11",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},25.476);
+  tl.fromTo("#fl12",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},26.847);
+  tl.fromTo("#v12",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},26.847);
+  tl.fromTo("#fl13",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},32.327);
+  tl.fromTo("#v13",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},32.327);
+  tl.fromTo("#v14",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},35.085);
+  tl.fromTo("#fl15",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},36.923);
+  tl.fromTo("#v15",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},36.923);
+  tl.fromTo("#v16",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},38.796);
+  tl.fromTo("#v17",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},39.394);
+  tl.fromTo("#v18",{scale:1.12},{scale:1.04,duration:.25,ease:"power2.out"},40.334);
+  tl.fromTo("#fl19",{opacity:.75},{opacity:0,duration:.18,ease:"power2.out"},41.164);
+  tl.fromTo("#v19",{scale:1.2},{scale:1.04,duration:.35,ease:"back.out(1.7)"},41.164);
+  tl.fromTo("#s01c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},0.000);
+  tl.fromTo("#s01c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},0.540);
+  tl.fromTo("#s01c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},0.840);
+  tl.fromTo("#s01c1w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},1.000);
+  tl.fromTo("#s01c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},1.180);
+  tl.fromTo("#s01c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},1.480);
+  tl.fromTo("#s01c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},1.500);
+  tl.fromTo("#s01c2w2",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},1.500);
+  tl.fromTo("#s01c3w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.025},2.022);
+  tl.fromTo("#s01c3w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},2.300);
+  tl.fromTo("#s01c3w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},2.460);
+  tl.fromTo("#s02c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},3.250);
+  tl.fromTo("#s02c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},3.530);
+  tl.fromTo("#s02c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},3.730);
+  tl.fromTo("#s02c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},4.030);
+  tl.fromTo("#s02c1w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},4.030);
+  tl.fromTo("#s02c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.029},4.850);
+  tl.fromTo("#s02c1w1",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},4.850);
+  tl.fromTo("#s02c1w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},5.030);
+  tl.fromTo("#s02c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},5.270);
+  tl.fromTo("#s02c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.019},5.550);
+  tl.fromTo("#s02c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},5.670);
+  tl.fromTo("#s03c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},6.350);
+  tl.fromTo("#s03c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},6.427);
+  tl.fromTo("#s03c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},6.727);
+  tl.fromTo("#s03c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},6.847);
+  tl.fromTo("#s03c1w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},6.847);
+  tl.fromTo("#s03c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},7.027);
+  tl.fromTo("#s03c1w1",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},7.027);
+  tl.fromTo("#s04c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},8.559);
+  tl.fromTo("#s04c0w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},8.559);
+  tl.fromTo("#s04c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},8.809);
+  tl.fromTo("#s04c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},8.989);
+  tl.fromTo("#s04c0w2",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},8.989);
+  tl.fromTo("#s05c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},10.574);
+  tl.fromTo("#s05c0w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},10.574);
+  tl.fromTo("#s05c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},11.054);
+  tl.fromTo("#s05c0w1",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},11.054);
+  tl.fromTo("#s06c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},12.968);
+  tl.fromTo("#s06c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},13.588);
+  tl.fromTo("#s06c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},13.988);
+  tl.fromTo("#s06c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},14.308);
+  tl.fromTo("#s06c1w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},14.308);
+  tl.fromTo("#s06c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},15.028);
+  tl.fromTo("#s06c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},15.628);
+  tl.fromTo("#s06c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},15.788);
+  tl.fromTo("#s07c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},16.468);
+  tl.fromTo("#s07c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.025},16.868);
+  tl.fromTo("#s07c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},17.088);
+  tl.fromTo("#s07c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},17.348);
+  tl.fromTo("#s07c1w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},17.348);
+  tl.fromTo("#s07c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},17.948);
+  tl.fromTo("#s07c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},18.228);
+  tl.fromTo("#s07c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},18.608);
+  tl.fromTo("#s07c3w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},18.788);
+  tl.fromTo("#s07c3w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},19.048);
+  tl.fromTo("#s07c3w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},19.468);
+  tl.fromTo("#s07c4w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},19.688);
+  tl.fromTo("#s07c4w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},20.028);
+  tl.fromTo("#s07c4w1",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},20.028);
+  tl.fromTo("#s07c5w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},20.448);
+  tl.fromTo("#s07c5w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},20.568);
+  tl.fromTo("#s07c5w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.027},20.908);
+  tl.fromTo("#s07c6w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},21.108);
+  tl.fromTo("#s07c6w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},21.388);
+  tl.fromTo("#s07c6w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},21.628);
+  tl.fromTo("#s07c7w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},22.023);
+  tl.fromTo("#s07c7w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},22.263);
+  tl.fromTo("#s07c7w1",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},22.263);
+  tl.fromTo("#s08c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},22.906);
+  tl.fromTo("#s08c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},23.226);
+  tl.fromTo("#s08c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},23.626);
+  tl.fromTo("#s08c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},23.786);
+  tl.fromTo("#s08c1w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},24.326);
+  tl.fromTo("#s08c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.026},24.726);
+  tl.fromTo("#s08c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},24.886);
+  tl.fromTo("#s08c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},25.246);
+  tl.fromTo("#s08c3w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},25.506);
+  tl.fromTo("#s08c3w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},25.506);
+  tl.fromTo("#s08c3w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},25.906);
+  tl.fromTo("#s08c3w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},26.166);
+  tl.fromTo("#s08c3w2",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},26.166);
+  tl.fromTo("#s09c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},26.847);
+  tl.fromTo("#s09c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},27.287);
+  tl.fromTo("#s09c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},27.567);
+  tl.fromTo("#s09c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.023},27.787);
+  tl.fromTo("#s09c1w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},27.787);
+  tl.fromTo("#s09c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},28.047);
+  tl.fromTo("#s09c1w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},28.327);
+  tl.fromTo("#s09c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.026},28.647);
+  tl.fromTo("#s09c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},28.807);
+  tl.fromTo("#s09c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},29.347);
+  tl.fromTo("#s09c3w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},29.707);
+  tl.fromTo("#s09c3w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},29.787);
+  tl.fromTo("#s09c3w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},30.147);
+  tl.fromTo("#s09c4w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},30.427);
+  tl.fromTo("#s09c4w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},30.567);
+  tl.fromTo("#s09c4w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},31.147);
+  tl.fromTo("#s09c4w2",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},31.147);
+  tl.fromTo("#s09c5w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},31.607);
+  tl.fromTo("#s10c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},32.327);
+  tl.fromTo("#s10c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},32.392);
+  tl.fromTo("#s10c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},32.592);
+  tl.fromTo("#s10c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},32.952);
+  tl.fromTo("#s10c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},33.212);
+  tl.fromTo("#s10c1w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},33.572);
+  tl.fromTo("#s10c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},33.812);
+  tl.fromTo("#s10c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},34.072);
+  tl.fromTo("#s10c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},34.212);
+  tl.fromTo("#s10c3w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},34.552);
+  tl.fromTo("#s10c4w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},34.952);
+  tl.fromTo("#s10c4w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},35.203);
+  tl.fromTo("#s10c4w1",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},35.203);
+  tl.fromTo("#s10c4w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},35.543);
+  tl.fromTo("#s10c5w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},36.023);
+  tl.fromTo("#s10c5w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},36.203);
+  tl.fromTo("#s11c0w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.023},36.923);
+  tl.fromTo("#s11c0w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},37.183);
+  tl.fromTo("#s11c0w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},37.423);
+  tl.fromTo("#s11c0w2",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},37.423);
+  tl.fromTo("#s11c1w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},37.723);
+  tl.fromTo("#s11c1w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.026},38.203);
+  tl.fromTo("#s11c1w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},38.363);
+  tl.fromTo("#s11c2w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.027},38.743);
+  tl.fromTo("#s11c2w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},38.944);
+  tl.fromTo("#s11c2w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},39.184);
+  tl.fromTo("#s11c3w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.021},39.364);
+  tl.fromTo("#s11c3w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},39.424);
+  tl.fromTo("#s11c3w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},39.724);
+  tl.fromTo("#s11c3w2",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},39.724);
+  tl.fromTo("#s11c4w0 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},40.104);
+  tl.fromTo("#s11c4w0",{scale:1.25},{scale:1,duration:.25,ease:"back.out(3)"},40.104);
+  tl.fromTo("#s11c4w1 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},40.364);
+  tl.fromTo("#s11c4w2 i",{opacity:0},{opacity:1,duration:.01,stagger:0.030},40.704);
+  tl.fromTo("#s01f0",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},0.510);
+  tl.to("#s01f0",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:3,ease:"sine.inOut"},0.910);
+  tl.to("#s01f0",{opacity:0,duration:.2},3.050);
+  tl.fromTo("#s01f1",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},1.992);
+  tl.to("#s01f1",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:0,ease:"sine.inOut"},2.392);
+  tl.to("#s01f1",{opacity:0,duration:.2},3.050);
+  tl.fromTo("#s02f0 .card, #s02f0 .plus",{scale:0,y:40},{scale:1,y:0,duration:.35,stagger:0.15,ease:"back.out(2)"},4.000);
+  tl.to("#s02f0",{opacity:0,duration:.2},6.150);
+  tl.fromTo("#s03f0 .box",{scale:0,rotation:-6},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},6.817);
+  tl.to("#s03f0 .ap",{strokeDashoffset:0,duration:.4,ease:"power2.inOut"},7.017);
+  tl.fromTo("#s03f0 .ah",{opacity:0},{opacity:1,duration:.1},7.367);
+  tl.fromTo("#s03f0 .ring",{opacity:0,scale:.4,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},7.367);
+  tl.to("#s03f0",{opacity:0,duration:.2},8.324);
+  tl.fromTo("#s04f0 .box",{scale:0,rotation:-6},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},8.529);
+  tl.to("#s04f0 .ap",{strokeDashoffset:0,duration:.4,ease:"power2.inOut"},8.729);
+  tl.fromTo("#s04f0 .ah",{opacity:0},{opacity:1,duration:.1},9.079);
+  tl.fromTo("#s04f0 .ring",{opacity:0,scale:.4,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},9.079);
+  tl.to("#s04f0 .ring",{scale:1.25,opacity:.5,duration:.35,yoyo:true,repeat:1,ease:"sine.inOut"},9.429);
+  tl.to("#s04f0",{opacity:0,duration:.2},10.294);
+  tl.fromTo("#s05f0 .box",{scale:0,rotation:-6},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},10.544);
+  tl.to("#s05f0 .ap",{strokeDashoffset:0,duration:.4,ease:"power2.inOut"},10.744);
+  tl.fromTo("#s05f0 .ah",{opacity:0},{opacity:1,duration:.1},11.094);
+  tl.fromTo("#s05f0 .ring",{opacity:0,scale:.4,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},11.094);
+  tl.to("#s05f0 .ring",{scale:1.25,opacity:.5,duration:.35,yoyo:true,repeat:1,ease:"sine.inOut"},11.444);
+  tl.to("#s05f0",{opacity:0,duration:.2},12.768);
+  tl.fromTo("#s05f1",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},12.294);
+  tl.to("#s05f1",{opacity:0,duration:.2},12.768);
+  tl.fromTo("#s06f0 .h1",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},13.558);
+  tl.fromTo("#s06f0 .h2",{scale:.2,opacity:0,rotation:-8},{scale:1,opacity:1,rotation:-3,duration:.45,ease:"back.out(2.4)"},13.708);
+  tl.to("#s06f0",{opacity:0,duration:.2},16.268);
+  tl.fromTo("#s06f1",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},14.998);
+  tl.to("#s06f1",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:0,ease:"sine.inOut"},15.398);
+  tl.to("#s06f1",{opacity:0,duration:.2},16.268);
+  tl.fromTo("#s07f0 .h1",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},16.468);
+  tl.fromTo("#s07f0 .h2",{scale:.2,opacity:0,rotation:-8},{scale:1,opacity:1,rotation:-3,duration:.45,ease:"back.out(2.4)"},16.618);
+  tl.to("#s07f0",{opacity:0,duration:.2},17.718);
+  tl.fromTo("#s07f1 .box",{scale:0,rotation:-6},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},19.658);
+  tl.to("#s07f1 .ap",{strokeDashoffset:0,duration:.4,ease:"power2.inOut"},19.858);
+  tl.fromTo("#s07f1 .ah",{opacity:0},{opacity:1,duration:.1},20.208);
+  tl.fromTo("#s07f1 .ring",{opacity:0,scale:.4,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},20.208);
+  tl.to("#s07f1 .ring",{scale:1.25,opacity:.5,duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},20.558);
+  tl.to("#s07f1",{opacity:0,duration:.2},22.706);
+  tl.fromTo("#s07f2",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},20.878);
+  tl.to("#s07f2",{y:28,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},21.278);
+  tl.to("#s07f2",{opacity:0,duration:.2},22.706);
+  tl.fromTo("#s08f0 .no",{x:-80,opacity:0},{x:0,opacity:1,duration:.35,ease:"back.out(2)"},24.856);
+  tl.fromTo("#s08f0 .no .mk",{scale:2.2},{scale:1,duration:.3,ease:"back.out(3)"},25.006);
+  tl.to("#s08f0",{opacity:0,duration:.2},26.647);
+  tl.to("#s09f0 .no",{opacity:.55,scale:.9,duration:.25},31.117);
+  tl.fromTo("#s09f0 .yes",{x:80,opacity:0},{x:0,opacity:1,duration:.35,ease:"back.out(2)"},31.117);
+  tl.fromTo("#s09f0 .yes .mk",{scale:2.4,rotation:-20},{scale:1,rotation:0,duration:.35,ease:"back.out(3)"},31.217);
+  tl.to("#s09f0",{opacity:0,duration:.2},32.127);
+  tl.fromTo("#logo img",{scale:1.35},{scale:1,duration:.45,ease:"back.out(3)"},27.757);
+  tl.fromTo("#s10f0",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},32.562);
+  tl.to("#s10f0",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:6,ease:"sine.inOut"},32.962);
+  tl.to("#s10f0",{opacity:0,duration:.2},36.723);
+  tl.fromTo("#s10f1",{x:520,rotation:14},{x:0,rotation:-5,duration:.5,ease:"back.out(1.5)"},34.922);
+  tl.fromTo("#s10f1 .q",{scale:0,transformOrigin:"0% 100%"},{scale:1,duration:.3,ease:"back.out(2.5)"},35.422);
+  tl.fromTo("#s10f1 .r",{scale:0,transformOrigin:"100% 100%"},{scale:1,duration:.3,ease:"back.out(2.5)"},36.022);
+  tl.to("#s10f1",{opacity:0,duration:.2},38.513);
+  tl.fromTo("#s11f0",{scale:0,rotation:-25},{scale:1,rotation:0,duration:.4,ease:"back.out(2.5)"},37.393);
+  tl.to("#s11f0",{y:-14,rotation:6,duration:.5,yoyo:true,repeat:0,ease:"sine.inOut"},37.793);
+  tl.to("#s11f0",{opacity:0,duration:.2},38.513);
+  tl.fromTo("#s11f1 .h1",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},38.713);
+  tl.fromTo("#s11f1 .h2",{scale:.2,opacity:0,rotation:-8},{scale:1,opacity:1,rotation:-3,duration:.45,ease:"back.out(2.4)"},38.863);
+  tl.to("#s11f1",{opacity:0,duration:.2},40.964);
+  tl.fromTo("#s12e",{opacity:0},{opacity:1,duration:.3},41.164);
+  tl.fromTo("#s12e .pm",{scale:0,rotation:-10},{scale:1,rotation:-3,duration:.5,ease:"back.out(2.2)"},41.364);
+  tl.fromTo("#s12e img, #s12e .ln",{y:30,opacity:0},{y:0,opacity:1,duration:.4,stagger:.15,ease:"power3.out"},41.514);
+  tl.to("#logo",{opacity:0,duration:.2},41.164);
+  tl.fromTo("#logo img",{opacity:0,y:-10},{opacity:1,y:0,duration:.5,ease:"power2.out"},0.15);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body></html>

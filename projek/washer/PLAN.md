@@ -31,3 +31,10 @@ Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10
 - Minimal: Inter Display, putih/kelabu + merah LG #A50034, nombor nipis 01–04, garis bawah merah pada perkataan, wipe bersih dengan garis merah. Muzik "Glorious (Instrumental Version)" — Adelyn Paik / Anders Lystell, Epidemic 941039ee-edf6-4fde-9e9c-87be01025399, edit 49 s.
 - Dark tech: footage digelapkan + rona biru, garis imbasan, HUD penjuru, JetBrains Mono, neon cyan, transition imbasan + glitch. Muzik "Runaway" — Otherguys, Epidemic 16342ff2-d5b3-48db-b6ae-eb39c20a8044, edit 49 s.
 - Storyboard kedua-dua versi dihantar — menunggu kelulusan untuk render (bersama versi ceria dengan ilustrasi baharu).
+
+## Versi CALLOUT (projek/washer/callout) — gaya rujukan TikTok pengguna (IMG_9648, rujukan gaya sahaja)
+- Plan diluluskan 2026-12-02. Enjin masa = versi ceria. Caption ditaip + keyword kuning, callout + anak panah ke mesin,
+  kad 4 pilihan bernombor, kad Washer + Dryer, ilustrasi stacking/sebelah menyebelah, ❌ 2 Mesin / ✅ 1 Mesin: Basuh + Kering,
+  👉 panel kawalan WashTower, kad undian, mockup telefon "PM Najaa", end card kuning.
+- Muzik: "Lately (Instrumental Version)", Epidemic d0686454-e23f-4522-b79e-77a70b894c06, edit 49 s (`assets/muzik/ES_Lately_49s.wav`).
+- Storyboard v1 dihantar — menunggu kelulusan.

@@ -27,3 +27,14 @@ Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 953
 - Diminta pengguna. Susunan klip, suara dan footage sama dengan versi akhir smooth; gaya minimal: panel kaca lut sinar, Inter Display, merah LG, nombor nipis 01–04 untuk jenis (2 Pintu / Side by Side / French Door / Design Premium), garis bawah merah pada perkataan, wipe bersih dengan garis merah, end card footage kabur.
 - Muzik: "Glorious (Instrumental Version)", Epidemic 941039ee-edf6-4fde-9e9c-87be01025399, edit 43 s (`assets/muzik/ES_Glorious_43s.wav`).
 - Storyboard diluluskan; render: projek/fridge/minimal/finalize.sh -> output/NAJAA_LG_Subscribe_All_Fridge_MINIMAL.mp4
+
+## Versi v2 (2026-12-02): klip baharu pengguna
+- IMG_9652 (Najaa buka French door) ganti v4 dalam s05; ekor dipanjangkan untuk tunjuk semua pintu terbuka.
+- IMG_9651 (dispenser ais + French door, suara "Design membuat nampak eksklusif… lebih mudah") ganti v5_s + v5ss (s07/s07b); B-roll c9554/c9550 dibuang.
+- Digunakan dalam versi FINAL (comp) dan MINIMAL; output `_v2`. Storyboard diluluskan.
+
+## Versi CALLOUT (projek/fridge/callout) — gaya rujukan TikTok pengguna (IMG_9648, rujukan gaya sahaja)
+- Plan diluluskan 2026-12-02. Caption putih Poppins ditaip + keyword kuning, kotak callout kuning + anak panah melengkung,
+  kad ikon jenis peti ais, kad ❌ Bayar ribuan sekaligus / ✅ Ansuran bulanan, emoji, mockup telefon "PM Najaa", end card kuning.
+- Muzik: "Lately (Instrumental Version)" — I'MIN / Otherguys, Epidemic d0686454-e23f-4522-b79e-77a70b894c06, edit 44 s (`assets/muzik/ES_Lately_44s.wav`).
+- Storyboard v1 dihantar — menunggu kelulusan.

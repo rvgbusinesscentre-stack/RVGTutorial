@@ -1,0 +1,74 @@
+[
+ {
+  "id": "s01",
+  "name": "Hook (intro)",
+  "start": 0.0,
+  "dur": 3.25
+ },
+ {
+  "id": "s02",
+  "name": "Banyak model (video_1)",
+  "start": 3.25,
+  "dur": 3.1
+ },
+ {
+  "id": "s03",
+  "name": "2 pintu (v2)",
+  "start": 6.35,
+  "dur": 2.174
+ },
+ {
+  "id": "s04",
+  "name": "Side by side (v4_ss 4K, ganti v4_s/v3)",
+  "start": 8.524,
+  "dur": 1.97
+ },
+ {
+  "id": "s05",
+  "name": "French Door (IMG_9652, ganti v4)",
+  "start": 10.494,
+  "dur": 2.474
+ },
+ {
+  "id": "s06",
+  "name": "Design premium (v5)",
+  "start": 12.968,
+  "dur": 3.5
+ },
+ {
+  "id": "s07",
+  "name": "Ruang simpanan (IMG_9651, ganti v5_s + v5ss)",
+  "start": 16.468,
+  "dur": 6.438
+ },
+ {
+  "id": "s08",
+  "name": "Tak perlu bayar sekaligus (v7)",
+  "start": 22.906,
+  "dur": 3.941
+ },
+ {
+  "id": "s09",
+  "name": "Ansuran LG Subscribe (v8)",
+  "start": 26.847,
+  "dur": 5.48
+ },
+ {
+  "id": "s10",
+  "name": "CTA (v9)",
+  "start": 32.327,
+  "dur": 4.596
+ },
+ {
+  "id": "s11",
+  "name": "CTA (v10)",
+  "start": 36.923,
+  "dur": 4.241
+ },
+ {
+  "id": "s12",
+  "name": "End card",
+  "start": 41.164,
+  "dur": 2.4
+ }
+]

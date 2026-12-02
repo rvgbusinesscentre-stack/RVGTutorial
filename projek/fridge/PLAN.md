@@ -38,3 +38,9 @@ Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 953
   kad ikon jenis peti ais, kad ❌ Bayar ribuan sekaligus / ✅ Ansuran bulanan, emoji, mockup telefon "PM Najaa", end card kuning.
 - Muzik: "Lately (Instrumental Version)" — I'MIN / Otherguys, Epidemic d0686454-e23f-4522-b79e-77a70b894c06, edit 44 s (`assets/muzik/ES_Lately_44s.wav`).
 - Storyboard v1 dihantar — menunggu kelulusan.
+
+## Versi MINIMAL x CALLOUT (projek/fridge/callout_min) — diminta 2026-12-02
+- Pengguna suka versi Minimal v2 tetapi mahu gaya video Ann. Rupa minimal (Inter Display, merah LG #A50034, panel kaca,
+  wipe garis merah, end card minimal) + elemen callout: caption ditaip dengan garis bawah merah pada keyword, kotak callout kaca
+  berjalur merah + anak panah, kad ikon, ❌/✅, emoji, mockup telefon. Footage & masa sama dengan Minimal v2.
+- Muzik: ES_Lately_44s. Storyboard v1 dihantar — menunggu kelulusan.

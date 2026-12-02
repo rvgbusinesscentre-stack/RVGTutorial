@@ -24,3 +24,4 @@
 | 2026-12-02 | washer dryer (ceria) | Versi kedua gaya Ceria & bertenaga + ilustrasi stacking/sebelah menyebelah. Storyboard 15 frame (~48.6 s) — menunggu kelulusan | — |
 | 2026-12-02 | washer dryer (ceria) | Storyboard ceria diluluskan. Render dengan muzik PØW "Feel Good" (ducking), 48.6 s, −13.9 LUFS / −5.0 dBTP. Kelipan 9644 sudah dibuang (proxy dikongsi) | NAJAA_LG_Subscribe_Washer_Dryer_CERIA.mp4 |
 | 2026-12-02 | washer dryer (ceria) | Ilustrasi susunan ditukar jadi bilik dobi imaginasi (dinding jubin, lantai kayu, rak, pokok, bakul) + tanda "+" antara washer & dryer. Frame terjejas dihantar — menunggu pengesahan sebelum render | — |
+| 2026-12-02 | washer dryer (ceria) | Ilustrasi diganti dengan gambar rujukan pengguna (washer+dryer bertindih / bersebelahan dengan "+" merah); tambah gelang cahaya berdenyut & kilauan drum. Frame dihantar — menunggu pengesahan | — |

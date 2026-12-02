@@ -8,5 +8,5 @@ FC="[0:a]aresample=48000,highpass=f=80,acompressor=threshold=-22dB:ratio=3.5:att
 ffmpeg -v error -y -i $OUT/final_nomusic.mp4 -i $M -filter_complex "$FC" -map "[mix]" -ar 48000 -ac 2 -c:a pcm_s16le $OUT/mix_pre.wav
 J=$(ffmpeg -hide_banner -i $OUT/mix_pre.wav -af loudnorm=I=-14:TP=-2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 MI=$(echo "$J" | python3 -c "import json,sys;d=json.load(sys.stdin);print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}\")")
-ffmpeg -v error -y -i $OUT/final_nomusic.mp4 -i $OUT/mix_pre.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "loudnorm=I=-14:TP=-2:LRA=11:$MI:linear=true" -c:a aac -b:a 256k -ar 48000 -ac 2 -shortest -movflags +faststart $OUT/NAJAA_LG_Subscribe_All_Fridge_FINAL.mp4
+ffmpeg -v error -y -i $OUT/final_nomusic.mp4 -i $OUT/mix_pre.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "loudnorm=I=-14:TP=-2:LRA=11:$MI:linear=true" -c:a aac -b:a 256k -ar 48000 -ac 2 -shortest -movflags +faststart $OUT/NAJAA_LG_Subscribe_All_Fridge_FINAL_v2.mp4
 rm -f $OUT/mix_pre.wav $OUT/final_nomusic.mp4

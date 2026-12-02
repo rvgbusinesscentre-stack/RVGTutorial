@@ -27,3 +27,4 @@
 | 2026-12-02 | washer dryer (ceria) | Ilustrasi diganti dengan gambar rujukan pengguna (washer+dryer bertindih / bersebelahan dengan "+" merah); tambah gelang cahaya berdenyut & kilauan drum. Frame dihantar — menunggu pengesahan | — |
 | 2026-12-02 | washer dryer (minimal, darktech) | Dua versi tambahan untuk perbandingan: Modern minimal & Dark tech. Storyboard dihantar — menunggu kelulusan render (3 versi) | — |
 | 2026-12-02 | washer dryer (minimal) | Buang latar putih (tajuk, ilustrasi, poll, CTA, end card) atas permintaan pengguna; ganti panel kaca lut sinar + teks putih; end card guna footage kabur | — |
+| 2026-12-02 | washer dryer | Render 3 versi: CERIA (ilustrasi gambar pengguna), MODERN MINIMAL (panel kaca), DARK TECH. Semua 48.6 s, −13.9 LUFS | NAJAA_LG_Subscribe_Washer_Dryer_{CERIA,MINIMAL,DARKTECH}.mp4 |

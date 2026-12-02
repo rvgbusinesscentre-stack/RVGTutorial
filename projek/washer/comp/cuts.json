@@ -1,0 +1,54 @@
+[
+ {
+  "t": 4.55,
+  "type": "bubble"
+ },
+ {
+  "t": 7.456,
+  "type": "reframe"
+ },
+ {
+  "t": 10.276,
+  "type": "reframe"
+ },
+ {
+  "t": 13.056,
+  "type": "wipeL"
+ },
+ {
+  "t": 18.256,
+  "type": "slide"
+ },
+ {
+  "t": 20.929,
+  "type": "reframe"
+ },
+ {
+  "t": 23.469,
+  "type": "reframe"
+ },
+ {
+  "t": 27.264,
+  "type": "wipeUp"
+ },
+ {
+  "t": 33.072,
+  "type": "reframe"
+ },
+ {
+  "t": 35.11,
+  "type": "reframe"
+ },
+ {
+  "t": 37.71,
+  "type": "bubble"
+ },
+ {
+  "t": 40.833,
+  "type": "slide"
+ },
+ {
+  "t": 45.083,
+  "type": "wipeL"
+ }
+]

@@ -43,4 +43,4 @@ Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 953
 - Pengguna suka versi Minimal v2 tetapi mahu gaya video Ann. Rupa minimal (Inter Display, merah LG #A50034, panel kaca,
   wipe garis merah, end card minimal) + elemen callout: caption ditaip dengan garis bawah merah pada keyword, kotak callout kaca
   berjalur merah + anak panah, kad ikon, ❌/✅, emoji, mockup telefon. Footage & masa sama dengan Minimal v2.
-- Muzik: ES_Lately_44s. Storyboard v1 dihantar — menunggu kelulusan.
+- Muzik: ES_Lately_44s. Storyboard v1 diluluskan; render -> output/NAJAA_LG_Subscribe_All_Fridge_MINIMAL_CALLOUT.mp4.

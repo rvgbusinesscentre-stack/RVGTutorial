@@ -1,0 +1,54 @@
+[
+ {
+  "t": 4.55,
+  "type": "stripes"
+ },
+ {
+  "t": 7.456,
+  "type": "punch-reframe"
+ },
+ {
+  "t": 10.276,
+  "type": "punch-reframe"
+ },
+ {
+  "t": 13.956,
+  "type": "stripes"
+ },
+ {
+  "t": 19.156,
+  "type": "stripes"
+ },
+ {
+  "t": 21.829,
+  "type": "punch-reframe"
+ },
+ {
+  "t": 24.369,
+  "type": "punch-reframe"
+ },
+ {
+  "t": 28.164,
+  "type": "stripes"
+ },
+ {
+  "t": 33.972,
+  "type": "punch-reframe"
+ },
+ {
+  "t": 36.01,
+  "type": "punch-reframe"
+ },
+ {
+  "t": 38.61,
+  "type": "stripes"
+ },
+ {
+  "t": 41.733,
+  "type": "stripes"
+ },
+ {
+  "t": 45.983,
+  "type": "stripes"
+ }
+]

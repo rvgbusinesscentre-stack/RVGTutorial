@@ -18,3 +18,9 @@ Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10
 - Plan diluluskan 2026-12-02; storyboard v1 diluluskan ("ok storyboard").
 - Muzik: "Can't Get Enough of the Weekend (Instrumental Version)" — Mindme, Epidemic Sound, recording 672b5ad0-97f4-36ad-9806-fd47c9440512, edit 48 s (`assets/muzik/ES_CantGetEnoughWeekend_48s.wav`). Lesen: saluran berdaftar dalam langganan Epidemic Sound pengguna.
 - Export: `projek/washer/comp/finalize.sh` (SUFFIX=_v1 -> output/NAJAA_LG_Subscribe_Washer_Dryer_v1.mp4).
+
+## Versi CERIA & BERTENAGA (projek/washer/ceria)
+- Diminta 2026-12-02. Palet teal/kuning/pink/ungu, font Fredoka, sari kata pop setiap perkataan dengan sorotan warna, lencana nombor berputar + emoji, transition jalur warna, denyutan zoom ikut beat (121 BPM, setiap 2 ketukan).
+- Ilustrasi susunan front load asing (sticker washer & dryer dipotong daripada IMG_9609, dilabel "ilustrasi susunan"): STACKING pada "secara", SEBELAH MENYEBELAH pada "sebelah".
+- Muzik: "Feel Good (Instrumental Version)" — PØW, Epidemic Sound, recording 9d32c212-a67f-43ac-b7ff-4f1d01e40ece, edit 48.5 s (`assets/muzik/ES_FeelGood_POW_48s.wav`).
+- Storyboard ceria dihantar — menunggu "ok storyboard".

@@ -21,3 +21,4 @@
 | 2026-12-02 | washer dryer | Plan diluluskan. Komposisi gaya Fresh & bersih (Nunito, pil putih, lencana biru 01–04, gelembung, wipe/slide/bubble), suara diseragamkan −20 LUFS setiap klip (9644 −8 LUFS asal, bukan muzik), crop framing untuk 9609/9615/9616. Storyboard v1 (17 frame, ~47.7 s) — menunggu "ok storyboard" | — |
 | 2026-12-02 | washer dryer | Storyboard diluluskan. Render v1 dengan muzik Mindme "Can't Get Enough of the Weekend" (ducking), 47.7 s, 1080x1920 30 fps, −13.9 LUFS / −5.0 dBTP | NAJAA_LG_Subscribe_Washer_Dryer_v1.mp4 |
 | 2026-12-02 | IMG_9644 | Buang kelipan ~4 frame (penyampai di meja) pada 3.958–4.033 s dalam klip asal 9644 (saat ~17 dalam video): frame diganti frame drum terakhir, durasi kekal. 47.7 s | NAJAA_LG_Subscribe_Washer_Dryer_v2.mp4 |
+| 2026-12-02 | washer dryer (ceria) | Versi kedua gaya Ceria & bertenaga + ilustrasi stacking/sebelah menyebelah. Storyboard 15 frame (~48.6 s) — menunggu kelulusan | — |

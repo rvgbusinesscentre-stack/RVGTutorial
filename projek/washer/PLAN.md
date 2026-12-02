@@ -13,3 +13,8 @@ Sumber: folder Drive "washer dryer" (7 klip). Gaya: FRESH & BERSIH (putih, biru 
 | 7 | 9625 | Nak tahu info lebih lanjut, korang boleh tekan button biru dekat bawah ataupun PM Najaa sekarang | CTA + end card; buang hujung kabur |
 
 Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10.7 dB), mungkin muzik latar booth.
+
+## Status
+- Plan diluluskan 2026-12-02; storyboard v1 diluluskan ("ok storyboard").
+- Muzik: "Can't Get Enough of the Weekend (Instrumental Version)" — Mindme, Epidemic Sound, recording 672b5ad0-97f4-36ad-9806-fd47c9440512, edit 48 s (`assets/muzik/ES_CantGetEnoughWeekend_48s.wav`). Lesen: saluran berdaftar dalam langganan Epidemic Sound pengguna.
+- Export: `projek/washer/comp/finalize.sh` (SUFFIX=_v1 -> output/NAJAA_LG_Subscribe_Washer_Dryer_v1.mp4).

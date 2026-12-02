@@ -1,4 +1,4 @@
-"""Video ALL FRIDGE PRODUCT — versi MODERN MINIMAL. Enjin masa daripada ../comp/build.py (versi smooth)."""
+"""Video ALL FRIDGE PRODUCT — versi MODERN MINIMAL. Enjin masa daripada ../comp/build.py (versi smooth). v2: IMG_9652 ganti v4, IMG_9651 ganti v5_s+v5ss."""
 """Jana index.html untuk video ALL FRIDGE PRODUCT — v4 (klip susunan pengguna) / v3 (pace laju, gempak, eksklusif).
 
 Perubahan daripada v2 (archive/v2/):
@@ -19,7 +19,8 @@ W = json.load(open("timing_words.json"))
 SIL = json.load(open("timing_silence.json"))  # senyap sebenar dalam audio
 W.update(json.load(open("timing_words_u.json"))); SIL.update(json.load(open("timing_silence_u.json")))
 
-FIX = {  # pembetulan ejaan yang disahkan pengguna (2026-11-29)
+FIX = {
+    ("v5n", "Desain"): "Design",  # pembetulan ejaan yang disahkan pengguna (2026-11-29)
     ("9526", "KLG"): "LG", ("9544", "kuahkan"): "keluarkan", ("9545", "The"): "dengan",
     ("9545", "KLG"): "LG", ("9545", "Subscribed"): "Subscribe", ("9547", "Najas"): "Najaa",
     ("intro", "Ejap"): "Eh jap", ("v9", "survei"): "survey",   # ejaan sari kata pilihan pengguna
@@ -40,13 +41,11 @@ SCENES = [  # v4b: ikut susunan klip pengguna (raw/upload_1); v4_s ganti v3
          chip=("w:dua", "2 PINTU"), tail=0.8),
     dict(id="s04", name="Side by side (v4_ss 4K, ganti v4_s/v3)", dlg=("u_v4_ss", "v4_ss", 0.0, 2.72), vis=[(0, "sync")],
          chip=("w:side", "SIDE BY SIDE"), tail=1.1),
-    dict(id="s05", name="French Door (v4)", dlg=("u_v4", "v4", 0.0, 3.1), vis=[(0, "sync")],
-         chip=("w:french", "FRENCH DOOR"), tail=1.1),
+    dict(id="s05", name="French Door (IMG_9652, ganti v4)", dlg=("u_v4n", "v4n", 0.0, 3.1), vis=[(0, "sync")],
+         chip=("w:french", "FRENCH DOOR"), tail=1.35),   # ekor tunjuk semua pintu terbuka
     dict(id="s06", name="Design premium (v5)", dlg=("u_v5", "v5", 0.0, 3.45), vis=[(0, "sync")],
          chip=("w:design", "DESIGN PREMIUM"), tail=0.05, keep_pauses=True),
-    dict(id="s07", name="Ruang simpanan (v5_s, ganti v6)", dlg=("u_v5_s", "v5_s", 0.0, 3.28), vis=[(0, "sync")], tail=0.0),
-    dict(id="s07b", name="Ruang simpanan (v5ss, ganti v6)", dlg=("u_v5ss", "v5ss", 0.142, 3.45),
-         vis=[(0, "sync"), ("w:simpan", ("c9554_x14", 0.0)), ("w:pun", ("c9550_x14", 0.5))],  # kurangkan shot dalam side by side
+    dict(id="s07", name="Ruang simpanan (IMG_9651, ganti v5_s + v5ss)", dlg=("u_v5n", "v5n", 0.0, 6.69), vis=[(0, "sync")],
          chip=("w:keluarga", "IKUT KEPERLUAN KELUARGA"), tail=0.08),
     dict(id="s08", name="Tak perlu bayar sekaligus (v7)", dlg=("u_v7", "v7", 0.0, 4.2),
          vis=[(0, ("c9556_x14", 0.0)), ("w:keluarkan", ("c9547_x14", 2.6)), ("w:ribuan", ("c9557_x14", 1.2))],  # shutter di belakang penyampai: visual diganti B-roll   # cutaway 9549 (pegang kepala) dibuang atas permintaan pengguna

@@ -20,67 +20,59 @@
   "type": "crossfade"
  },
  {
-  "t": 12.34,
+  "t": 12.968,
   "type": "crossfade"
  },
  {
-  "t": 15.84,
+  "t": 16.468,
   "type": "crossfade"
  },
  {
-  "t": 19.047,
-  "type": "crossfade"
- },
- {
-  "t": 19.738,
-  "type": "crossfade"
- },
- {
-  "t": 20.818,
-  "type": "crossfade"
- },
- {
-  "t": 21.976,
-  "type": "crossfade"
- },
- {
-  "t": 23.926,
-  "type": "crossfade"
- },
- {
-  "t": 24.546,
-  "type": "crossfade"
- },
- {
-  "t": 25.917,
-  "type": "crossfade"
- },
- {
-  "t": 31.397,
-  "type": "crossfade"
- },
- {
-  "t": 34.155,
+  "t": 21.977,
   "type": "softcut"
  },
  {
-  "t": 35.993,
+  "t": 22.906,
   "type": "crossfade"
  },
  {
-  "t": 37.866,
+  "t": 24.856,
+  "type": "crossfade"
+ },
+ {
+  "t": 25.476,
+  "type": "crossfade"
+ },
+ {
+  "t": 26.847,
+  "type": "crossfade"
+ },
+ {
+  "t": 32.327,
+  "type": "crossfade"
+ },
+ {
+  "t": 35.085,
   "type": "softcut"
  },
  {
-  "t": 38.464,
+  "t": 36.923,
   "type": "crossfade"
  },
  {
-  "t": 39.404,
+  "t": 38.796,
+  "type": "softcut"
+ },
+ {
+  "t": 39.394,
   "type": "crossfade"
  },
  {
-  "t": 40.234,
+  "t": 40.334,
+  "type": "crossfade"
+ },
+ {
+  "t": 41.164,
   "type": "crossfade"
  }
 ]

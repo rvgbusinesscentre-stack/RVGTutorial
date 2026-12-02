@@ -22,3 +22,8 @@ Pengguna sahkan perkataan 1–5 dan luluskan plan pada 2026-11-29. Ayat klip 953
 ## Muzik
 - "VOGUE" — BLUE STEEL (Nathan Rothschild), Epidemic Sound, recording id 2bbb6597-d9f9-4a75-80a4-209cb4881a6b, edit 43.3 s (`assets/muzik/ES_VOGUE_BlueSteel_43s.wav`).
 - Lesen: sah untuk saluran yang didaftarkan dalam langganan Epidemic Sound pengguna sahaja.
+
+## Versi MODERN MINIMAL (projek/fridge/minimal) — 2026-12-02
+- Diminta pengguna. Susunan klip, suara dan footage sama dengan versi akhir smooth; gaya minimal: panel kaca lut sinar, Inter Display, merah LG, nombor nipis 01–04 untuk jenis (2 Pintu / Side by Side / French Door / Design Premium), garis bawah merah pada perkataan, wipe bersih dengan garis merah, end card footage kabur.
+- Muzik: "Glorious (Instrumental Version)", Epidemic 941039ee-edf6-4fde-9e9c-87be01025399, edit 43 s (`assets/muzik/ES_Glorious_43s.wav`).
+- Storyboard dihantar — menunggu kelulusan.

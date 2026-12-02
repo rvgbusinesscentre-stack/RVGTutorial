@@ -24,6 +24,6 @@ FX = {
             dict(k="headline", at="w:nampak", y=380, lines=("Lebih kemas &", "PREMIUM ✨"))],
     "s06": [dict(k="cards", at="w:team", y=400, items=FOUR, num=True, size=200, stagger=.1),
             dict(k="emoji", at="w:mana", e="🤔", pos=(830, 760), size=140)],
-    "s07": [dict(k="headline", at="w:button", until="w:ataupun", y=380, lines=("Tekan button", "BIRU 👇")),
-            dict(k="button", at="w:button", tap="w:pm", txt="💬 PM NAJAA")],
+    "s07": [dict(k="headline", at="w:button", until="w:ataupun", y=380, lines=("Tekan button", "BIRU 👇")),   # tunjuk ke butang TikTok sebenar; tiada butang palsu
+            dict(k="headline", at="w:ataupun", y=380, lines=("Atau terus", "PM NAJAA 💬"))],
 }

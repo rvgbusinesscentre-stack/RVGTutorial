@@ -1,4 +1,4 @@
-"""Video 4 PILIHAN WASHER & DRYER — versi MINIMAL x CALLOUT. v2: emoji awal dibuang, butang biru ganti telefon chat."""
+"""Video 4 PILIHAN WASHER & DRYER — versi MINIMAL x CALLOUT. v3: butang PM palsu dibuang (isu content disclosure TikTok); diganti teks."""
 import json, html
 
 W = json.load(open("timing_words.json"))
@@ -144,8 +144,8 @@ FX = {
             dict(k="headline", at="w:nampak", y=380, lines=("Lebih kemas &", "PREMIUM ✨"))],
     "s06": [dict(k="cards", at="w:team", y=400, items=FOUR, num=True, size=200, stagger=.1),
             dict(k="emoji", at="w:mana", e="🤔", pos=(830, 760), size=140)],
-    "s07": [dict(k="headline", at="w:button", until="w:ataupun", y=380, lines=("Tekan button", "BIRU 👇")),
-            dict(k="button", at="w:button", tap="w:pm", txt="💬 PM NAJAA")],
+    "s07": [dict(k="headline", at="w:button", until="w:ataupun", y=380, lines=("Tekan button", "BIRU 👇")),   # tunjuk ke butang TikTok sebenar; tiada butang palsu
+            dict(k="headline", at="w:ataupun", y=380, lines=("Atau terus", "PM NAJAA 💬"))],
 }
 
 # ================= Bahagian visual: CALLOUT (gaya rujukan TikTok pengguna) =================

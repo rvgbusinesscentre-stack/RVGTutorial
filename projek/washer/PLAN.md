@@ -43,3 +43,4 @@ Perlu disahkan: ejaan "stacking", "WashTower", "mak-mak"; audio 9644 kuat (−10
 - Renderer sama dengan projek/fridge/callout_min; FX sama dengan versi callout washer (telefon di kiri). Muzik ES_Lately_49s.
 - Storyboard v1 dihantar.
 - MINIMAL x CALLOUT diluluskan & dirender -> output/NAJAA_LG_Subscribe_Washer_Dryer_MINIMAL_CALLOUT.mp4.
+- v3 (2026-12-02): pengguna dapat notis content disclosure TikTok; butang biru palsu + tangan tekan dibuang (tiru UI TikTok), diganti teks 'Tekan button BIRU 👇' dan 'Atau terus PM NAJAA 💬'. Storyboard dihantar — menunggu kelulusan.

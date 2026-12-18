@@ -98,14 +98,14 @@ a, b = 0.9, B["intro"]
 add(f'<div class="clip hook" id="hk" data-start="{a:.3f}" data-duration="{b-a:.3f}" data-track-index="3">'
     f'<div class="kick"><span></span>LG SUBSCRIBE · PETI AIS<span></span></div>'
     f'<div class="ser">Promo <em>kaw-kaw</em></div>'
-    f'<div class="big"><b id="n88">0</b><sup>%</sup></div>'
+    f'<div class="big"><b id="n88">0</b><sup>%</sup><span class="off">OFF</span></div>'
     f'<div class="chips"><i id="ch0">8 bulan</i><i id="ch1">6 bulan</i><i id="ch2">RM14 sampai habis kontrak</i></div></div>')
 T(f'tl.fromTo("#hk .kick",{{opacity:0,y:-16}},{{opacity:1,y:0,duration:.9,ease:"power3.out"}},{a:.3f});')
 T(f'tl.fromTo("#hk .ser",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.6,ease:"power3.out"}},{at("promo"):.3f});')
 t88 = at("88%")
 T(f'tl.fromTo("#hk .big",{{opacity:0,scale:.85}},{{opacity:1,scale:1,duration:.6,ease:"power3.out"}},{t88-0.25:.3f});')
 T(f'const o88={{v:0}}; tl.to(o88,{{v:88,duration:1.0,ease:"power2.out",onUpdate:()=>{{document.getElementById("n88").textContent=Math.round(o88.v)}}}},{t88-0.2:.3f});')
-T(f'tl.fromTo("#hk .big",{{backgroundPosition:"-200% 0"}},{{backgroundPosition:"200% 0",duration:1.2,ease:"power2.inOut"}},{t88+0.9:.3f});')
+T(f'tl.fromTo("#hk .big > *",{{backgroundPosition:"-200% 0"}},{{backgroundPosition:"200% 0",duration:1.2,ease:"power2.inOut"}},{t88+0.9:.3f});')
 sfx("p88", "pop.wav", t88 + 0.75, 0.16)
 for j, (wd, aft) in enumerate([("8", 6.5), ("6", 7.5), ("RM14", 8.0)]):
     tt = at(wd, aft)
@@ -205,10 +205,10 @@ CSS = f"""
   #stage {{ position:absolute; inset:0; }}
   .clip {{ position:absolute; }}
   em {{ font-style:italic; }}
-  .shot {{ left:0; top:0; width:1080px; height:1920px; object-fit:cover; filter:contrast(1.09) saturate(.86) brightness(.96) sepia(.06); }}
+  .shot {{ left:0; top:0; width:1080px; height:1920px; object-fit:cover; filter:contrast(1.05) saturate(1.16) brightness(1.1); }}
   .grade {{ inset:0; z-index:50; pointer-events:none;
-           background:radial-gradient(ellipse 85% 60% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%),
-                      linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.62) 100%); }}
+           background:radial-gradient(ellipse 85% 60% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.18) 100%),
+                      linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 66%,rgba(0,0,0,.45) 100%); }}
   .sweep {{ left:0; top:0; width:900px; height:1920px; z-index:60; pointer-events:none; mix-blend-mode:screen;
            background:linear-gradient(100deg,rgba(0,0,0,0) 30%,rgba(243,221,176,.28) 48%,rgba(255,255,255,.4) 50%,rgba(243,221,176,.28) 52%,rgba(0,0,0,0) 70%); }}
   .logo {{ left:0; right:0; top:150px; z-index:80; display:flex; justify-content:center; }}
@@ -223,10 +223,12 @@ CSS = f"""
   .hook {{ left:0; right:0; top:270px; z-index:72; text-align:center; }}
   .hook .ser {{ font-size:92px; line-height:1; margin-top:26px; text-shadow:0 4px 30px rgba(0,0,0,.6); }}
   .hook .ser em {{ color:var(--gold2); }}
-  .hook .big {{ font-family:"NJ Serif",serif; font-weight:800; font-size:240px; line-height:1.1; margin-top:44px; letter-spacing:-6px;
-               background:linear-gradient(100deg,{GOLD} 0%,{GOLD} 38%,#fff7e6 50%,{GOLD} 62%,{GOLD} 100%); background-size:200% 100%;
-               -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 26px rgba(0,0,0,.55)); }}
-  .hook .big sup {{ font-size:110px; vertical-align:baseline; position:relative; top:-100px; margin-left:4px; }}
+  .hook .big {{ display:flex; justify-content:center; align-items:center; margin-top:30px; filter:drop-shadow(0 6px 22px rgba(0,0,0,.5)); }}
+  .hook .big b, .hook .big sup, .hook .big .off {{ background:linear-gradient(100deg,#E3102E 0%,#E3102E 38%,#FF8A96 50%,#E3102E 62%,#E3102E 100%); background-size:200% 100%;
+               -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal; }}
+  .hook .big b {{ font-family:"NJ Serif",serif; font-weight:800; font-size:240px; line-height:1; letter-spacing:-6px; }}
+  .hook .big sup {{ font-family:"NJ Serif",serif; font-weight:800; font-size:100px; line-height:1; align-self:flex-start; margin:22px 10px 0 4px; }}
+  .hook .big .off {{ font-family:"NJ Sans",sans-serif; font-weight:900; font-size:130px; line-height:1; letter-spacing:-3px; margin-left:26px; }}
   .chips {{ display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:18px 80px 0; }}
   .chips i, .mchip {{ font-style:normal; font-weight:700; font-size:32px; padding:12px 24px; border-radius:999px; border:1.5px solid rgba(216,180,117,.7);
                      background:rgba(12,12,14,.5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff; }}

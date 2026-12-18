@@ -15,10 +15,10 @@
   #stage { position:absolute; inset:0; }
   .clip { position:absolute; }
   em { font-style:italic; }
-  .shot { left:0; top:0; width:1080px; height:1920px; object-fit:cover; filter:contrast(1.09) saturate(.86) brightness(.96) sepia(.06); }
+  .shot { left:0; top:0; width:1080px; height:1920px; object-fit:cover; filter:contrast(1.05) saturate(1.16) brightness(1.1); }
   .grade { inset:0; z-index:50; pointer-events:none;
-           background:radial-gradient(ellipse 85% 60% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%),
-                      linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.62) 100%); }
+           background:radial-gradient(ellipse 85% 60% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.18) 100%),
+                      linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 66%,rgba(0,0,0,.45) 100%); }
   .sweep { left:0; top:0; width:900px; height:1920px; z-index:60; pointer-events:none; mix-blend-mode:screen;
            background:linear-gradient(100deg,rgba(0,0,0,0) 30%,rgba(243,221,176,.28) 48%,rgba(255,255,255,.4) 50%,rgba(243,221,176,.28) 52%,rgba(0,0,0,0) 70%); }
   .logo { left:0; right:0; top:150px; z-index:80; display:flex; justify-content:center; }
@@ -33,10 +33,12 @@
   .hook { left:0; right:0; top:270px; z-index:72; text-align:center; }
   .hook .ser { font-size:92px; line-height:1; margin-top:26px; text-shadow:0 4px 30px rgba(0,0,0,.6); }
   .hook .ser em { color:var(--gold2); }
-  .hook .big { font-family:"NJ Serif",serif; font-weight:800; font-size:240px; line-height:1.1; margin-top:44px; letter-spacing:-6px;
-               background:linear-gradient(100deg,#D8B475 0%,#D8B475 38%,#fff7e6 50%,#D8B475 62%,#D8B475 100%); background-size:200% 100%;
-               -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 26px rgba(0,0,0,.55)); }
-  .hook .big sup { font-size:110px; vertical-align:baseline; position:relative; top:-100px; margin-left:4px; }
+  .hook .big { display:flex; justify-content:center; align-items:center; margin-top:30px; filter:drop-shadow(0 6px 22px rgba(0,0,0,.5)); }
+  .hook .big b, .hook .big sup, .hook .big .off { background:linear-gradient(100deg,#E3102E 0%,#E3102E 38%,#FF8A96 50%,#E3102E 62%,#E3102E 100%); background-size:200% 100%;
+               -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal; }
+  .hook .big b { font-family:"NJ Serif",serif; font-weight:800; font-size:240px; line-height:1; letter-spacing:-6px; }
+  .hook .big sup { font-family:"NJ Serif",serif; font-weight:800; font-size:100px; line-height:1; align-self:flex-start; margin:22px 10px 0 4px; }
+  .hook .big .off { font-family:"NJ Sans",sans-serif; font-weight:900; font-size:130px; line-height:1; letter-spacing:-3px; margin-left:26px; }
   .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:18px 80px 0; }
   .chips i, .mchip { font-style:normal; font-weight:700; font-size:32px; padding:12px 24px; border-radius:999px; border:1.5px solid rgba(216,180,117,.7);
                      background:rgba(12,12,14,.5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff; }
@@ -143,7 +145,7 @@
 <div class="clip cap" id="c41" data-start="49.180" data-duration="1.140" data-track-index="2"><span class="w" id="c41w0">korang</span> <span class="w" id="c41w1">tekan</span> <span class="w hl" id="c41w2">beg</span> <span class="w hl" id="c41w3">biru</span></div>
 <div class="clip cap" id="c42" data-start="50.320" data-duration="0.400" data-track-index="2"><span class="w" id="c42w0">dekat</span> <span class="w" id="c42w1">bawah</span></div>
 <div class="clip cap" id="c43" data-start="50.720" data-duration="1.330" data-track-index="2"><span class="w" id="c43w0">Ataupun</span> <span class="w hl" id="c43w1">PM</span> <span class="w hl" id="c43w2">Najaa</span> <span class="w" id="c43w3">sekarang</span></div>
-<div class="clip hook" id="hk" data-start="0.900" data-duration="9.360" data-track-index="3"><div class="kick"><span></span>LG SUBSCRIBE · PETI AIS<span></span></div><div class="ser">Promo <em>kaw-kaw</em></div><div class="big"><b id="n88">0</b><sup>%</sup></div><div class="chips"><i id="ch0">8 bulan</i><i id="ch1">6 bulan</i><i id="ch2">RM14 sampai habis kontrak</i></div></div>
+<div class="clip hook" id="hk" data-start="0.900" data-duration="9.360" data-track-index="3"><div class="kick"><span></span>LG SUBSCRIBE · PETI AIS<span></span></div><div class="ser">Promo <em>kaw-kaw</em></div><div class="big"><b id="n88">0</b><sup>%</sup><span class="off">OFF</span></div><div class="chips"><i id="ch0">8 bulan</i><i id="ch1">6 bulan</i><i id="ch2">RM14 sampai habis kontrak</i></div></div>
 <audio class="clip" id="p88" src="assets/pop.wav" data-start="3.550" data-duration="0.8" data-volume="0.16" data-track-index="7"></audio>
 <div class="clip intro" id="it" data-start="10.260" data-duration="1.690" data-track-index="3"><div class="ln"></div><div class="ser"><em>Pilihan</em> 5 model</div><div class="ln"></div></div>
 <div class="clip mcard" id="m1c" data-start="11.850" data-duration="2.910" data-track-index="3"><div class="idx"><b>01</b><span>/ 05</span><i></i></div><div class="pre">Peti ais</div><div class="nm">Knock-Knock</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m1v">0</span></div><div class="shine"></div></div>
@@ -334,7 +336,7 @@
   tl.fromTo("#hk .ser",{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:"power3.out"},1.780);
   tl.fromTo("#hk .big",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.6,ease:"power3.out"},2.550);
   const o88={v:0}; tl.to(o88,{v:88,duration:1.0,ease:"power2.out",onUpdate:()=>{document.getElementById("n88").textContent=Math.round(o88.v)}},2.600);
-  tl.fromTo("#hk .big",{backgroundPosition:"-200% 0"},{backgroundPosition:"200% 0",duration:1.2,ease:"power2.inOut"},3.700);
+  tl.fromTo("#hk .big > *",{backgroundPosition:"-200% 0"},{backgroundPosition:"200% 0",duration:1.2,ease:"power2.inOut"},3.700);
   tl.fromTo("#ch0",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},6.700);
   tl.fromTo("#ch1",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},7.660);
   tl.fromTo("#ch2",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.540);

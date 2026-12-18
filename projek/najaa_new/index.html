@@ -9,7 +9,7 @@
   @font-face { font-family:"NJ Serif"; src:url("assets/fonts/playfair-display-latin-800-normal.woff2"); font-weight:800; }
   @font-face { font-family:"NJ Serif"; src:url("assets/fonts/playfair-display-latin-800-italic.woff2"); font-weight:800; font-style:italic; }
   @font-face { font-family:"NJ Emoji"; src:url("assets/fonts/NotoColorEmoji.ttf"); }
-  :root { --gold:#D8B475; --gold2:#F3DDB0; --red:#A50034; --glass:rgba(12,12,14,.58); }
+  :root { --gold:#D8B475; --gold2:#F3DDB0; --red:#A50034; --glass:rgba(12,12,14,.58); --lg:#E4002B; --lg2:#FF4D6A; --yel:#FFD24D; }
   html,body { margin:0; background:#0a0a0b; }
   #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#0a0a0b; font-family:"NJ Sans","NJ Emoji",sans-serif; color:#fff; }
   #stage { position:absolute; inset:0; }
@@ -23,61 +23,70 @@
            background:linear-gradient(100deg,rgba(0,0,0,0) 30%,rgba(243,221,176,.28) 48%,rgba(255,255,255,.4) 50%,rgba(243,221,176,.28) 52%,rgba(0,0,0,0) 70%); }
   .logo { left:0; right:0; top:150px; z-index:80; display:flex; justify-content:center; }
   .logo img { height:50px; }
-  .cap { left:90px; right:90px; top:1440px; z-index:70; text-align:center; font-weight:800; font-size:60px; line-height:1.18; letter-spacing:-.5px;
-         text-shadow:0 2px 20px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5); }
+  .cap { left:70px; right:70px; top:1430px; z-index:70; text-align:center; font-weight:900; font-size:64px; line-height:1.3; letter-spacing:-.5px;
+         text-shadow:0 3px 18px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6); }
   .cap .w { display:inline-block; }
-  .cap .hl { color:var(--gold2); }
-  .kick { display:flex; align-items:center; justify-content:center; gap:22px; font-weight:700; font-size:30px; letter-spacing:10px; color:var(--gold); text-shadow:0 2px 14px rgba(0,0,0,.8); }
-  .kick span { display:block; width:70px; height:2px; background:var(--gold); opacity:.8; }
+  .cap .hl { background:var(--lg); color:#fff; padding:0 16px 4px; border-radius:12px; text-shadow:none; box-shadow:0 6px 18px rgba(228,0,43,.35); }
+  .kick { display:flex; justify-content:center; }
+  .pill { display:inline-block; background:var(--lg); color:#fff; font-weight:800; font-size:30px; letter-spacing:5px; padding:12px 26px 10px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.3); }
   .ser { font-family:"NJ Serif",serif; font-weight:600; }
-  .hook { left:0; right:0; top:270px; z-index:72; text-align:center; }
-  .hook .ser { font-size:92px; line-height:1; margin-top:26px; text-shadow:0 4px 30px rgba(0,0,0,.6); }
-  .hook .ser em { color:var(--gold2); }
-  .hook .big { display:flex; justify-content:center; align-items:center; margin-top:30px; filter:drop-shadow(0 6px 22px rgba(0,0,0,.5)); }
-  .hook .big b, .hook .big sup, .hook .big .off { background:linear-gradient(100deg,#E3102E 0%,#E3102E 38%,#FF8A96 50%,#E3102E 62%,#E3102E 100%); background-size:200% 100%;
-               -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal; }
-  .hook .big b { font-family:"NJ Serif",serif; font-weight:800; font-size:240px; line-height:1; letter-spacing:-6px; }
-  .hook .big sup { font-family:"NJ Serif",serif; font-weight:800; font-size:100px; line-height:1; align-self:flex-start; margin:22px 10px 0 4px; }
-  .hook .big .off { font-family:"NJ Sans",sans-serif; font-weight:900; font-size:130px; line-height:1; letter-spacing:-3px; margin-left:26px; }
-  .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:18px 80px 0; }
-  .chips i, .mchip { font-style:normal; font-weight:700; font-size:32px; padding:12px 24px; border-radius:999px; border:1.5px solid rgba(216,180,117,.7);
-                     background:rgba(12,12,14,.5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff; }
-  .intro { left:0; right:0; top:330px; z-index:72; display:flex; flex-direction:column; align-items:center; gap:24px; }
-  .intro .ln { width:260px; height:2px; background:var(--gold); }
-  .intro .ser { font-size:88px; text-shadow:0 4px 30px rgba(0,0,0,.6); } .intro em { color:var(--gold2); }
-  .mcard { left:70px; top:260px; width:640px; z-index:72; padding:34px 40px 38px; box-sizing:border-box; overflow:hidden;
-           background:var(--glass); backdrop-filter:blur(26px) saturate(1.1); -webkit-backdrop-filter:blur(26px) saturate(1.1);
-           border:1.5px solid rgba(216,180,117,.45); border-radius:4px; box-shadow:0 30px 60px rgba(0,0,0,.35); }
-  .mcard .idx { display:flex; align-items:baseline; gap:12px; color:var(--gold); font-weight:700; font-size:28px; letter-spacing:4px; }
-  .mcard .idx b { font-family:"NJ Serif",serif; font-size:44px; font-weight:800; letter-spacing:0; }
-  .mcard .idx i { flex:1; height:2px; background:linear-gradient(90deg,var(--gold),rgba(216,180,117,0)); transform-origin:0 50%; align-self:center; margin-left:10px; }
-  .mcard .pre { margin-top:20px; font-weight:300; font-size:38px; letter-spacing:1px; color:rgba(255,255,255,.85); }
-  .mcard .nm { font-family:"NJ Serif",serif; font-weight:800; font-size:70px; line-height:1.02; margin-top:4px; letter-spacing:-1px; }
-  .mcard .pr { display:flex; align-items:baseline; gap:10px; margin-top:22px; }
-  .mcard .lb { font-weight:700; font-size:28px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,.7); margin-right:8px; }
-  .mcard .rm { font-family:"NJ Serif",serif; font-weight:600; font-size:54px; color:var(--gold); }
-  .mcard .val { font-family:"NJ Serif",serif; font-weight:800; font-size:128px; line-height:.9; color:var(--gold2); letter-spacing:-3px; }
-  .mcard .mchip { display:inline-block; margin-top:18px; font-size:28px; }
-  .mcard .shine { position:absolute; top:0; left:0; width:260px; height:100%; transform:skewX(-20deg); pointer-events:none;
-                  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,247,230,.22),rgba(255,255,255,0)); }
-  .ben { left:70px; right:70px; top:280px; z-index:72; padding:36px 44px 40px; display:flex; flex-direction:column; gap:22px;
-         background:var(--glass); backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px); border:1.5px solid rgba(216,180,117,.45); border-radius:4px; }
-  .ben .kick { justify-content:flex-start; font-size:26px; margin-bottom:6px; } .ben .kick span:first-child { display:none; }
-  .ben .row { display:flex; align-items:center; gap:22px; font-weight:700; font-size:40px; letter-spacing:-.3px; }
-  .ben .row i { font-style:normal; flex:none; width:52px; height:52px; border-radius:50%; border:2px solid var(--gold); color:var(--gold2);
-                display:flex; align-items:center; justify-content:center; font-size:30px; font-family:"NJ Sans",sans-serif; font-weight:800; }
-  .cta { left:90px; right:90px; top:270px; z-index:72; text-align:center; padding:34px 20px 40px; background:var(--glass); backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px); border:1.5px solid rgba(216,180,117,.45); border-radius:4px; }
-  .cta .ser { font-size:84px; color:var(--gold2); }
-  .cta .ser2 { font-family:"NJ Serif","NJ Emoji",serif; font-weight:800; font-size:104px; line-height:1.05; }
-  .cta .ser2 em { color:var(--gold2); }
-  .cta .kick2 { font-weight:700; font-size:34px; letter-spacing:10px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
-  .endcard { inset:0; z-index:78; background:rgba(8,8,9,.72); backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
+  .ser b { font-family:"NJ Sans",sans-serif; font-weight:900; letter-spacing:-1px; font-style:normal; }
+  .hook { left:0; right:0; top:255px; z-index:72; text-align:center; }
+  .hook .ser { font-size:96px; line-height:1; margin-top:26px; text-shadow:0 4px 26px rgba(0,0,0,.65); }
+  .hook .ser b { color:var(--yel); font-size:100px; }
+  .slabw { display:flex; justify-content:center; margin-top:26px; }
+  .hook .big { position:relative; overflow:hidden; display:flex; align-items:center; background:#fff; padding:6px 40px 2px; border-radius:22px;
+               box-shadow:0 18px 40px rgba(0,0,0,.35), 0 0 0 6px var(--lg); transform:rotate(-3deg); }
+  .hook .big b, .hook .big sup, .hook .big .off { color:var(--lg); font-style:normal; }
+  .hook .big b { font-family:"NJ Serif",serif; font-weight:800; font-size:210px; line-height:1.05; letter-spacing:-6px; }
+  .hook .big sup { font-family:"NJ Serif",serif; font-weight:800; font-size:90px; line-height:1; align-self:flex-start; margin:30px 8px 0 4px; }
+  .hook .big .off { font-family:"NJ Sans",sans-serif; font-weight:900; font-size:120px; line-height:1; letter-spacing:-3px; margin-left:18px; color:#111; }
+  .shine { position:absolute; top:0; left:0; width:200px; height:100%; transform:skewX(-20deg); pointer-events:none;
+           background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0)); }
+  .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:34px 70px 0; }
+  .chips i, .mchip { font-style:normal; font-weight:800; font-size:34px; padding:12px 26px; border-radius:999px; background:#fff; color:#111; box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  .chips i:last-child { background:var(--lg); color:#fff; }
+  .intro { left:0; right:0; top:320px; z-index:72; display:flex; flex-direction:column; align-items:center; gap:22px; }
+  .intro .ln { width:180px; height:8px; border-radius:4px; background:var(--lg); }
+  .intro .ser { font-size:66px; text-shadow:0 4px 26px rgba(0,0,0,.65); }
+  .intro .ser b { display:inline-block; background:var(--lg); color:#fff; font-size:72px; padding:2px 20px 8px; border-radius:14px; text-shadow:none; margin:0 8px; }
+  .mcard { left:60px; top:250px; width:660px; z-index:72; box-sizing:border-box; overflow:hidden; border-radius:20px;
+           background:rgba(14,14,16,.72); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); box-shadow:0 26px 60px rgba(0,0,0,.4); }
+  .mcard .idx { display:flex; align-items:center; gap:12px; background:var(--lg); color:#fff; font-weight:800; font-size:28px; letter-spacing:3px; padding:16px 36px; }
+  .mcard .idx b { font-family:"NJ Sans",sans-serif; font-size:40px; font-weight:900; letter-spacing:0; }
+  .mcard .idx span { opacity:.8; }
+  .mcard .idx i { flex:1; height:3px; background:rgba(255,255,255,.55); transform-origin:0 50%; margin:0 8px; }
+  .mcard .idx em { font-style:normal; font-size:24px; letter-spacing:5px; }
+  .mcard .pre { margin:24px 36px 0; font-weight:800; font-size:30px; letter-spacing:4px; text-transform:uppercase; color:var(--gold2); }
+  .mcard .nm { margin:4px 36px 0; font-family:"NJ Serif",serif; font-weight:800; font-size:74px; line-height:1.02; letter-spacing:-1px; color:#fff; }
+  .mcard .pr { display:flex; align-items:center; gap:18px; margin:22px 36px 32px; }
+  .mcard .lb { font-weight:800; font-size:28px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,.85); }
+  .mcard .rm, .mcard .val { font-family:"NJ Sans",sans-serif; font-weight:900; color:#fff; }
+  .mcard .rm { font-size:56px; background:var(--lg); padding:14px 6px 14px 22px; border-radius:16px 0 0 16px; margin-right:-18px; line-height:1; }
+  .mcard .val { font-size:104px; line-height:.82; letter-spacing:-3px; background:var(--lg); padding:12px 22px 6px 6px; border-radius:0 16px 16px 0; }
+  .mcard .mchip { display:inline-block; margin:-14px 36px 30px; font-size:28px; }
+  .ben { left:60px; right:60px; top:270px; z-index:72; padding:0 0 34px; display:flex; flex-direction:column; gap:22px; overflow:hidden;
+         background:rgba(14,14,16,.72); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-radius:20px; box-shadow:0 26px 60px rgba(0,0,0,.4); }
+  .ben .kick { justify-content:flex-start; background:var(--lg); padding:16px 40px; margin-bottom:8px; }
+  .ben .kick span { color:#fff; font-weight:900; font-size:30px; letter-spacing:6px; }
+  .ben .row { display:flex; align-items:center; gap:22px; padding:0 40px; font-weight:800; font-size:40px; letter-spacing:-.3px; }
+  .ben .row i { font-style:normal; flex:none; width:54px; height:54px; border-radius:50%; background:var(--lg); color:#fff;
+                display:flex; align-items:center; justify-content:center; font-size:32px; font-family:"NJ Sans",sans-serif; font-weight:900; }
+  .cta { left:70px; right:70px; top:260px; z-index:72; text-align:center; padding:36px 20px 42px; border-radius:20px;
+         background:rgba(14,14,16,.72); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); box-shadow:0 26px 60px rgba(0,0,0,.4); }
+  .cta .ser { font-size:84px; color:var(--yel); }
+  .cta .ser2 { font-family:"NJ Sans","NJ Emoji",sans-serif; font-weight:900; font-size:108px; line-height:1.05; letter-spacing:-2px; }
+  .cta .ser2 em { font-style:normal; color:var(--lg2); }
+  .cta .ser2 .blue { color:#3D8BFF; }
+  .cta .kick2 { display:inline-block; font-weight:900; font-size:32px; letter-spacing:6px; text-transform:uppercase; color:#fff; background:var(--lg); padding:10px 22px 8px; border-radius:999px; margin-bottom:16px; }
+  .endcard { inset:0; z-index:78; background:rgba(8,8,9,.75); backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
              display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:120px; }
   .endcard img { height:64px; margin-bottom:70px; }
-  .endcard .pm { font-weight:700; font-size:38px; letter-spacing:22px; margin-left:22px; color:var(--gold); }
-  .endcard .nm { font-family:"NJ Serif",serif; font-style:italic; font-weight:800; font-size:220px; line-height:1.05; letter-spacing:-4px; }
-  .endcard .bar { width:120px; height:3px; background:var(--gold); margin:26px 0 30px; }
-  .endcard .ln { font-weight:300; font-size:40px; letter-spacing:2px; color:rgba(255,255,255,.8); }
+  .endcard .pm { font-weight:900; font-size:40px; letter-spacing:12px; padding:10px 20px 8px 32px; border-radius:999px; background:var(--lg); color:#fff; }
+  .endcard .nm { font-family:"NJ Serif",serif; font-style:italic; font-weight:800; font-size:220px; line-height:1.1; letter-spacing:-4px; }
+  .endcard .bar { width:140px; height:8px; border-radius:4px; background:var(--lg); margin:20px 0 30px; }
+  .endcard .ln { font-weight:800; font-size:42px; color:#fff; }
+  .endcard .ln b { color:var(--yel); }
 </style></head>
 <body>
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-duration="53.870">
@@ -145,28 +154,28 @@
 <div class="clip cap" id="c41" data-start="49.180" data-duration="1.140" data-track-index="2"><span class="w" id="c41w0">korang</span> <span class="w" id="c41w1">tekan</span> <span class="w hl" id="c41w2">beg</span> <span class="w hl" id="c41w3">biru</span></div>
 <div class="clip cap" id="c42" data-start="50.320" data-duration="0.400" data-track-index="2"><span class="w" id="c42w0">dekat</span> <span class="w" id="c42w1">bawah</span></div>
 <div class="clip cap" id="c43" data-start="50.720" data-duration="1.330" data-track-index="2"><span class="w" id="c43w0">Ataupun</span> <span class="w hl" id="c43w1">PM</span> <span class="w hl" id="c43w2">Najaa</span> <span class="w" id="c43w3">sekarang</span></div>
-<div class="clip hook" id="hk" data-start="0.900" data-duration="9.360" data-track-index="3"><div class="kick"><span></span>LG SUBSCRIBE · PETI AIS<span></span></div><div class="ser">Promo <em>kaw-kaw</em></div><div class="big"><b id="n88">0</b><sup>%</sup><span class="off">OFF</span></div><div class="chips"><i id="ch0">8 bulan</i><i id="ch1">6 bulan</i><i id="ch2">RM14 sampai habis kontrak</i></div></div>
+<div class="clip hook" id="hk" data-start="0.900" data-duration="9.360" data-track-index="3"><div class="kick"><span class="pill">LG SUBSCRIBE · PETI AIS</span></div><div class="ser"><em>Promo</em> <b>KAW-KAW</b></div><div class="slabw"><div class="big"><b id="n88">0</b><sup>%</sup><span class="off">OFF</span><div class="shine"></div></div></div><div class="chips"><i id="ch0">8 bulan</i><i id="ch1">6 bulan</i><i id="ch2">RM14 sampai habis kontrak</i></div></div>
 <audio class="clip" id="p88" src="assets/pop.wav" data-start="3.550" data-duration="0.8" data-volume="0.16" data-track-index="7"></audio>
-<div class="clip intro" id="it" data-start="10.260" data-duration="1.690" data-track-index="3"><div class="ln"></div><div class="ser"><em>Pilihan</em> 5 model</div><div class="ln"></div></div>
-<div class="clip mcard" id="m1c" data-start="11.850" data-duration="2.910" data-track-index="3"><div class="idx"><b>01</b><span>/ 05</span><i></i></div><div class="pre">Peti ais</div><div class="nm">Knock-Knock</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m1v">0</span></div><div class="shine"></div></div>
+<div class="clip intro" id="it" data-start="10.260" data-duration="1.690" data-track-index="3"><div class="ser"><em>Ada</em> <b>5 MODEL</b> <em>pilihan</em></div><div class="ln"></div></div>
+<div class="clip mcard" id="m1c" data-start="11.850" data-duration="2.910" data-track-index="3"><div class="idx"><b>01</b><span>/ 05</span><i></i><em>PETI AIS</em></div><div class="pre">Peti ais</div><div class="nm">Knock-Knock</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m1v">0</span></div><div class="shine"></div></div>
 <audio class="clip" id="m1p" src="assets/pop.wav" data-start="13.960" data-duration="0.8" data-volume="0.14" data-track-index="7"></audio>
-<div class="clip mcard" id="m2c" data-start="14.910" data-duration="3.210" data-track-index="3"><div class="idx"><b>02</b><span>/ 05</span><i></i></div><div class="pre">Side-by-Side</div><div class="nm">Door-in-Door</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m2v">0</span></div><div class="shine"></div></div>
+<div class="clip mcard" id="m2c" data-start="14.910" data-duration="3.210" data-track-index="3"><div class="idx"><b>02</b><span>/ 05</span><i></i><em>PETI AIS</em></div><div class="pre">Side-by-Side</div><div class="nm">Door-in-Door</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m2v">0</span></div><div class="shine"></div></div>
 <audio class="clip" id="m2p" src="assets/pop.wav" data-start="18.060" data-duration="0.8" data-volume="0.14" data-track-index="7"></audio>
-<div class="clip mcard" id="m3c" data-start="18.270" data-duration="5.670" data-track-index="3"><div class="idx"><b>03</b><span>/ 05</span><i></i></div><div class="pre">Side-by-Side</div><div class="nm">664 Liter</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m3v">0</span></div><div class="shine"></div></div>
+<div class="clip mcard" id="m3c" data-start="18.270" data-duration="5.670" data-track-index="3"><div class="idx"><b>03</b><span>/ 05</span><i></i><em>PETI AIS</em></div><div class="pre">Side-by-Side</div><div class="nm">664 Liter</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m3v">0</span></div><div class="shine"></div></div>
 <audio class="clip" id="m3p" src="assets/pop.wav" data-start="23.840" data-duration="0.8" data-volume="0.14" data-track-index="7"></audio>
-<div class="clip mcard" id="m4c" data-start="24.090" data-duration="4.930" data-track-index="3"><div class="idx"><b>04</b><span>/ 05</span><i></i></div><div class="pre">Model</div><div class="nm">Top Freezer</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m4v">0</span></div><div class="shine"></div></div>
+<div class="clip mcard" id="m4c" data-start="24.090" data-duration="4.930" data-track-index="3"><div class="idx"><b>04</b><span>/ 05</span><i></i><em>PETI AIS</em></div><div class="pre">Model</div><div class="nm">Top Freezer</div><div class="pr"><span class="lb">serendah</span><span class="rm">RM</span><span class="val" id="m4v">0</span></div><div class="shine"></div></div>
 <audio class="clip" id="m4p" src="assets/pop.wav" data-start="27.820" data-duration="0.8" data-volume="0.14" data-track-index="7"></audio>
-<div class="clip mcard" id="m5c" data-start="29.170" data-duration="10.150" data-track-index="3"><div class="idx"><b>05</b><span>/ 05</span><i></i></div><div class="pre">4 Pintu</div><div class="nm">French Door</div><div class="pr"><span class="lb">hanya</span><span class="rm">RM</span><span class="val" id="m5v">0</span></div><div class="mchip">RM14 sampai habis kontrak</div><div class="shine"></div></div>
+<div class="clip mcard" id="m5c" data-start="29.170" data-duration="10.150" data-track-index="3"><div class="idx"><b>05</b><span>/ 05</span><i></i><em>PETI AIS</em></div><div class="pre">4 Pintu</div><div class="nm">French Door</div><div class="pr"><span class="lb">hanya</span><span class="rm">RM</span><span class="val" id="m5v">0</span></div><div class="mchip">RM14 sampai habis kontrak</div><div class="shine"></div></div>
 <audio class="clip" id="m5p" src="assets/pop.wav" data-start="37.860" data-duration="0.8" data-volume="0.14" data-track-index="7"></audio>
-<div class="clip ben" id="bn" data-start="39.420" data-duration="7.420" data-track-index="3"><div class="kick"><span></span>TERMASUK<span></span></div><div class="row" id="br0"><i>✓</i><span>Kontrak 5 tahun</span></div><div class="row" id="br1"><i>✓</i><span>General warranty sepanjang kontrak</span></div><div class="row" id="br2"><i>✓</i><span>Warranty compressor &amp; motor 10 tahun</span></div><div class="row" id="br3"><i>✓</i><span>Servis percuma tahun ke-2 &amp; ke-4</span></div></div>
+<div class="clip ben" id="bn" data-start="39.420" data-duration="7.420" data-track-index="3"><div class="kick"><span>TERMASUK</span></div><div class="row" id="br0"><i>✓</i><span>Kontrak 5 tahun</span></div><div class="row" id="br1"><i>✓</i><span>General warranty sepanjang kontrak</span></div><div class="row" id="br2"><i>✓</i><span>Warranty compressor &amp; motor 10 tahun</span></div><div class="row" id="br3"><i>✓</i><span>Servis percuma tahun ke-2 &amp; ke-4</span></div></div>
 <audio class="clip" id="bk1" src="assets/pop.wav" data-start="41.160" data-duration="0.8" data-volume="0.12" data-track-index="7"></audio>
 <audio class="clip" id="bk2" src="assets/pop.wav" data-start="42.680" data-duration="0.8" data-volume="0.12" data-track-index="7"></audio>
 <audio class="clip" id="bk3" src="assets/pop.wav" data-start="44.780" data-duration="0.8" data-volume="0.12" data-track-index="7"></audio>
 <div class="clip cta" id="ct0" data-start="46.940" data-duration="2.480" data-track-index="3"><div class="ser"><em>Macam mana</em></div><div class="ser2">nak dapatkan?</div></div>
-<div class="clip cta" id="ct1" data-start="49.420" data-duration="1.300" data-track-index="3"><div class="kick2">Tekan</div><div class="ser2">beg biru 👇</div></div>
+<div class="clip cta" id="ct1" data-start="49.420" data-duration="1.300" data-track-index="3"><div class="kick2">Tekan</div><div class="ser2">beg <span class="blue">biru</span> 👇</div></div>
 <div class="clip cta" id="ct2" data-start="50.720" data-duration="1.330" data-track-index="3"><div class="kick2">Ataupun terus</div><div class="ser2">PM <em>Najaa</em> 💬</div></div>
 <audio class="clip" id="ctp" src="assets/pop.wav" data-start="50.720" data-duration="0.8" data-volume="0.14" data-track-index="7"></audio>
-<div class="clip endcard" id="ec" data-start="52.050" data-duration="1.820" data-track-index="4"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"><div class="pm">PM</div><div class="nm">Najaa</div><div class="bar"></div><div class="ln">Promo peti ais sehingga 88%</div></div>
+<div class="clip endcard" id="ec" data-start="52.050" data-duration="1.820" data-track-index="4"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"><div class="pm">PM</div><div class="nm">Najaa</div><div class="bar"></div><div class="ln">Promo peti ais <b>88% OFF</b></div></div>
 <div class="clip grade" id="grade" data-start="0" data-duration="53.870" data-track-index="1"></div>
 <div class="clip logo" id="logo" data-start="0" data-duration="53.870" data-track-index="8"><img src="assets/lg_subscribe_badge.png" alt="LG Subscribe"></div>
 </div>
@@ -334,9 +343,9 @@
   tl.fromTo("#c43w3",{opacity:0,y:18},{opacity:1,y:0,duration:.22,ease:"power2.out"},51.700);
   tl.fromTo("#hk .kick",{opacity:0,y:-16},{opacity:1,y:0,duration:.9,ease:"power3.out"},0.900);
   tl.fromTo("#hk .ser",{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:"power3.out"},1.780);
-  tl.fromTo("#hk .big",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.6,ease:"power3.out"},2.550);
+  tl.fromTo("#hk .big",{opacity:0,scale:.6,rotation:-12},{opacity:1,scale:1,rotation:-3,duration:.6,ease:"back.out(2)"},2.550);
   const o88={v:0}; tl.to(o88,{v:88,duration:1.0,ease:"power2.out",onUpdate:()=>{document.getElementById("n88").textContent=Math.round(o88.v)}},2.600);
-  tl.fromTo("#hk .big > *",{backgroundPosition:"-200% 0"},{backgroundPosition:"200% 0",duration:1.2,ease:"power2.inOut"},3.700);
+  tl.fromTo("#hk .big .shine",{x:-400},{x:900,duration:1.0,ease:"power2.inOut"},3.700);
   tl.fromTo("#ch0",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},6.700);
   tl.fromTo("#ch1",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},7.660);
   tl.fromTo("#ch2",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.540);

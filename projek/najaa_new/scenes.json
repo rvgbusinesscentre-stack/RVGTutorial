@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "name": "Hook: promo kaw-kaw 88%",
+  "start": 0.0,
+  "dur": 10.26
+ },
+ {
+  "id": "intro",
+  "name": "Model apa je yang ada?",
+  "start": 10.26,
+  "dur": 1.44
+ },
+ {
+  "id": "m1",
+  "name": "01 Knock-Knock RM19",
+  "start": 11.7,
+  "dur": 3.06
+ },
+ {
+  "id": "m2",
+  "name": "02 Side-by-Side Door-in-Door RM16",
+  "start": 14.76,
+  "dur": 3.36
+ },
+ {
+  "id": "m3",
+  "name": "03 Side-by-Side 664 L RM13",
+  "start": 18.12,
+  "dur": 5.82
+ },
+ {
+  "id": "m4",
+  "name": "04 Top Freezer RM10",
+  "start": 23.94,
+  "dur": 5.08
+ },
+ {
+  "id": "m5",
+  "name": "05 French Door RM106",
+  "start": 29.02,
+  "dur": 10.3
+ },
+ {
+  "id": "ben",
+  "name": "Manfaat kontrak",
+  "start": 39.32,
+  "dur": 7.52
+ },
+ {
+  "id": "cta",
+  "name": "CTA beg biru / PM Najaa",
+  "start": 46.84,
+  "dur": 5.21
+ },
+ {
+  "id": "end",
+  "name": "Endcard",
+  "start": 52.05,
+  "dur": 1.82
+ }
+]

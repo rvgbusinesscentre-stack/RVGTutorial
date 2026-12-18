@@ -28,3 +28,5 @@ output/.*/
 output/work-*/
 projek/*/*/assets/
 projek/*/*/storyboard_*/
+projek/*/assets/
+projek/najaa_new/node_modules

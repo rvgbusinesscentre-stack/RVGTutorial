@@ -1,6 +1,7 @@
 # Projek Video Editing NAJAA
 
-- Repo ini khas untuk kerja video editing projek NAJAA sahaja. Jangan gunakan untuk projek lain.
+- Repo ini terutamanya untuk kerja video editing projek NAJAA.
+- Pengecualian (diluluskan pengguna 2026-12-22): projek video umum (bukan NAJAA) dibenarkan dalam ruang berasingan — footage di `raw/general/<projek>/`, kerja di `projek/general/<projek>/`, hasil di `output/general/`. Jangan campur dengan fail NAJAA. Rujukan gaya (DNA) disimpan di `dna/`.
 - Berkomunikasi dengan pengguna dalam Bahasa Melayu (santai).
 - Video asal masuk ke `raw/`, hasil siap ke `output/`, aset (muzik, logo, font) ke `assets/`.
 - Jangan ubah atau padam fail dalam `raw/`; sentiasa tulis hasil ke `output/`.
